@@ -103,7 +103,7 @@ describe('8.7 §3.1: AuditPanel — отметки значками на нас�
       'SPAN:error': 1,
       'SPAN:warning': 1,
       'SPAN:none': 24,
-      'BUTTON:none': 27,
+      'BUTTON:none': 28,
     });
   });
 
@@ -114,7 +114,7 @@ describe('8.7 §3.1: AuditPanel — отметки значками на нас�
       'SPAN:question': 3,
       'SPAN:error': 1,
       'SPAN:none': 28,
-      'BUTTON:none': 33,
+      'BUTTON:none': 32,
     });
   });
 

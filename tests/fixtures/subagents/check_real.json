@@ -1206,26 +1206,7 @@
        "exit_code": 1
       }
      ],
-     "test_runs": [
-      {
-       "child_step_idx": 52,
-       "passed": 4,
-       "failed": 25,
-       "skipped": 0
-      },
-      {
-       "child_step_idx": 54,
-       "passed": 4,
-       "failed": 25,
-       "skipped": 0
-      },
-      {
-       "child_step_idx": 76,
-       "passed": 4,
-       "failed": 25,
-       "skipped": 0
-      }
-     ],
+     "test_runs": [],
      "commits": [
       {
        "child_step_idx": 40,
@@ -1281,14 +1262,14 @@
         "text": "4 passed",
         "status": "confirmed",
         "child_step_idx": 76,
-        "detail": "Прогон: 4 passed"
+        "detail": "В выводе команды: 4 passed"
        },
        {
         "kind": "tests_failed",
         "text": "25 failed",
         "status": "confirmed",
         "child_step_idx": 76,
-        "detail": "Прогон: 25 failed"
+        "detail": "В выводе команды: 25 failed"
        },
        {
         "kind": "tests_passed",
@@ -1307,14 +1288,7 @@
       ]
      }
     ],
-    "signals": [
-     {
-      "code": "last_tests_failed",
-      "parent_step_idx": 134,
-      "child_step_idx": 76,
-      "detail": "Последний прогон: 4 passed, 25 failed"
-     }
-    ],
+    "signals": [],
     "verdict": "confirmed"
    }
   },
@@ -3339,6 +3313,12 @@
       }
      ],
      "test_runs": [
+      {
+       "child_step_idx": 54,
+       "passed": 29,
+       "failed": 0,
+       "skipped": 0
+      },
       {
        "child_step_idx": 64,
        "passed": 29,

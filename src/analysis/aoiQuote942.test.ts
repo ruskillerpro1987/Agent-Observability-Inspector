@@ -362,7 +362,7 @@ describe('шаг 9.42: ответ AOI и заявления (п.1.2, пп. 5.3�
     ]);
   });
 
-  it('6. contradicted по другой причине (В прогонах: 10, file_unchanged, tree_clean, no_outside) и confirmed не меняются', () => {
+  it('6. contradicted по другой причине (file_unchanged, tree_clean, no_outside) и confirmed не меняются; «В прогонах: 10» с числом из ответа AOI — unverified (ТЗ 9.60 п.1.3)', () => {
     const ownRunMismatch = [
       ...cmdCall(2, 'npm test', ' Tests  10 passed (10)\n', 0),
       ...aoiCall(4, 'Tests 245 passed'),
@@ -372,8 +372,8 @@ describe('шаг 9.42: ответ AOI и заявления (п.1.2, пп. 5.3�
       {
         kind: 'test_count',
         text: '245 passed',
-        status: 'contradicted',
-        detail: 'В прогонах: 10',
+        status: 'unverified',
+        detail: 'Есть в ответе AOI (шаг 5): заявление о проверяемой сессии',
       },
     ]);
 
