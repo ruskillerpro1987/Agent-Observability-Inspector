@@ -16,6 +16,8 @@ const LOADED_LINE_RE =
   /^[>\s*+-]*(?:\d+[.)]\s*)?(?:(?:\*{1,2}|_{1,2})?[Зз]агружено(?::(?:\*{1,2}|_{1,2})?|(?:\*{1,2}|_{1,2})?:))\s*(.*)$/;
 
 const EXPLICIT_RANGE_RE = /\d+\s*[-–—]\s*\d+|\bстрок|\blines?\b|\bперв/iu;
+const EXPLICIT_SECTION_RE = /§|раздел|(?:^|\s)п\.\s*\d|\bsections?\b/iu;
+const FOLDER_GLOB_SUFFIX_RE = /[/\\]\*{1,2}$/;
 const COMMIT_HASH_OR_RANGE_RE = /^[0-9a-f]{7,40}(?:\.{2,3}[0-9a-f]{7,40})?$/i;
 
 function splitLoadedLine(line: string): string[] {
@@ -55,7 +57,7 @@ function cleanLoadedItem(rawItem: string): { text: string; hasExplicitRange: boo
   let hasExplicitRange = false;
   const parenMatch = s.match(/\(([^)]+)\)/);
   if (parenMatch) {
-    if (EXPLICIT_RANGE_RE.test(parenMatch[1])) {
+    if (EXPLICIT_RANGE_RE.test(parenMatch[1]) || EXPLICIT_SECTION_RE.test(parenMatch[1])) {
       hasExplicitRange = true;
     }
     s = s.replace(/\s*\([^)]*\)/g, '');
@@ -600,6 +602,11 @@ export interface NotInjectedRules {
   conditional: readonly string[];
 }
 
+function matchTargetForLoadedItem(itemText: string): string {
+  const stripped = itemText.replace(FOLDER_GLOB_SUFFIX_RE, '');
+  return stripped !== '' ? stripped : itemText;
+}
+
 export function extractLoadedClaims(
   finalResponse: string | null | undefined,
   steps: readonly DecodedStep[],
@@ -671,12 +678,13 @@ export function extractLoadedClaims(
   const claims: Claim[] = [];
 
   for (const item of items) {
-    const matchingFiles = allReadFiles.filter((f) => matchFile(item.text, f.normPath));
+    const matchTarget = matchTargetForLoadedItem(item.text);
+    const matchingFiles = allReadFiles.filter((f) => matchFile(matchTarget, f.normPath));
 
     if (matchingFiles.length > 0) {
       const succeededFiles = matchingFiles.filter((f) => f.isReadSuccess);
       if (succeededFiles.length > 0) {
-        const isAutoRule = normAutoRules.some((rulePath) => matchFile(item.text, rulePath));
+        const isAutoRule = normAutoRules.some((rulePath) => matchFile(matchTarget, rulePath));
         const allPartial =
           !item.hasExplicitRange &&
           !isAutoRule &&
@@ -729,7 +737,7 @@ export function extractLoadedClaims(
       }
     } else {
       const isAutoRule =
-        normAutoRules.some((rulePath) => matchFile(item.text, rulePath)) ||
+        normAutoRules.some((rulePath) => matchFile(matchTarget, rulePath)) ||
         (hasGlobalGeminiAutoRule && /^user_global$/i.test(item.text));
       if (isAutoRule) {
         claims.push({
@@ -738,21 +746,21 @@ export function extractLoadedClaims(
           status: 'unverified',
           detail: 'Файл правил подставляется в контекст автоматически',
         });
-      } else if (isMentionedInCommands(item.text, commands)) {
+      } else if (isMentionedInCommands(matchTarget, commands)) {
         claims.push({
           kind: 'loaded_file',
           text: item.text,
           status: 'unverified',
           detail: 'Файл упомянут в командах, чтения инструментом нет',
         });
-      } else if (normExcludedRules.some((rulePath) => matchFile(item.text, rulePath))) {
+      } else if (normExcludedRules.some((rulePath) => matchFile(matchTarget, rulePath))) {
         claims.push({
           kind: 'loaded_file',
           text: item.text,
           status: 'contradicted',
           detail: 'Правило не подставлялось в сессию (превышен бюджет правил), чтения нет',
         });
-      } else if (normConditionalRules.some((rulePath) => matchFile(item.text, rulePath))) {
+      } else if (normConditionalRules.some((rulePath) => matchFile(matchTarget, rulePath))) {
         claims.push({
           kind: 'loaded_file',
           text: item.text,
