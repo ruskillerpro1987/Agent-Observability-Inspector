@@ -1,0 +1,1417 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/loaded961.test.ts (39 tests | 2 failed) 95ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.774332e7: заявления совпадают с after (и отличаются от before) 7ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.05b3a8d3: заявления совпадают с after (и отличаются от before) 2ms
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 24ms
+     → 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.c3edeb27: заявления совпадают с after (контроль, after = before) 1ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.3e0db5a5: заявления совпадают с after (контроль, after = before) 2ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.e071e85d: заявления совпадают с after (и отличаются от before) 2ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.7d9244e3: заявления совпадают с after (и отличаются от before) 1ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.648a0bab: заявления совпадают с after (контроль, after = before) 3ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.120d5a64: заявления совпадают с after (контроль, after = before) 2ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.62fa9836: заявления совпадают с after (и отличаются от before) 1ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.d5125d12: заявления совпадают с after (и отличаются от before) 1ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.22186a20: заявления совпадают с after (контроль, after = before) 1ms
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 3ms
+     → de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.2. Фикстура содержит 13 реальных случаев: 8 изменённых и 5 контрольных 1ms
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.1. Часть файла → unverified с точным пояснением, в том числе без одной последней или первой строки 1ms
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.2. Целиком одним вызовом и несколькими (стык, перекрытие, обратный порядок, 1 из 1) → confirmed 1ms
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.3. Пропуск в середине, слияние соседних отрезков, вложенный отрезок не укорачивает внешний, одиночная строка без тире 1ms
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.4. Created At / Completed At перед заголовком и без них; Created At без Completed At → вид неизвестен 1ms
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.5. Заголовок с лишним текстом, с нулём или не в той строке → вид неизвестен (confirmed) 1ms
+   ✓ шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.1. Целиком при одном N и частично при другом → confirmed (в обоих порядках) 0ms
+   ✓ шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.2. Частично при разных N не складываются между группами; выбор группы по большему покрытию, при равенстве — большему N (в обоих порядках) 1ms
+   ✓ шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.3. Строки за пределами 1..N обрезаются (в т. ч. в покрытии и при выборе группы) 1ms
+   ✓ шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.1. Собранные куски от 0 до z (в прямом, обратном порядке, встык +1, с перекрытием и Created At) → строки засчитаны 2ms
+   ✓ шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.2. Только первый кусок → «строки a–b показаны не полностью (y из z байт)» без части «прочитаны строки» 0ms
+   ✓ шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.3. Пропуск между кусками и кусок не с начала (дошли 0) 1ms
+   ✓ шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.4. Граница дошли = z − 1 (засчитано) и дошли = z − 2 (не полностью) 1ms
+   ✓ шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.5. Куски разных (a, b) и одинаковых (a, b) с разным z не складываются 1ms
+   ✓ шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.6. Из нескольких неполных выбирается больший z, при равном z — первый по порядку первого вызова; обе части в одном пояснении 1ms
+   ✓ шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.1. Вид неизвестен → confirmed (File is empty, двоичный файл, другой текст, вызов без результата, view_file без file_range) 1ms
+   ✓ шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.2. Вид неизвестен вместе с частичным чтением того же файла → confirmed (в обоих порядках) 2ms
+   ✓ шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.3. Неудавшееся чтение не учитывается: неудавшееся целиком или с неизвестным текстом + успешное частичное → unverified 1ms
+   ✓ шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.1. view_file больше половины, но не целиком → unverified, read_depth нет; целиком → confirmed 0ms
+   ✓ шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.2. view_file меньше половины → loaded_file unverified и read_depth contradicted 0ms
+   ✓ шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.3. view_file и read_file одного файла при одном N складываются (и не складываются при разных N) 1ms
+   ✓ шаг 9.61: исключения (§1.3, §4.7) > 7.1. Пункт с явным диапазоном → confirmed и без read_depth 1ms
+   ✓ шаг 9.61: исключения (§1.3, §4.7) > 7.2. Файл из autoLoadedRules (прочитанный частично) → confirmed; прочие частично прочитанные → unverified 1ms
+   ✓ шаг 9.61: исключения (§1.3, §4.7) > 7.3. Пункт подходит к двум файлам: один целиком (или вид неизвестен) → confirmed; оба частично → unverified с пояснением первого прочитанного 1ms
+   ✓ шаг 9.61: buildAuditPacket — неизменность вердикта и счётчиков (§4.8) > 8.1. unverified пункт «Загружено» не меняет verdict и counts по сравнению с чтением целиком 21ms
+   ✓ шаг 9.61: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > 9.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «как пункты `a/b.md` и `a/c.md`.» 2ms
+ ❯ src/analysis/loaded963.test.ts (26 tests | 19 failed) 114ms
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 19ms
+     → 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 3ms
+     → 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 6ms
+     → 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 8ms
+     → 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 4ms
+     → de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before) 2ms
+     → e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.609bd0c4: заявления совпадают с after (контроль, after = before) 1ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.47bd0f4d: заявления совпадают с after (контроль, after = before) 1ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.2. Фикстура содержит 8 реальных случаев: 6 изменённых и 2 контрольных 1ms
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 2ms
+     → 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
+     → односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 1ms
+     → файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
+     → .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт 1ms
+     → команда только со звёздочкой не срабатывает на /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой) 1ms
+     → правило папки в excluded → пояснение про бюджет правил: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
+     → все прочитанные файлы папки частично (fileA первым) → пояснение первого: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 2ms
+     → один файл папки прочитан на 20% → unverified + read_depth с /* в text: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 2ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.9. dir*, dir/*.md, dir/*/a.md, dir/*** — окончание не срезается (в т. ч. dir/*.md при прочитанном dir.md) 0ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.10. Пункт /* (и /**, \*, \**) сопоставляется целиком: прочитан .gitignore → «нет чтения»; обычная команда → не «упомянут» 1ms
+   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет 1ms
+     → read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.2. Каждый пример «нет» п.1.2 при частичном read_file и view_file < 50% → как раньше (unverified и read_depth) 1ms
+   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон 1ms
+     → view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.4. Раздел в скобках без чтений → как раньше (contradicted «нет чтения») 0ms
+   × шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 8ms
+     → expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается 42ms
+     → текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
+ ❯ src/analysis/loaded933.test.ts (9 tests | 1 failed) 63ms
+   × шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 1. 7 реальных сессий: заявления loaded_file из extractLoadedClaims совпадают с expected 32ms
+     → 581b6974-9666-49b0-bb46-e51f7412cdf8: expected [ …(20) ] to deeply equal [ …(20) ]
+   ✓ шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 2. в 7 реальных сессиях пункты с ~/: ровно 9 (8 confirmed, 1 unverified safety.md, 0 contradicted) 10ms
+   ✓ шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 3. parseLoadedItems(line): у a272e8dd… — 17 пунктов, у 581b6974… — 20; ни в одном пункте 7 строк нет { 4ms
+   ✓ шаг 9.33: синтетика matchFile, ~/ и раскрытие {a,b} (п.4.4–4.7) > 4. matchFile с ~/ и ~\ в начале пункта: совпадения и отказы 1ms
+   ✓ шаг 9.33: синтетика matchFile, ~/ и раскрытие {a,b} (п.4.4–4.7) > 5. сверка ~/: чтение в домашней папке confirmed, автоправило unverified, путь не из домашней папки contradicted 1ms
+   ✓ шаг 9.33: синтетика matchFile, ~/ и раскрытие {a,b} (п.4.4–4.7) > 6. parseLoadedItems: раскрытие одной пары {...} с запятой, дедупликация, диапазон и raw 1ms
+   ✓ шаг 9.33: синтетика matchFile, ~/ и раскрытие {a,b} (п.4.4–4.7) > 7. сверка раскрытых пунктов src/{a,b}.ts и .agents/rules/{r,s}.md 0ms
+   ✓ шаг 9.33: CLI и документация (п.4.8–4.9) > 8. runAuditCli с ~/ и {a,b}: заявления loaded_file в JSON 12ms
+   ✓ шаг 9.33: CLI и документация (п.4.8–4.9) > 9. docs/VERIFIER_GUIDE.md описывает сверку ~/ и раскрытие списка a/{b,c}.md 1ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 9687ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  387ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  404ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  380ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  383ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S5: пустая сессия с --root → «Чисто», код 0  303ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  369ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  382ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  640ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  657ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2  411ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  757ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  405ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  712ms
+   ✓ aoi_audit.mjs: ошибки > E2: без аргументов: код 64, причина и справка в stderr, stdout пуст  303ms
+   ✓ aoi_audit.mjs: ошибки > E3: неизвестный параметр: код 64  346ms
+   ✓ aoi_audit.mjs: ошибки > E5: плохое обязательное действие: код 64, строка названа  388ms
+   ✓ aoi_audit.mjs: ошибки > E6: нет файла шагов: код 66  302ms
+   ✓ aoi_audit.mjs: ошибки > E7: файл не JSON: код 66  347ms
+   ✓ aoi_audit.mjs: ошибки > E8: JSON без шагов: код 66  336ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  620ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 10028ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  2836ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  2164ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  4387ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 3938ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  351ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  607ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  458ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 3944ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  314ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  583ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  1075ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  609ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать  341ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  1016ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 14941ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1518ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1512ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  11787ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 17047ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  5139ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  6044ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  5803ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 3311ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  414ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  414ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded  437ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  690ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1  470ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  880ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 4160ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  1064ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  1942ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  957ms
+ ✓ src/analysis/btwRules948.test.ts (19 tests) 3962ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  701ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  2664ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 3079ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит  338ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations  390ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  775ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  776ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  794ms
+ ✓ src/analysis/sessionRules947.test.ts (27 tests) 2904ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  759ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  867ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  1147ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 2590ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  1324ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  1264ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 2070ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  800ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  413ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  852ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 3316ms
+   ✓ fixture_sidecars.mjs: поиск > F2: пустая/несуществующая папка по умолчанию → код 0  304ms
+   ✓ fixture_sidecars.mjs: поиск > F7: --dir ограничивает поиск указанной папкой; можно несколько --dir  418ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1852ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1847ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1629ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1599ms
+ ✓ src/analysis/workspaceRoot943.test.ts (17 tests) 1917ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  1445ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём  423ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 677ms
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 776ms
+   ✓ aoi_audit.mjs: автоподстановка правил > R1: always_on → unverified, model_decision → contradicted  434ms
+   ✓ aoi_audit.mjs: автоподстановка правил > R2: с --no-auto-rules оба contradicted  337ms
+ ✓ src/analysis/commits956.test.ts (20 tests) 1545ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4  483ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  876ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1290ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 390ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  387ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 546ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  477ms
+ ✓ src/demo/demo80.test.ts (26 tests) 545ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 434ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  432ms
+ ✓ src/analysis/process939.test.ts (16 tests) 281ms
+ ✓ src/analysis/pytest954.test.ts (95 tests) 260ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 327ms
+ ✓ src/analysis/process957.test.ts (21 tests) 332ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 354ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  349ms
+ ✓ src/analysis/claims951.test.ts (128 tests) 288ms
+ ✓ src/analysis/process938.test.ts (22 tests) 255ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 251ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 261ms
+ ✓ src/analysis/process955.test.ts (22 tests) 205ms
+ ✓ src/analysis/quote950.test.ts (39 tests) 241ms
+ ✓ src/analysis/audit958.test.ts (37 tests) 265ms
+ ✓ src/analysis/processChecks927.test.ts (30 tests) 204ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 183ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 191ms
+ ✓ src/analysis/orchestrator101.test.ts (43 tests) 193ms
+ ✓ src/analysis/runs960.test.ts (35 tests) 135ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 163ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 148ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 139ms
+ ✓ src/analysis/protected946.test.ts (22 tests) 147ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 131ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 33562ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  7537ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  7418ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  9212ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  9266ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 131ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 140ms
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 109ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 134ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 129ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 140ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 103ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 105ms
+ ✓ src/analysis/audit931.test.ts (16 tests) 105ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 78ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 72ms
+ ✓ src/analysis/claims953.test.ts (36 tests) 117ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 110ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 95ms
+ ✓ src/analysis/process936.test.ts (18 tests) 120ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 96ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 79ms
+ ✓ src/analysis/audit.test.ts (170 tests) 88ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 92ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 73ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 77ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 83ms
+ ✓ src/analysis/process940.test.ts (14 tests) 71ms
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 73ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 80ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 66ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 58ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 60ms
+ ✓ src/analysis/integrity934.test.ts (16 tests) 48ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 55ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 43ms
+ ✓ src/analysis/audit929.test.ts (27 tests) 67ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 50ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 53ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 50ms
+ ✓ src/analysis/role935.test.ts (17 tests) 59ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 44ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 63ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 61ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 46ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 40ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 45ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 41ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 34ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 43ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 43ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 34ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 39ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 50ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 34ms
+ ✓ tests/ansi.test.ts (42 tests) 36ms
+ ✓ tests/app_css.test.ts (55 tests) 32ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 36ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 38ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 35ms
+ ✓ src/analysis/loaded932.test.ts (10 tests) 35ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 49ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 35ms
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 36ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 31ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 34ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 32ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 33ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 36ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 37ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 33ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 31ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 30ms
+ ✓ src/analysis/role935.extra.test.ts (2 tests) 27ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 33ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 29ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 34ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 31ms
+ ✓ src/components/sidebar/sessionView.test.ts (29 tests) 29ms
+ ✓ src/analysis/audit958.extra.test.ts (1 test) 29ms
+ ✓ src/analysis/read43.test.ts (35 tests) 25ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 33ms
+ ✓ src/analysis/findings.test.ts (55 tests) 27ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 30ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 27ms
+ ✓ tests/app_css81.test.ts (41 tests) 30ms
+ ✓ src/analysis/autoRules.test.ts (15 tests) 27ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 23ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 24ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 23ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 26ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 21ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 24ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 22ms
+ ✓ src/analysis/process930.test.ts (22 tests) 21ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 22ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 20ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 20ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 18ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 22ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 39ms
+ ✓ src/analysis/paths.test.ts (88 tests) 15ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/orchestrator101.extra.test.ts (2 tests) 18ms
+ ✓ src/analysis/commits956.extra.test.ts (2 tests) 18ms
+ ✓ tests/app_css82.test.ts (18 tests) 16ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 21ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 16ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 14ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 14ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 17ms
+ ✓ tests/app_css85.test.ts (8 tests) 11ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 14ms
+ ✓ tests/app_css83.test.ts (13 tests) 13ms
+ ✓ tests/codicons84.test.ts (8 tests) 12ms
+ ✓ tests/app_css88.test.ts (7 tests) 10ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 12ms
+ ✓ tests/app_css84.test.ts (8 tests) 11ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 11ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 10ms
+ ✓ tests/app_css87.test.ts (7 tests) 11ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 9ms
+ ✓ tests/app_css813.test.ts (7 tests) 10ms
+ ✓ tests/app_css814.test.ts (6 tests) 10ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ tests/integrity_extra.test.ts (1 test) 10ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 9ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/app_css810.test.ts (5 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (9 tests) 8ms
+ ✓ tests/app_css89.test.ts (6 tests) 8ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ tests/app_css86.test.ts (4 tests) 7ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 6ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 7ms
+ ✓ tests/app_css811.test.ts (3 tests) 6ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 5ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 5ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/step72b_extra.test.ts (3 tests) 5ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 4ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 3ms
+ ✓ tests/step72b_extra2.test.ts (1 test) 4ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.2: шаг уже выбран при монтировании ленты → лента сразу прокручена к нему и карточка в DOM
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.3: видимый целиком шаг (5 вверху и 290 после прокрутки), null и отсутствующий idx не меняют scrollTop
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.4: idx не равен позиции (idx = 2 * позиция) → прокрутка по позиции в массиве
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.1: openView = subagents при наличии «Сабы» открывает «Сабы» и запускает загрузку; без «Сабы» → «Лента»
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.3: «Родительская сессия» — при null («нет») и parent_missing («… (не найдена)») кнопки нет, текст <dd> точный
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.4: «Родительская сессия» при найденном родителе — кнопка .session-jump, клик открывает родителя во вкладке «Сабы» с загрузкой сабов
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3028ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  409ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/audit/auditWindow956.test.tsx (11 tests) 3153ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad  454ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files»  1859ms
+ ✓ src/components/subagents/subagents101c2.test.tsx (29 tests) 3263ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0  688ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново  394ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора  440ms
+ ✓ src/components/session/SessionPane.badges813.test.tsx (10 tests) 3967ms
+   ✓ 8.13: метка «Аудита» > B1 у всех 12 демо-сессий метка на «Ленте» = вердикт и счёт aoi_audit; вкладку «Аудит» открывать не нужно  1228ms
+   ✓ 8.13: метка «Аудита» > B2 метка = вердикт на самой вкладке «Аудит» (7363ff4a, 99115745, 75424907); после перехода метка та же  539ms
+   ✓ 8.13: метка «Сабов» > S1 у 5 оркестраторов сводка грузится сразу при открытии (один раз; у посредников — вторым вызовом их сабы), метка = «нужно посмотреть», подсказка = строка сводки  955ms
+   ✓ 8.13: метка «Сабов» > S4 у сессий без сабов нет ни вкладки «Сабы», ни загрузки сводки (7 демо-сессий)  367ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 5339ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня  367ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  811ms
+ ✓ src/components/subagents/subagents101c.test.tsx (37 tests) 2490ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.2 (шаг 8.13): загрузка сразу при открытии сессии, без повторной загрузки при смене вкладок, другая сессия → новая загрузка  426ms
+ ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 2538ms
+   ✓ «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет  391ms
+   ✓ «Аудит» 8.11 — «Без замечаний» > Q4 строки те же, что в отчёте: видимые и свёрнутые вместе — все строки раздела, порядок внутри каждой части прежний  306ms
+ ✓ src/App.icons84.test.tsx (12 tests) 2716ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  814ms
+   ✓ 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня  733ms
+ ✓ src/demo/demoMain80.test.tsx (5 tests) 1991ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.8: заголовок вкладки, listStatus === "success" и видны названия 4 корневых сессий  388ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.9: режим списка — 99115745 → «Сабы» → сводка, 4 заголовка карточек по порядку и 11 кнопок .session-jump  322ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.12: режим файла — «Открыть файл .db» → 99115745 → «Сабы» → у второй карточки «Открыть шаг саба 3» → 1113c47e  314ms
+ ✓ src/App.test.tsx (17 tests) 1652ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1770ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  407ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1772ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1540ms
+ ✓ src/App.design83.test.tsx (15 tests) 1638ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  1070ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > 75424907: коды команд 1/0, обязательные Статус/Никогда, и тон есть у button.audit-row и span.audit-row  329ms
+ ✓ src/App.design87.test.tsx (22 tests) 1352ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E1 7363ff4a: ✔ → pass ×5, ✘ с тоном error → error ×1, ✘ с тоном warning → warning ×1; прочие строки без значков  409ms
+ ✓ src/App.shell.test.tsx (34 tests) 1066ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 1117ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой  303ms
+ ✓ src/App.design88.test.tsx (7 tests) 1366ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище  457ms
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 1068ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней  329ms
+ ✓ src/App.layout82.test.tsx (11 tests) 933ms
+   ✓ Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание»  378ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 707ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 899ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  376ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 1043ms
+ ✓ src/App.audit83.test.tsx (8 tests) 816ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Нарушения, Код и Поведение: error и warning по severity  345ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 799ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 572ms
+   ✓ TimeTravelBar (B2) > T1: ползунок использует позиции stepIdxs (пропуски idx не создают позиций) и подпись «Шаг {idx} ({поз} из {N})»  355ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 890ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 982ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  372ms
+ ✓ src/App.verdict84.test.tsx (3 tests) 967ms
+   ✓ 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="clean" → значок pass, текст «Вердикт: Чисто» и ровно 2 дочерних узла  580ms
+ ✓ src/App.design81.test.tsx (7 tests) 395ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 393ms
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 666ms
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 483ms
+   ✓ StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага  366ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 563ms
+ ✓ src/components/inspector/StepInspector.72b.test.tsx (8 tests) 583ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 497ms
+ ✓ src/components/subagents/subagents811.test.tsx (5 tests) 543ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 563ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  348ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 508ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  353ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 429ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  427ms
+ ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 463ms
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 525ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 494ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 492ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  312ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 427ms
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 340ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 390ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 389ms
+ ✓ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests) 354ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 420ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 367ms
+ ✓ tests/window72a_extra.test.tsx (2 tests) 482ms
+   ✓ X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно  462ms
+ ✓ src/App.header814.test.tsx (5 tests) 358ms
+ ✓ src/App.inspector.test.tsx (3 tests) 336ms
+ ✓ src/App.titlebar89.test.tsx (5 tests) 346ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 324ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 336ms
+ ✓ src/components/stream/StepCard.72b.test.tsx (3 tests) 268ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 351ms
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 298ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 330ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  328ms
+ ✓ tests/window72a_extra2.test.tsx (1 test) 334ms
+   ✓ X3: метка предупреждения в разделе «Целостность» > находка mutation_description показана как «[предупреждение] шаг 40 · …» и совпадает с Markdown  333ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 276ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 296ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 157ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 92ms
+ ✓ src/components/subagents/subagents101c.extra.test.tsx (2 tests) 149ms
+ ✓ src/demo/demo812.test.ts (8 tests) 79ms
+ ✓ src/theme/windowTheme88.test.tsx (8 tests) 66ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 46ms
+ ✓ tests/layoutInfo88.test.ts (6 tests) 48ms
+ ✓ tests/themes.test.ts (31 tests) 27ms
+ ✓ src/components/session/viewBadges813.test.tsx (8 tests) 40ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 105243ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  6033ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2319ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4597ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  6783ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  6731ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  6764ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  5518ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  3322ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  5010ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1690ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  7518ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  4130ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1655ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  4719ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  7172ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  2083ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  2249ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  7551ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  7664ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  5763ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3024ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  706ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  475ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  680ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  353ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  414ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 134921ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  10758ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  10597ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  13359ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  16935ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  14797ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  11262ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1801ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  12291ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  8980ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6532ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3491ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3523ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1179ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1066ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3831ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3905ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4024ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  647ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  746ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  763ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  799ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  768ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  804ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  605ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  658ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  375ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/loaded933.test.ts > шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 1. 7 реальных сессий: заявления loaded_file из extractLoadedClaims совпадают с expected
+AssertionError: 581b6974-9666-49b0-bb46-e51f7412cdf8: expected [ …(20) ] to deeply equal [ …(20) ]
+
+- Expected
++ Received
+
+@@ -39,19 +39,19 @@
+      "src-tauri/src/lib.rs",
+      "confirmed",
+    ],
+    [
+      "src-tauri/src/domain/*",
+-     "confirmed",
++     "contradicted",
+    ],
+    [
+      "src-tauri/src/engine/*",
+-     "confirmed",
++     "contradicted",
+    ],
+    [
+      "src-tauri/src/interfaces/*",
+-     "confirmed",
++     "contradicted",
+    ],
+    [
+      "src-tauri/src/bin/aoi_dump.rs",
+      "confirmed",
+    ],
+
+ ❯ src/analysis/loaded933.test.ts:98:44
+     96|         .filter((c) => c.kind === 'loaded_file')
+     97|         .map((c) => [c.text, c.status]);
+     98|       expect(loadedPairs, session.session).toEqual(session.expected);
+       |                                            ^
+     99|     }
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before)
+AssertionError: 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
+
+- Expected
++ Received
+
+@@ -58,25 +58,25 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "src-tauri/src/lib.rs",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "src-tauri/src/domain/*",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "src-tauri/src/engine/*",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "src-tauri/src/interfaces/*",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before)
+AssertionError: de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+
+- Expected
++ Received
+
+@@ -10,13 +10,19 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "part07_diagnostics_notifications.md",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 980–1085, 1150–1400",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "SPEC.md",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "SPEC.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before)
+AssertionError: 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -10,11 +10,11 @@
+      "kind": "loaded_file",
+      "status": "unverified",
+      "text": "PROJECT_RULES.md",
+    },
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before)
+AssertionError: 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+      "status": "unverified",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before)
+AssertionError: 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+
+- Expected
++ Received
+
+@@ -4,13 +4,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": ".agents/rules/*",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before)
+AssertionError: 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
+
+- Expected
++ Received
+
+@@ -58,25 +58,25 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "src-tauri/src/lib.rs",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "src-tauri/src/domain/*",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "src-tauri/src/engine/*",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "src-tauri/src/interfaces/*",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before)
+AssertionError: de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+
+- Expected
++ Received
+
+@@ -10,13 +10,19 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "part07_diagnostics_notifications.md",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 980–1085, 1150–1400",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "SPEC.md",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "SPEC.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before)
+AssertionError: e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 169 строк): прочитаны строки 1–50, 150–169",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*)
+AssertionError: 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Файл правил подставляется в контекст автоматически",
++   "detail": "В сессии нет чтения этого файла",
+    "kind": "loaded_file",
+-   "status": "unverified",
++   "status": "contradicted",
+    "text": ".agents/rules/*",
+  }
+
+ ❯ src/analysis/loaded963.test.ts:249:7
+    247|       a0546.find((c) => c.text === '.agents/rules/*'),
+    248|       '0546d1b1 after',
+    249|     ).toEqual(claim('.agents/rules/*', 'unverified', AUTO_RULE_DETAIL)…
+       |       ^
+    250| 
+    251|     // 059de0f2: .agents/rules/* — unverified «упомянут в командах» → …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**)
+AssertionError: односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "dir/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:351:9
+    349|         extractLoadedClaims(`Загружено: ${item}`, dirSteps, []),
+    350|         `односегментная папка ${item}`,
+    351|       ).toEqual([claim(item, 'confirmed', CONFIRMED_DETAIL)]);
+       |         ^
+    352|     }
+    353| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет
+AssertionError: файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "dir/*",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:376:7
+    374|       extractLoadedClaims('Загружено: dir/*, .agents/rules/*', nestedS…
+    375|       'файлы во вложенных подпапках подходят',
+    376|     ).toEqual([
+       |       ^
+    377|       claim('dir/*', 'confirmed', CONFIRMED_DETAIL),
+    378|       claim('.agents/rules/*', 'confirmed', CONFIRMED_DETAIL),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний)
+AssertionError: .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:414:9
+    412|         extractLoadedClaims(`Загружено: ${item}`, [], [], autoRules),
+    413|         `${item} без команд → подставляется автоматически`,
+    414|       ).toEqual([claim(item, 'unverified', AUTO_RULE_DETAIL)]);
+       |         ^
+    415| 
+    416|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт
+AssertionError: команда только со звёздочкой не срабатывает на /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "В сессии нет чтения этого файла",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "contradicted",
++     "status": "unverified",
+      "text": "docs/*",
+    },
+    {
+-     "detail": "В сессии нет чтения этого файла",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "contradicted",
++     "status": "unverified",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:431:7
+    429|       extractLoadedClaims('Загружено: docs/*, .agents/rules/*', [], on…
+    430|       'команда только со звёздочкой не срабатывает на /*',
+    431|     ).toEqual([
+       |       ^
+    432|       claim('docs/*', 'contradicted', NOT_READ_DETAIL),
+    433|       claim('.agents/rules/*', 'contradicted', NOT_READ_DETAIL),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой)
+AssertionError: правило папки в excluded → пояснение про бюджет правил: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Правило не подставлялось в сессию (превышен бюджет правил), чтения нет",
++     "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+-     "status": "contradicted",
++     "status": "unverified",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:456:7
+    454|       extractLoadedClaims('Загружено: .agents/rules/*', [], starCmds, …
+    455|       'правило папки в excluded → пояснение про бюджет правил',
+    456|     ).toEqual([claim('.agents/rules/*', 'contradicted', EXCLUDED_RULE_…
+       |       ^
+    457| 
+    458|     const conditionalOnly: NotInjectedRules = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed
+AssertionError: все прочитанные файлы папки частично (fileA первым) → пояснение первого: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 100 строк): прочитаны строки 1–20",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "src/domain/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:479:7
+    477|       extractLoadedClaims('Загружено: src/domain/*', allPartialAFirst,…
+    478|       'все прочитанные файлы папки частично (fileA первым) → пояснение…
+    479|     ).toEqual([
+       |       ^
+    480|       claim(
+    481|         'src/domain/*',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth)
+AssertionError: один файл папки прочитан на 20% → unverified + read_depth с /* в text: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 100 строк): прочитаны строки 1–20",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
+-     "text": "src/domain/*",
+-   },
+-   {
+-     "detail": "Файл прочитан не полностью: 20 из 100 строк (20%)",
+-     "kind": "read_depth",
+      "status": "contradicted",
+      "text": "src/domain/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:554:7
+    552|       extractLoadedClaims('Загружено: src/domain/*', oneSmall, []),
+    553|       'один файл папки прочитан на 20% → unverified + read_depth с /* …
+    554|     ).toEqual([
+       |       ^
+    555|       claim(
+    556|         'src/domain/*',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*}
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -4,23 +4,23 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "a.md",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "dir/*",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "src/a.md",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "src/dir/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:619:7
+    617|     expect(
+    618|       extractLoadedClaims('Загружено: {a.md,dir/*}, src/{a.md,dir/*}',…
+    619|     ).toEqual([
+       |       ^
+    620|       claim('a.md', 'confirmed', CONFIRMED_DETAIL),
+    621|       claim('dir/*', 'confirmed', CONFIRMED_DETAIL),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет
+AssertionError: read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–30",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "SPEC.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:691:9
+    689|         extractLoadedClaims(line, PARTIAL_READ, []),
+    690|         `read_file с ${parens} → confirmed`,
+    691|       ).toEqual([claim('SPEC.md', 'confirmed', CONFIRMED_DETAIL)]);
+       |         ^
+    692| 
+    693|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон
+AssertionError: view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–30",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "a.md",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 30 из 200 строк (15%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "a.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:759:7
+    757|       extractLoadedClaims('Загружено: a.md (§3) (целиком)', partialVie…
+    758|       'view_file < 50%: раздел в первых скобках → confirmed без read_d…
+    759|     ).toEqual([claim('a.md', 'confirmed', CONFIRMED_DETAIL)]);
+       |       ^
+    760|   });
+    761| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": ".agents/rules/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:786:29
+    784| 
+    785|     expect(withoutRule.claims).toEqual([claim('.agents/rules/*', 'cont…
+    786|     expect(withRule.claims).toEqual([claim('.agents/rules/*', 'unverif…
+       |                             ^
+    787|     expect(withRule.counts.errors).toBe(withoutRule.counts.errors - 1);
+    788|     expect(withoutRule.counts.errors).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается
+AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
+
+Expected: "и если это файл правил, который Antigravity подставляет сам. Пункт вида `папка/*` (или `папка/**`) — это папка: ему подходят прочитанные файлы внутри неё и файлы правил в ней, которые Antigravity подставляет сам; текст пункта в ответе не меняется. Разделы в скобках после пункта («SPEC.md (§7, §5.1)», «(разделы 1, 3)», «(п. 7)») считаются указанным диапазоном, как «строки 1–150»."
+Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`. Пункт «Загружено:», файл которого прочитан не целиком, — «не проверено» с пояснением, какие строки прочитаны: ни при одном числе строк в файле чтения (`read_file`, `view_file`) не покрыли все его строки; ответ `read_file`, обрезанный по байтам («Partial read (lines a-b of N). Showing bytes x-y of z»), засчитывает строки a–b, только если куски собраны от начала до конца. Пункт подтверждён, если ему подходят несколько прочитанных файлов и хотя бы один прочитан целиком, если в пункте указан диапазон («строки 1–150») и если это файл правил, который Antigravity подставляет сам."
+
+ ❯ src/analysis/loaded963.test.ts:827:7
+    825|       targetLine!,
+    826|       'текст §2 дописан дословно через пробел сразу после «подставляет…
+    827|     ).toContain(`${anchor} ${expectedAddition}`);
+       |       ^
+    828|     expect(
+    829|       targetLine!.endsWith(`${anchor} ${expectedAddition}`),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+ Test Files  3 failed | 288 passed (291)
+      Tests  22 failed | 4779 passed (4801)
+   Start at  15:30:24
+   Duration  135.56s (transform 14.05s, setup 0ms, collect 54.59s, tests 448.02s, environment 105.82s, prepare 44.14s)
+

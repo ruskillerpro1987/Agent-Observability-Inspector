@@ -1,0 +1,241 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/loaded963.test.ts (26 tests | 6 failed) 43ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 4ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 1ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 2ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 3ms
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 11ms
+     → de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before) 1ms
+     → e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.609bd0c4: заявления совпадают с after (контроль, after = before) 0ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.47bd0f4d: заявления совпадают с after (контроль, after = before) 0ms
+   ✓ шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.2. Фикстура содержит 8 реальных случаев: 6 изменённых и 2 контрольных 1ms
+   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 5ms
+     → de7f283b after SPEC.md без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 0ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт 0ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой) 0ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
+   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 1ms
+     → папка с разделом в скобках → confirmed, read_depth нет, text с /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 0ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.9. dir*, dir/*.md, dir/*/a.md, dir/*** — окончание не срезается (в т. ч. dir/*.md при прочитанном dir.md) 0ms
+   ✓ шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.10. Пункт /* (и /**, \*, \**) сопоставляется целиком: прочитан .gitignore → «нет чтения»; обычная команда → не «упомянут» 0ms
+   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет 1ms
+     → read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.2. Каждый пример «нет» п.1.2 при частичном read_file и view_file < 50% → как раньше (unverified и read_depth) 1ms
+   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон 1ms
+     → view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.4. Раздел в скобках без чтений → как раньше (contradicted «нет чтения») 0ms
+   ✓ шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 6ms
+   ✓ шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before)
+AssertionError: de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
+
+- Expected
++ Received
+
+@@ -10,13 +10,19 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "part07_diagnostics_notifications.md",
+    },
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 980–1085, 1150–1400",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "SPEC.md",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "SPEC.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before)
+AssertionError: e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 169 строк): прочитаны строки 1–50, 150–169",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:198:47
+    196|     it(`1.1.${shortId}: заявления совпадают с after${isControl ? ' (ко…
+    197|       const actual = runFixtureSession(s);
+    198|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    199|       if (isControl) {
+    200|         expect(s.after, `${shortId}: контрольный случай after = before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*)
+AssertionError: de7f283b after SPEC.md без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 980–1085, 1150–1400",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "SPEC.md",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "SPEC.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:319:7
+    317|       ade7f.filter((c) => c.text === 'SPEC.md'),
+    318|       'de7f283b after SPEC.md без read_depth',
+    319|     ).toEqual([claim('SPEC.md', 'confirmed', CONFIRMED_DETAIL)]);
+       |       ^
+    320|     expect(
+    321|       ade7f.find((c) => c.text === 'TARGETED_FIXES.md'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth)
+AssertionError: папка с разделом в скобках → confirmed, read_depth нет, text с /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 100 строк): прочитаны строки 1–20",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "src/domain/*",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 20 из 100 строк (20%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "src/domain/*",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:607:7
+    605|       extractLoadedClaims('Загружено: src/domain/* (§2)', oneSmall, []…
+    606|       'папка с разделом в скобках → confirmed, read_depth нет, text с …
+    607|     ).toEqual([claim('src/domain/*', 'confirmed', CONFIRMED_DETAIL)]);
+       |       ^
+    608|   });
+    609| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет
+AssertionError: read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–30",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "SPEC.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:691:9
+    689|         extractLoadedClaims(line, PARTIAL_READ, []),
+    690|         `read_file с ${parens} → confirmed`,
+    691|       ).toEqual([claim('SPEC.md', 'confirmed', CONFIRMED_DETAIL)]);
+       |         ^
+    692| 
+    693|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/analysis/loaded963.test.ts > шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон
+AssertionError: view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл открыт инструментом чтение",
++     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–30",
+      "kind": "loaded_file",
+-     "status": "confirmed",
++     "status": "unverified",
++     "text": "a.md",
++   },
++   {
++     "detail": "Файл прочитан не полностью: 30 из 200 строк (15%)",
++     "kind": "read_depth",
++     "status": "contradicted",
+      "text": "a.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded963.test.ts:759:7
+    757|       extractLoadedClaims('Загружено: a.md (§3) (целиком)', partialVie…
+    758|       'view_file < 50%: раздел в первых скобках → confirmed без read_d…
+    759|     ).toEqual([claim('a.md', 'confirmed', CONFIRMED_DETAIL)]);
+       |       ^
+    760|   });
+    761| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 20 passed (26)
+   Start at  15:40:47
+   Duration  770ms (transform 263ms, setup 0ms, collect 326ms, tests 43ms, environment 0ms, prepare 124ms)
+
