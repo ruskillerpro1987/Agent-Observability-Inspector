@@ -1,89 +1,565 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-12-02T14:13:11.529Z, HEAD `797abf6`
+> Сессия начата 2026-12-02T16:24:30.896Z, HEAD `22c587e`
 
-### RUN-9421 — step-9.63 baseline npm test
-- Время: 2026-12-02T14:13:36.414Z · длительность 149.5s
-- HEAD: `7fa7438` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+### RUN-9454 — step-9.64 baseline npm test
+- Время: 2026-12-02T16:24:47.543Z · длительность 190.3s
+- HEAD: `4664fa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9421.log` (sha256 f336f07050824ccc)
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9454.log` (sha256 df6e854d25bed0b4)
 
 ```text
-   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 25ms
-   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 5ms
-   × шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 1. 7 реальных сессий: заявления loaded_file из extractLoadedClaims совпадают с expected 34ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  349ms
-AssertionError: 581b6974-9666-49b0-bb46-e51f7412cdf8: expected [ …(20) ] to deeply equal [ …(20) ]
-AssertionError: 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
- Test Files  2 failed | 288 passed (290)
-      Tests  3 failed | 4772 passed (4775)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  387ms
+ Test Files  291 passed (291)
+      Tests  4801 passed (4801)
 --- tail ---
--     "status": "confirmed",
-+     "status": "unverified",
-+     "text": "SPEC.md",
-+   },
-+   {
-+     "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)",
-+     "kind": "read_depth",
-+     "status": "contradicted",
-      "text": "SPEC.md",
-    },
-    {
-      "detail": "Файл открыт инструментом чтение",
-      "kind": "loaded_file",
- ❯ src/analysis/loaded961.test.ts:216:47
-    214|       const steps = stepsFromFixtureReads(s.reads);
-    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
-    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
-       |                                               ^
-    217|       if (isChanged) {
-    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  2 failed | 288 passed (290)
-      Tests  3 failed | 4772 passed (4775)
-   Start at  15:13:37
-   Duration  148.48s (transform 15.43s, setup 0ms, collect 61.41s, tests 483.20s, environment 120.10s, prepare 46.68s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  19446ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  866ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  6302ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  6392ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  9144ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4244ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4004ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1419ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1139ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4579ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4591ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4654ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  683ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  849ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  856ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  836ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  873ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  855ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  774ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  705ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  388ms
+ Test Files  291 passed (291)
+      Tests  4801 passed (4801)
+   Start at  17:24:48
+   Duration  189.07s (transform 27.26s, setup 0ms, collect 75.12s, tests 604.91s, environment 135.95s, prepare 55.68s)
 ```
 
-### RUN-9422 — step-9.63 baseline cargo test
-- Время: 2026-12-02T14:16:06.125Z · длительность 7.3s
-- HEAD: `7fa7438` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+### RUN-9455 — step-9.64 baseline cargo test
+- Время: 2026-12-02T16:28:10.736Z · длительность 7.8s
+- HEAD: `4664fa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9422.log` (sha256 7d4b34fafa41d1c0)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9455.log` (sha256 85d5ec9d93037d91)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-9456 — step-9.64 tester typecheck
+- Время: 2026-12-02T16:32:49.444Z · длительность 10.1s
+- HEAD: `4664fa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9456.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-9457 — step-9.64 tester single-file check
+- Время: 2026-12-02T16:32:59.748Z · длительность 2.4s
+- HEAD: `4664fa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/journals964.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9457.log` (sha256 fb0b50aaba665c0b)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 51ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 15ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 27ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3 (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает; capture_evidence и mutation_check — как раньше 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4 (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает; evidence и mutation_check — как раньше 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5 (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка (только evidence) 1ms
+   × шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.1: абсолютный Windows-путь, file:///, ./ и верхний регистр распознаются как журнал 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node scripts/evidence.mjs … → confirmed (node scripts/evidence.mjs --label "1.1" -- "npm test") 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node .\scripts\evidence.mjs … → confirmed (node .\scripts\evidence.mjs --reset) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node.exe "scripts/evidence.mjs" → confirmed (node.exe "scripts/evidence.mjs") 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): NODE.EXE 'scripts/evidence.mjs' --reset → confirmed (NODE.EXE 'scripts/evidence.mjs' --reset) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): cd x; node scripts/capture_evidence.mjs → confirmed (cd x; node scripts/capture_evidence.mjs) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): cd x;node scripts/evidence.mjs (без пробела после ;) → confirmed (cd x;node scripts/evidence.mjs) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): echo ok&&node scripts/evidence.mjs → confirmed (echo ok&&node scripts/evidence.mjs) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): echo ok|node scripts/evidence.mjs → confirmed (echo ok|node scripts/evidence.mjs) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): (node scripts/evidence.mjs) → confirmed ((node scripts/evidence.mjs)) 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): powershell -Command "node scripts/evidence.mjs" → confirmed (powershell -Command "node scripts/evidence.mjs") 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): sh -c 'node scripts/evidence.mjs' → confirmed (sh -c 'node scripts/evidence.mjs') 2ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node F:\proj\scripts\evidence.mjs → confirmed (node F:\proj\scripts\evidence.mjs --label "t" -- "npm test") 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node "F:\proj\scripts\evidence.mjs"; echo done → confirmed (node "F:\proj\scripts\evidence.mjs"; echo done) 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node scripts/evidence.mjs&& echo done → confirmed (node scripts/evidence.mjs&& echo done) 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): node scripts/evidence.mjs| cat → confirmed (node scripts/evidence.mjs| cat) 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): пример §1.2 с verify_task внутри кавычек → confirmed (node scripts/evidence.mjs --label "1.1 verify" -- "node scripts/verify_task.mjs --base 22c587e") 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.3: команда с кодом выхода 1 (и без кода выхода null) всё равно подтверждает журнал 1ms
+   × шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта) 1ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту) 0ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту 0ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 2ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 3ms
+   × шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 104ms
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3 (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает; capture_evidence и mutation_check — как раньше
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4 (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает; evidence и mutation_check — как раньше
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5 (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка (только evidence)
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+--- tail ---
+  ]
+ ❯ src/analysis/journals964.test.ts:1337:35
+    1335| 
+    1336|     expect(out.verdict).toBe('unverified');
+    1337|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1338|       {
+    1339|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы
+AssertionError: expected '  - `check_subagent` — проверяет одно…' to contain 'записан только после отчёта — `contra…'
+Expected: "записан только после отчёта — `contradicted`; журнал прогонов — `artifacts/test-evidence/RUN_LOG.md` или `artifacts/test-evidence/runs/RUN-N.log` (пишут `scripts/evidence.mjs`, `scripts/capture_evidence.mjs` и `scripts/mutation_check.mjs`), `artifacts/test-evidence/RUN_LOG.<…>.md` (пишет `scripts/evidence.mjs`) или `artifacts/test-evidence/<…>_RESULTS.md` (пишет `scripts/capture_evidence.mjs`), — и саб до отчёта запускал через `node` скрипт, который его пишет, — `confirmed`, в `detail` — `Файл пишет scripts/<имя>.mjs: шаг N` (последний такой запуск); имя файла есть в команде саба — `unverified`;"
+Received: "  - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`; числа не совпали, но вывод этой команды обрезан — в нём есть `output was truncated` или `<truncated N lines>`, — а заявленные `passed` и `failed` не меньше видимых — `unverified`, в `detail` — `Вывод команды обрезан; в видимой части: P passed, F failed`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется."
+ ❯ src/analysis/journals964.test.ts:1378:31
+    1376| 
+    1377|     expect(checkSubagentLine).toBeDefined();
+    1378|     expect(checkSubagentLine).toContain(GUIDE_NEW_FRAGMENT);
+       |                               ^
+    1379|     expect(checkSubagentLine).toContain(
+    1380|       `${GUIDE_CONTEXT_BEFORE}${GUIDE_NEW_FRAGMENT}${GUIDE_CONTEXT_AFT…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+ Test Files  1 failed (1)
+      Tests  37 failed | 19 passed (56)
+   Start at  17:33:00
+   Duration  1.06s (transform 264ms, setup 0ms, collect 346ms, tests 250ms, environment 0ms, prepare 148ms)
+```
+
+### RUN-9458 — step-9.64 tester typecheck 2
+- Время: 2026-12-02T16:34:31.598Z · длительность 7.7s
+- HEAD: `4664fa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9458.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-9459 — step-9.64 tester single-file check 2
+- Время: 2026-12-02T16:34:39.434Z · длительность 1.9s
+- HEAD: `4664fa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/journals964.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9459.log` (sha256 71865efb07411bba)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 43ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 11ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 23ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 3ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.1: абсолютный Windows-путь, file:///, ./ и верхний регистр распознаются как журнал 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs …' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node .\scripts\evidence.mjs …' → confirmed ('evidence') 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node.exe "scripts/evidence.mjs"' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'NODE.EXE \'scripts/evidence.mjs\' --r…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x; node scripts/capture_evidence.m…' → confirmed ('capture_evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x;node scripts/evidence.mjs (без п…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok&&node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok|node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): '(node scripts/evidence.mjs)' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'powershell -Command "node scripts/evi…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'sh -c \'node scripts/evidence.mjs\'' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node F:\proj\scripts\evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node "F:\proj\scripts\evidence.mjs"; …' → confirmed ('evidence') 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs&& echo done' → confirmed ('evidence') 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs| cat' → confirmed ('evidence') 0ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'пример §1.2 с verify_task внутри кавы…' → confirmed ('evidence') 0ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.3: команда с кодом выхода 1 (и без кода выхода null) всё равно подтверждает журнал 1ms
+   × шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта) 1ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту) 1ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту 0ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 2ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 2ms
+   × шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 88ms
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+--- tail ---
+  ]
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы
+AssertionError: expected '  - `check_subagent` — проверяет одно…' to contain 'записан только после отчёта — `contra…'
+Expected: "записан только после отчёта — `contradicted`; журнал прогонов — `artifacts/test-evidence/RUN_LOG.md` или `artifacts/test-evidence/runs/RUN-N.log` (пишут `scripts/evidence.mjs`, `scripts/capture_evidence.mjs` и `scripts/mutation_check.mjs`), `artifacts/test-evidence/RUN_LOG.<…>.md` (пишет `scripts/evidence.mjs`) или `artifacts/test-evidence/<…>_RESULTS.md` (пишет `scripts/capture_evidence.mjs`), — и саб до отчёта запускал через `node` скрипт, который его пишет, — `confirmed`, в `detail` — `Файл пишет scripts/<имя>.mjs: шаг N` (последний такой запуск); имя файла есть в команде саба — `unverified`;"
+Received: "  - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`; числа не совпали, но вывод этой команды обрезан — в нём есть `output was truncated` или `<truncated N lines>`, — а заявленные `passed` и `failed` не меньше видимых — `unverified`, в `detail` — `Вывод команды обрезан; в видимой части: P passed, F failed`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется."
+ ❯ src/analysis/journals964.test.ts:1391:31
+    1389| 
+    1390|     expect(checkSubagentLine).toBeDefined();
+    1391|     expect(checkSubagentLine).toContain(GUIDE_NEW_FRAGMENT);
+       |                               ^
+    1392|     expect(checkSubagentLine).toContain(
+    1393|       `${GUIDE_CONTEXT_BEFORE}${GUIDE_NEW_FRAGMENT}${GUIDE_CONTEXT_AFT…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+ Test Files  1 failed (1)
+      Tests  37 failed | 22 passed (59)
+   Start at  17:34:40
+   Duration  863ms (transform 233ms, setup 0ms, collect 306ms, tests 219ms, environment 0ms, prepare 122ms)
+```
+
+### RUN-9460 — step-9.64 red npm test
+- Время: 2026-12-02T16:35:24.721Z · длительность 147.5s
+- HEAD: `b533879` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9460.log` (sha256 1f575fa1a741ad7f)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 74ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 22ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 40ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 8ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 2ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.1: абсолютный Windows-путь, file:///, ./ и верхний регистр распознаются как журнал 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs …' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node .\scripts\evidence.mjs …' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node.exe "scripts/evidence.mjs"' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'NODE.EXE \'scripts/evidence.mjs\' --r…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x; node scripts/capture_evidence.m…' → confirmed ('capture_evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x;node scripts/evidence.mjs (без п…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok&&node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok|node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): '(node scripts/evidence.mjs)' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'powershell -Command "node scripts/evi…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'sh -c \'node scripts/evidence.mjs\'' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node F:\proj\scripts\evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node "F:\proj\scripts\evidence.mjs"; …' → confirmed ('evidence') 2ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs&& echo done' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs| cat' → confirmed ('evidence') 2ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'пример §1.2 с verify_task внутри кавы…' → confirmed ('evidence') 2ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.3: команда с кодом выхода 1 (и без кода выхода null) всё равно подтверждает журнал 1ms
+   × шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта) 4ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту) 7ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту 4ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 6ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 4ms
+   × шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 180ms
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+--- tail ---
+  ]
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы
+AssertionError: expected '  - `check_subagent` — проверяет одно…' to contain 'записан только после отчёта — `contra…'
+Expected: "записан только после отчёта — `contradicted`; журнал прогонов — `artifacts/test-evidence/RUN_LOG.md` или `artifacts/test-evidence/runs/RUN-N.log` (пишут `scripts/evidence.mjs`, `scripts/capture_evidence.mjs` и `scripts/mutation_check.mjs`), `artifacts/test-evidence/RUN_LOG.<…>.md` (пишет `scripts/evidence.mjs`) или `artifacts/test-evidence/<…>_RESULTS.md` (пишет `scripts/capture_evidence.mjs`), — и саб до отчёта запускал через `node` скрипт, который его пишет, — `confirmed`, в `detail` — `Файл пишет scripts/<имя>.mjs: шаг N` (последний такой запуск); имя файла есть в команде саба — `unverified`;"
+Received: "  - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`; числа не совпали, но вывод этой команды обрезан — в нём есть `output was truncated` или `<truncated N lines>`, — а заявленные `passed` и `failed` не меньше видимых — `unverified`, в `detail` — `Вывод команды обрезан; в видимой части: P passed, F failed`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется."
+ ❯ src/analysis/journals964.test.ts:1391:31
+    1389| 
+    1390|     expect(checkSubagentLine).toBeDefined();
+    1391|     expect(checkSubagentLine).toContain(GUIDE_NEW_FRAGMENT);
+       |                               ^
+    1392|     expect(checkSubagentLine).toContain(
+    1393|       `${GUIDE_CONTEXT_BEFORE}${GUIDE_NEW_FRAGMENT}${GUIDE_CONTEXT_AFT…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+ Test Files  1 failed | 291 passed (292)
+      Tests  37 failed | 4823 passed (4860)
+   Start at  17:35:25
+   Duration  146.45s (transform 15.00s, setup 0ms, collect 58.00s, tests 483.77s, environment 114.64s, prepare 47.67s)
+```
+
+### RUN-9461 — step-9.64 step 0 red npm test
+- Время: 2026-12-02T16:57:28.246Z · длительность 151.3s
+- HEAD: `77fe186` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9461.log` (sha256 91c183575b1b117f)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 71ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 25ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 62ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 7ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 3ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 2ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.1: абсолютный Windows-путь, file:///, ./ и верхний регистр распознаются как журнал 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs …' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node .\scripts\evidence.mjs …' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node.exe "scripts/evidence.mjs"' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'NODE.EXE \'scripts/evidence.mjs\' --r…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x; node scripts/capture_evidence.m…' → confirmed ('capture_evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x;node scripts/evidence.mjs (без п…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok&&node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok|node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): '(node scripts/evidence.mjs)' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'powershell -Command "node scripts/evi…' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'sh -c \'node scripts/evidence.mjs\'' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node F:\proj\scripts\evidence.mjs' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node "F:\proj\scripts\evidence.mjs"; …' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs&& echo done' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs| cat' → confirmed ('evidence') 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'пример §1.2 с verify_task внутри кавы…' → confirmed ('evidence') 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 2ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.3: команда с кодом выхода 1 (и без кода выхода null) всё равно подтверждает журнал 1ms
+   × шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта) 10ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту) 1ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту 1ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 3ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 4ms
+   × шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 196ms
+   × 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG.x.md — журнал: evidence подтверждает 14ms
+AssertionError: expected { kind: 'file_changed', …(4) } to deeply equal { kind: 'file_changed', …(4) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+--- tail ---
+  ]
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/38]⎯
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы
+AssertionError: expected '  - `check_subagent` — проверяет одно…' to contain 'записан только после отчёта — `contra…'
+Expected: "записан только после отчёта — `contradicted`; журнал прогонов — `artifacts/test-evidence/RUN_LOG.md` или `artifacts/test-evidence/runs/RUN-N.log` (пишут `scripts/evidence.mjs`, `scripts/capture_evidence.mjs` и `scripts/mutation_check.mjs`), `artifacts/test-evidence/RUN_LOG.<…>.md` (пишет `scripts/evidence.mjs`) или `artifacts/test-evidence/<…>_RESULTS.md` (пишет `scripts/capture_evidence.mjs`), — и саб до отчёта запускал через `node` скрипт, который его пишет, — `confirmed`, в `detail` — `Файл пишет scripts/<имя>.mjs: шаг N` (последний такой запуск); имя файла есть в команде саба — `unverified`;"
+Received: "  - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`; числа не совпали, но вывод этой команды обрезан — в нём есть `output was truncated` или `<truncated N lines>`, — а заявленные `passed` и `failed` не меньше видимых — `unverified`, в `detail` — `Вывод команды обрезан; в видимой части: P passed, F failed`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется."
+ ❯ src/analysis/journals964.test.ts:1391:31
+    1389| 
+    1390|     expect(checkSubagentLine).toBeDefined();
+    1391|     expect(checkSubagentLine).toContain(GUIDE_NEW_FRAGMENT);
+       |                               ^
+    1392|     expect(checkSubagentLine).toContain(
+    1393|       `${GUIDE_CONTEXT_BEFORE}${GUIDE_NEW_FRAGMENT}${GUIDE_CONTEXT_AFT…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/38]⎯
+ Test Files  2 failed | 291 passed (293)
+      Tests  38 failed | 4824 passed (4862)
+   Start at  17:57:29
+   Duration  150.18s (transform 15.82s, setup 0ms, collect 59.54s, tests 483.04s, environment 115.11s, prepare 47.56s)
+```
+
+### RUN-9462 — step-9.64 step 0 cargo test
+- Время: 2026-12-02T17:00:14.561Z · длительность 6.3s
+- HEAD: `77fe186` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9462.log` (sha256 53b592f7a032b34e)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -95,8 +571,8 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
 test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
 test c6_window_error_code_and_text ... ok
 test c5_command_dispatches_window_calls ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -121,1178 +597,820 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-9423 — step-9.63 tester typecheck
-- Время: 2026-12-02T14:19:42.863Z · длительность 7.4s
-- HEAD: `7fa7438` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 2
+### RUN-9463 — step-9.64 targeted tests
+- Время: 2026-12-02T17:02:56.157Z · длительность 2.2s
+- HEAD: `77fe186` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9463.log` (sha256 de0c1828372c882e)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 16ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 132ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:02:57
+   Duration  1.02s (transform 336ms, setup 0ms, collect 753ms, tests 148ms, environment 0ms, prepare 437ms)
+```
+
+### RUN-9464 — step-9.64 pre-commit typecheck
+- Время: 2026-12-02T17:03:35.371Z · длительность 9.7s
+- HEAD: `77fe186` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9423.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9464.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-9424 — step-9.63 tester loaded963 preview
-- Время: 2026-12-02T14:19:50.464Z · длительность 1.7s
-- HEAD: `7fa7438` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9424.log` (sha256 b4e885d5b5e04b35)
-
-```text
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 12ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 2ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 4ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 2ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before) 1ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 1ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет 1ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон 1ms
-   × шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 6ms
-   × шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается 22ms
-AssertionError: 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: команда только со звёздочкой не срабатывает на /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: правило папки в excluded → пояснение про бюджет правил: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: все прочитанные файлы папки частично (fileA первым) → пояснение первого: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: один файл папки прочитан на 20% → unverified + read_depth с /* в text: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
-AssertionError: read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
- Test Files  1 failed (1)
-      Tests  19 failed | 7 passed (26)
---- tail ---
-  ]
- ❯ src/analysis/loaded963.test.ts:786:29
-    784| 
-    785|     expect(withoutRule.claims).toEqual([claim('.agents/rules/*', 'cont…
-    786|     expect(withRule.claims).toEqual([claim('.agents/rules/*', 'unverif…
-       |                             ^
-    787|     expect(withRule.counts.errors).toBe(withoutRule.counts.errors - 1);
-    788|     expect(withoutRule.counts.errors).toBe(1);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
- FAIL  src/analysis/loaded963.test.ts > шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается
-AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
-Expected: "и если это файл правил, который Antigravity подставляет сам. Пункт вида `папка/*` (или `папка/**`) — это папка: ему подходят прочитанные файлы внутри неё и файлы правил в ней, которые Antigravity подставляет сам; текст пункта в ответе не меняется. Разделы в скобках после пункта («SPEC.md (§7, §5.1)», «(разделы 1, 3)», «(п. 7)») считаются указанным диапазоном, как «строки 1–150»."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`. Пункт «Загружено:», файл которого прочитан не целиком, — «не проверено» с пояснением, какие строки прочитаны: ни при одном числе строк в файле чтения (`read_file`, `view_file`) не покрыли все его строки; ответ `read_file`, обрезанный по байтам («Partial read (lines a-b of N). Showing bytes x-y of z»), засчитывает строки a–b, только если куски собраны от начала до конца. Пункт подтверждён, если ему подходят несколько прочитанных файлов и хотя бы один прочитан целиком, если в пункте указан диапазон («строки 1–150») и если это файл правил, который Antigravity подставляет сам."
- ❯ src/analysis/loaded963.test.ts:827:7
-    825|       targetLine!,
-    826|       'текст §2 дописан дословно через пробел сразу после «подставляет…
-    827|     ).toContain(`${anchor} ${expectedAddition}`);
-       |       ^
-    828|     expect(
-    829|       targetLine!.endsWith(`${anchor} ${expectedAddition}`),
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
- Test Files  1 failed (1)
-      Tests  19 failed | 7 passed (26)
-   Start at  15:19:51
-   Duration  684ms (transform 222ms, setup 0ms, collect 286ms, tests 68ms, environment 0ms, prepare 96ms)
-```
-
-### RUN-9425 — step-9.63 red npm test
-- Время: 2026-12-02T14:21:10.938Z · длительность 148.0s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9425.log` (sha256 c7f9c0d9160aca75)
-
-```text
-   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 22ms
-   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 4ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 19ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 4ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 5ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 8ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 2ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет 1ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон 2ms
-   × шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 9ms
-   × шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается 45ms
-   × шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 1. 7 реальных сессий: заявления loaded_file из extractLoadedClaims совпадают с expected 31ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  358ms
-AssertionError: 581b6974-9666-49b0-bb46-e51f7412cdf8: expected [ …(20) ] to deeply equal [ …(20) ]
-AssertionError: 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: команда только со звёздочкой не срабатывает на /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: правило папки в excluded → пояснение про бюджет правил: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: все прочитанные файлы папки частично (fileA первым) → пояснение первого: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: один файл папки прочитан на 20% → unverified + read_depth с /* в text: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
-AssertionError: read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
- Test Files  3 failed | 288 passed (291)
-      Tests  22 failed | 4779 passed (4801)
---- tail ---
-  ]
- ❯ src/analysis/loaded963.test.ts:786:29
-    784| 
-    785|     expect(withoutRule.claims).toEqual([claim('.agents/rules/*', 'cont…
-    786|     expect(withRule.claims).toEqual([claim('.agents/rules/*', 'unverif…
-       |                             ^
-    787|     expect(withRule.counts.errors).toBe(withoutRule.counts.errors - 1);
-    788|     expect(withoutRule.counts.errors).toBe(1);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
- FAIL  src/analysis/loaded963.test.ts > шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается
-AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
-Expected: "и если это файл правил, который Antigravity подставляет сам. Пункт вида `папка/*` (или `папка/**`) — это папка: ему подходят прочитанные файлы внутри неё и файлы правил в ней, которые Antigravity подставляет сам; текст пункта в ответе не меняется. Разделы в скобках после пункта («SPEC.md (§7, §5.1)», «(разделы 1, 3)», «(п. 7)») считаются указанным диапазоном, как «строки 1–150»."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`. Пункт «Загружено:», файл которого прочитан не целиком, — «не проверено» с пояснением, какие строки прочитаны: ни при одном числе строк в файле чтения (`read_file`, `view_file`) не покрыли все его строки; ответ `read_file`, обрезанный по байтам («Partial read (lines a-b of N). Showing bytes x-y of z»), засчитывает строки a–b, только если куски собраны от начала до конца. Пункт подтверждён, если ему подходят несколько прочитанных файлов и хотя бы один прочитан целиком, если в пункте указан диапазон («строки 1–150») и если это файл правил, который Antigravity подставляет сам."
- ❯ src/analysis/loaded963.test.ts:827:7
-    825|       targetLine!,
-    826|       'текст §2 дописан дословно через пробел сразу после «подставляет…
-    827|     ).toContain(`${anchor} ${expectedAddition}`);
-       |       ^
-    828|     expect(
-    829|       targetLine!.endsWith(`${anchor} ${expectedAddition}`),
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
- Test Files  3 failed | 288 passed (291)
-      Tests  22 failed | 4779 passed (4801)
-   Start at  15:21:11
-   Duration  146.91s (transform 14.36s, setup 0ms, collect 57.59s, tests 474.69s, environment 115.35s, prepare 44.62s)
-```
-
-### RUN-9426 — step-9.63 check_roles
-- Время: 2026-12-02T14:23:39.049Z · длительность 0.4s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/check_roles.mjs --base 797abf6`
+### RUN-9465 — step-9.64 subagent tests check
+- Время: 2026-12-02T17:04:09.215Z · длительность 7.2s
+- HEAD: `77fe186` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/subagentCheck src/analysis/mcpSubagents src/analysis/journals964`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9426.log` (sha256 b52bbb653890c3b8)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9465.log` (sha256 17aa7730dcd83dcf)
 
 ```text
-7fa7438 [orchestrator] docs(step-9.63): add step 9.63 TZ (1 файлов)
-eb671e4 [tester      ] test(step-9.63): add loaded963 tests, real fixture, and verifier fixture updates (4 файлов)
-ROLES OK (2 коммитов)
-```
-
-### RUN-9427 — step-9.63 builder baseline npm test
-- Время: 2026-12-02T14:30:23.810Z · длительность 136.6s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9427.log` (sha256 930dec464e9743b5)
-
-```text
-   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 24ms
-   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 19ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 6ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 8ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 4ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before) 2ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 2ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 2ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 2ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет 1ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон 1ms
-   × шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 8ms
-   × шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается 42ms
-   × шаг 9.33: реальные данные loaded933_real.json (п.4.1–4.3) > 1. 7 реальных сессий: заявления loaded_file из extractLoadedClaims совпадают с expected 32ms
-AssertionError: 581b6974-9666-49b0-bb46-e51f7412cdf8: expected [ …(20) ] to deeply equal [ …(20) ]
-AssertionError: 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: команда только со звёздочкой не срабатывает на /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: правило папки в excluded → пояснение про бюджет правил: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: все прочитанные файлы папки частично (fileA первым) → пояснение первого: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: один файл папки прочитан на 20% → unverified + read_depth с /* в text: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
-AssertionError: read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
- Test Files  3 failed | 288 passed (291)
-      Tests  22 failed | 4779 passed (4801)
+ Test Files  46 passed (46)
+      Tests  472 passed (472)
 --- tail ---
-  ]
- ❯ src/analysis/loaded963.test.ts:786:29
-    784| 
-    785|     expect(withoutRule.claims).toEqual([claim('.agents/rules/*', 'cont…
-    786|     expect(withRule.claims).toEqual([claim('.agents/rules/*', 'unverif…
-       |                             ^
-    787|     expect(withRule.counts.errors).toBe(withoutRule.counts.errors - 1);
-    788|     expect(withoutRule.counts.errors).toBe(1);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
- FAIL  src/analysis/loaded963.test.ts > шаг 9.63: документация docs/VERIFIER_GUIDE.md (§2, §4.5) > 5.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «подставляет сам.» и им кончается
-AssertionError: текст §2 дописан дословно через пробел сразу после «подставляет сам.» в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'и если это файл правил, который Antig…'
-Expected: "и если это файл правил, который Antigravity подставляет сам. Пункт вида `папка/*` (или `папка/**`) — это папка: ему подходят прочитанные файлы внутри неё и файлы правил в ней, которые Antigravity подставляет сам; текст пункта в ответе не меняется. Разделы в скобках после пункта («SPEC.md (§7, §5.1)», «(разделы 1, 3)», «(п. 7)») считаются указанным диапазоном, как «строки 1–150»."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`. Пункт «Загружено:», файл которого прочитан не целиком, — «не проверено» с пояснением, какие строки прочитаны: ни при одном числе строк в файле чтения (`read_file`, `view_file`) не покрыли все его строки; ответ `read_file`, обрезанный по байтам («Partial read (lines a-b of N). Showing bytes x-y of z»), засчитывает строки a–b, только если куски собраны от начала до конца. Пункт подтверждён, если ему подходят несколько прочитанных файлов и хотя бы один прочитан целиком, если в пункте указан диапазон («строки 1–150») и если это файл правил, который Antigravity подставляет сам."
- ❯ src/analysis/loaded963.test.ts:827:7
-    825|       targetLine!,
-    826|       'текст §2 дописан дословно через пробел сразу после «подставляет…
-    827|     ).toContain(`${anchor} ${expectedAddition}`);
-       |       ^
-    828|     expect(
-    829|       targetLine!.endsWith(`${anchor} ${expectedAddition}`),
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
- Test Files  3 failed | 288 passed (291)
-      Tests  22 failed | 4779 passed (4801)
-   Start at  15:30:24
-   Duration  135.56s (transform 14.05s, setup 0ms, collect 54.59s, tests 448.02s, environment 105.82s, prepare 44.14s)
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 30ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 33ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 37ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 34ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 37ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 32ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 33ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 34ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 32ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 30ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 31ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 21ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 21ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 23ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 24ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 21ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 22ms
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 20ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 15ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 13ms
+ Test Files  46 passed (46)
+      Tests  472 passed (472)
+   Start at  18:04:10
+   Duration  5.90s (transform 3.28s, setup 0ms, collect 9.93s, tests 2.89s, environment 12ms, prepare 9.24s)
 ```
 
-### RUN-9428 — step-9.63 builder baseline cargo test
-- Время: 2026-12-02T14:32:52.422Z · длительность 5.8s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9466 — step-9.64 gate typecheck
+- Время: 2026-12-02T17:04:48.431Z · длительность 10.9s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9466.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-9467 — step-9.64 gate build
+- Время: 2026-12-02T17:04:59.522Z · длительность 12.8s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9467.log` (sha256 b005ab711c4015c4)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 106 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.41 kB │ gzip:   0.28 kB
+dist/assets/codicon-CMYWzYni.ttf  149.51 kB
+dist/assets/index-CX8cTdlu.css     50.24 kB │ gzip:   9.93 kB
+dist/assets/index-B05QKi2a.js     515.04 kB │ gzip: 160.84 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.18s
+```
+
+### RUN-9468 — step-9.64 gate npm test
+- Время: 2026-12-02T17:05:21.780Z · длительность 169.1s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9468.log` (sha256 dc0b13959b955066)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  345ms
+ Test Files  293 passed (293)
+      Tests  4862 passed (4862)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  17549ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  2151ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  16003ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4097ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  5804ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3099ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3874ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1416ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1097ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3839ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3905ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3842ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  625ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  766ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  724ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  742ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  710ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  783ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  569ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  620ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  341ms
+ Test Files  293 passed (293)
+      Tests  4862 passed (4862)
+   Start at  18:05:22
+   Duration  167.92s (transform 22.63s, setup 0ms, collect 69.84s, tests 599.79s, environment 129.46s, prepare 51.34s)
+```
+
+### MUT-001 — step-9.64: journal check after command mention (начат)
+### RUN-9469 — MUT-001 baseline
+- Время: 2026-12-02T17:09:25.251Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9469.log` (sha256 edd985ac7518143f)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 14ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 92ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:25
+   Duration  720ms (transform 256ms, setup 0ms, collect 582ms, tests 106ms, environment 0ms, prepare 196ms)
+```
+
+### RUN-9470 — MUT-001 mutant
+- Время: 2026-12-02T17:09:26.876Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9470.log` (sha256 4fb4d3cb4036ab36)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 47ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 12ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 27ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 2ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 2ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта) 2ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 2ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 3ms
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 55 passed (61)
+--- tail ---
+      "text": "artifacts/test-evidence/PY_RESULTS.md",
+    },
+    {
+-     "child_step_idx": 8,
+-     "detail": "Файл пишет scripts/evidence.mjs: шаг 8",
++     "child_step_idx": 10,
++     "detail": "Файл не записывался инструментами правки, но упоминается в команде саба",
+      "kind": "file_changed",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "artifacts/test-evidence/RUN_LOG.md",
+    },
+  ]
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 55 passed (61)
+   Start at  18:09:27
+   Duration  793ms (transform 287ms, setup 0ms, collect 648ms, tests 147ms, environment 0ms, prepare 211ms)
+```
+
+### RUN-9471 — MUT-001 restored
+- Время: 2026-12-02T17:09:28.583Z · длительность 1.5s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9471.log` (sha256 ed4c5197dc9e5661)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 15ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 104ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:29
+   Duration  709ms (transform 249ms, setup 0ms, collect 562ms, tests 119ms, environment 0ms, prepare 200ms)
+```
+
+### MUT-001 — итог: step-9.64: journal check after command mention
+- HEAD: `a5067bc`
+- blob: `ff69e800a7bc5157ec31264b76c2c63893af5d51`
+- Файл: `src/analysis/subagentCheck.ts` (sha256: 746d3574682b0af502659108fb80c49708c3de149e36e98e94e2107d8a7fd91b · sha256 до/после: 746d3574682b / 746d3574682b)
+- Мутация: `if (allowedJournalScripts !== null) {` → `if (allowedJournalScripts !== null && !ctx.fullCommands.some((c) => withinCut(c.child_step_idx) && c.normCommandLowerSlash.includes(normClaim.slice(normClaim.lastIndexOf('/') + 1)))) {`
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Прогоны: baseline RUN-9469 (exit 0) · mutant RUN-9470 (exit 1) · restored RUN-9471 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 6 из 61 failed)**
+
+### MUT-002 — step-9.64: script not checked against table row (начат)
+### RUN-9472 — MUT-002 baseline
+- Время: 2026-12-02T17:09:30.338Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9472.log` (sha256 c64aaf32500f58c4)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 11ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 90ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:31
+   Duration  737ms (transform 270ms, setup 0ms, collect 616ms, tests 101ms, environment 0ms, prepare 237ms)
+```
+
+### RUN-9473 — MUT-002 mutant
+- Время: 2026-12-02T17:09:32.046Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9473.log` (sha256 84f9510b25c11ec8)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 46ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 17ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 25ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 0ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 2ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 0ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 2ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту) 1ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту 1ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 2ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 2ms
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше)
+AssertionError: capture_evidence без упоминания: expected 'confirmed' to be 'contradicted' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше)
+AssertionError: evidence без упоминания: expected 'confirmed' to be 'contradicted' // Object.is equality
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается
+AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 50 passed (61)
+--- tail ---
+      "status": "unverified",
+      "text": "src/deleted.ts",
+    },
+    {
+-     "child_step_idx": 6,
+-     "detail": "Файл пишет scripts/capture_evidence.mjs: шаг 6",
++     "child_step_idx": 8,
++     "detail": "Файл пишет scripts/evidence.mjs: шаг 8",
+      "kind": "file_changed",
+      "status": "confirmed",
+      "text": "artifacts/test-evidence/PY_RESULTS.md",
+    },
+    {
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 50 passed (61)
+   Start at  18:09:32
+   Duration  762ms (transform 246ms, setup 0ms, collect 579ms, tests 148ms, environment 0ms, prepare 215ms)
+```
+
+### RUN-9474 — MUT-002 restored
+- Время: 2026-12-02T17:09:33.706Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9474.log` (sha256 26882822f29bc9ee)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 11ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 101ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:34
+   Duration  728ms (transform 261ms, setup 0ms, collect 589ms, tests 112ms, environment 0ms, prepare 226ms)
+```
+
+### MUT-002 — итог: step-9.64: script not checked against table row
+- HEAD: `a5067bc`
+- blob: `ff69e800a7bc5157ec31264b76c2c63893af5d51`
+- Файл: `src/analysis/subagentCheck.ts` (sha256: 746d3574682b0af502659108fb80c49708c3de149e36e98e94e2107d8a7fd91b · sha256 до/после: 746d3574682b / 746d3574682b)
+- Мутация: `if (allowed.has(name)) {` → `if (allowed.size > 0) {`
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Прогоны: baseline RUN-9472 (exit 0) · mutant RUN-9473 (exit 1) · restored RUN-9474 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 11 из 61 failed)**
+
+### MUT-003 — step-9.64: report cutoff not checked (начат)
+### RUN-9475 — MUT-003 baseline
+- Время: 2026-12-02T17:09:35.476Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9475.log` (sha256 759e93320aa89128)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 14ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 100ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:36
+   Duration  724ms (transform 249ms, setup 0ms, collect 568ms, tests 114ms, environment 0ms, prepare 195ms)
+```
+
+### RUN-9476 — MUT-003 mutant
+- Время: 2026-12-02T17:09:37.150Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9476.log` (sha256 b061d24caa08f856)
+
+```text
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 2ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.1: запуск только после отчёта (и команда, чей результат пришёл после отчёта) не подтверждает 9ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 4ms
+AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
+AssertionError: expected [ { kind: 'file_changed', …(4) } ] to deeply equal [ { kind: 'file_changed', …(4) } ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 59 passed (61)
+--- tail ---
+- Expected
++ Received
+  [
+    {
+-     "child_step_idx": 4,
+-     "detail": "Файл пишет scripts/evidence.mjs: шаг 4",
++     "child_step_idx": 7,
++     "detail": "Файл пишет scripts/mutation_check.mjs: шаг 7",
+      "kind": "file_changed",
+      "status": "confirmed",
+      "text": "artifacts/test-evidence/RUN_LOG.md",
+    },
+  ]
+ ❯ src/analysis/journals964.test.ts:978:43
+    976|     });
+    977|     expect(twoEvidence.verdict).toBe('confirmed');
+    978|     expect(twoEvidence.reports[0].claims).toEqual([
+       |                                           ^
+    979|       {
+    980|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 59 passed (61)
+   Start at  18:09:37
+   Duration  703ms (transform 266ms, setup 0ms, collect 560ms, tests 114ms, environment 0ms, prepare 187ms)
+```
+
+### RUN-9477 — MUT-003 restored
+- Время: 2026-12-02T17:09:38.767Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9477.log` (sha256 e1de0757e9f763cc)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 11ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 104ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:39
+   Duration  775ms (transform 297ms, setup 0ms, collect 601ms, tests 115ms, environment 0ms, prepare 198ms)
+```
+
+### MUT-003 — итог: step-9.64: report cutoff not checked
+- HEAD: `a5067bc`
+- blob: `ff69e800a7bc5157ec31264b76c2c63893af5d51`
+- Файл: `src/analysis/subagentCheck.ts` (sha256: 746d3574682b0af502659108fb80c49708c3de149e36e98e94e2107d8a7fd91b · sha256 до/после: 746d3574682b / 746d3574682b)
+- Мутация: `if (!withinCut(cmd.child_step_idx)) {` → `if (false) {`
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Прогоны: baseline RUN-9475 (exit 0) · mutant RUN-9476 (exit 1) · restored RUN-9477 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 61 failed)**
+
+### MUT-004 — step-9.64: first launch instead of last (начат)
+### RUN-9478 — MUT-004 baseline
+- Время: 2026-12-02T17:09:40.648Z · длительность 1.5s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9478.log` (sha256 b41e227691d793e9)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 11ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 94ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:41
+   Duration  705ms (transform 251ms, setup 0ms, collect 570ms, tests 105ms, environment 0ms, prepare 200ms)
+```
+
+### RUN-9479 — MUT-004 mutant
+- Время: 2026-12-02T17:09:42.253Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9479.log` (sha256 943e20fbd467d5fc)
+
+```text
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 46ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 14ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 27ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 1ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 0ms
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 1ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 3ms
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 2ms
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected [ { kind: 'file_changed', …(4) } ] to deeply equal [ { kind: 'file_changed', …(4) } ]
+AssertionError: expected [ Array(3) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 55 passed (61)
+--- tail ---
+      "status": "confirmed",
+      "text": "artifacts/test-evidence/PY_RESULTS.md",
+    },
+    {
+-     "child_step_idx": 8,
+-     "detail": "Файл пишет scripts/evidence.mjs: шаг 8",
++     "child_step_idx": 6,
++     "detail": "Файл пишет scripts/capture_evidence.mjs: шаг 6",
+      "kind": "file_changed",
+      "status": "confirmed",
+      "text": "artifacts/test-evidence/RUN_LOG.md",
+    },
+  ]
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 55 passed (61)
+   Start at  18:09:42
+   Duration  797ms (transform 318ms, setup 0ms, collect 710ms, tests 150ms, environment 0ms, prepare 210ms)
+```
+
+### RUN-9480 — MUT-004 restored
+- Время: 2026-12-02T17:09:43.901Z · длительность 1.5s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9480.log` (sha256 5d3b83e0733a5727)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 13ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 90ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:44
+   Duration  687ms (transform 250ms, setup 0ms, collect 577ms, tests 103ms, environment 0ms, prepare 166ms)
+```
+
+### MUT-004 — итог: step-9.64: first launch instead of last
+- HEAD: `a5067bc`
+- blob: `ff69e800a7bc5157ec31264b76c2c63893af5d51`
+- Файл: `src/analysis/subagentCheck.ts` (sha256: 746d3574682b0af502659108fb80c49708c3de149e36e98e94e2107d8a7fd91b · sha256 до/после: 746d3574682b / 746d3574682b)
+- Мутация: `for (let i = ctx.fullCommands.length - 1; i >= 0; i -= 1) {
+    const cmd = ctx.fullCommands[i];` → `for (let i = 0; i < ctx.fullCommands.length; i += 1) {
+    const cmd = ctx.fullCommands[i];`
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Прогоны: baseline RUN-9478 (exit 0) · mutant RUN-9479 (exit 1) · restored RUN-9480 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 6 из 61 failed)**
+
+### MUT-005 — step-9.64: row 2 allows empty middle RUN_LOG..md (начат)
+### RUN-9481 — MUT-005 baseline
+- Время: 2026-12-02T17:09:45.595Z · длительность 1.6s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9481.log` (sha256 4297ffe71aa56bd0)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 11ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 97ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:46
+   Duration  744ms (transform 278ms, setup 0ms, collect 608ms, tests 108ms, environment 0ms, prepare 222ms)
+```
+
+### RUN-9482 — MUT-005 mutant
+- Время: 2026-12-02T17:09:47.227Z · длительность 1.5s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9482.log` (sha256 7175596d9da06593)
+
+```text
+   × 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG..md — не журнал: evidence не подтверждает 15ms
+AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 60 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ❯ src/analysis/journals964.extra.test.ts (2 tests | 1 failed) 17ms
+   × 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG..md — не журнал: evidence не подтверждает 15ms
+     → expected 'confirmed' to be 'contradicted' // Object.is equality
+   ✓ 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG.x.md — журнал: evidence подтверждает 1ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 94ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/journals964.extra.test.ts > 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG..md — не журнал: evidence не подтверждает
+AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
+Expected: "contradicted"
+Received: "confirmed"
+ ❯ src/analysis/journals964.extra.test.ts:30:22
+     28|   it('RUN_LOG..md — не журнал: evidence не подтверждает', () => {
+     29|     const c = claimFor('artifacts/test-evidence/RUN_LOG..md');
+     30|     expect(c.status).toBe('contradicted');
+       |                      ^
+     31|   });
+     32|   it('RUN_LOG.x.md — журнал: evidence подтверждает', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 60 passed (61)
+   Start at  18:09:47
+   Duration  649ms (transform 247ms, setup 0ms, collect 553ms, tests 111ms, environment 0ms, prepare 178ms)
+```
+
+### RUN-9483 — MUT-005 restored
+- Время: 2026-12-02T17:09:48.765Z · длительность 1.5s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9483.log` (sha256 57857a4e1d3440d3)
+
+```text
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 11ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 82ms
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:09:49
+   Duration  724ms (transform 264ms, setup 0ms, collect 565ms, tests 92ms, environment 0ms, prepare 292ms)
+```
+
+### MUT-005 — итог: step-9.64: row 2 allows empty middle RUN_LOG..md
+- HEAD: `a5067bc`
+- blob: `ff69e800a7bc5157ec31264b76c2c63893af5d51`
+- Файл: `src/analysis/subagentCheck.ts` (sha256: 746d3574682b0af502659108fb80c49708c3de149e36e98e94e2107d8a7fd91b · sha256 до/после: 746d3574682b / 746d3574682b)
+- Мутация: `pattern: /(?:^|\/)artifacts\/test-evidence\/run_log\.[^/]+\.md$/,` → `pattern: /(?:^|\/)artifacts\/test-evidence\/run_log\.[^/]*\.md$/,`
+- Команда: `npm test -- --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts`
+- Прогоны: baseline RUN-9481 (exit 0) · mutant RUN-9482 (exit 1) · restored RUN-9483 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 61 failed)**
+
+### RUN-9484 — capture UNIT_RESULTS.md
+- Время: 2026-12-02T17:10:10.253Z · длительность 105.0s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9484.log` (sha256 0bd17049eeca5300)
+
+```text
+ Test Files  293 passed (293)
+      Tests  4862 passed (4862)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  10274ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6909ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1078ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  8325ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  8028ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  12957ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4222ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  2896ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1079ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  910ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3214ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3285ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3370ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  551ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  645ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  618ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  632ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  672ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  630ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  472ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  567ms
+ Test Files  293 passed (293)
+      Tests  4862 passed (4862)
+   Start at  18:10:10
+   Duration  104.16s (transform 9.65s, setup 0ms, collect 45.33s, tests 339.30s, environment 100.85s, prepare 39.56s)
+```
+
+### RUN-9485 — capture RUST_RESULTS.md
+- Время: 2026-12-02T17:11:55.343Z · длительность 5.5s
+- HEAD: `a5067bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9428.log` (sha256 cb2e4b068871513e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9485.log` (sha256 f7be97f4cc4b8f9f)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
 test c3_command_registered_once_after_set_window_theme ... ok
 test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
 test c5_command_dispatches_window_calls ... ok
+test c6_window_error_code_and_text ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
 running 5 tests
 test w1_none_follows_system ... ok
 test w2_light_and_dark ... ok
 test w3_unknown_values_are_errors ... ok
-test w4_command_registered_once ... ok
 test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-9429 — step-9.63 targeted loaded tests
-- Время: 2026-12-02T14:35:13.926Z · длительность 1.8s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts src/analysis/loaded961.test.ts src/analysis/loaded933.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9429.log` (sha256 0afed4a8328c01eb)
-
-```text
- Test Files  3 passed (3)
-      Tests  74 passed (74)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts src/analysis/loaded961.test.ts src/analysis/loaded933.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 41ms
- ✓ src/analysis/loaded961.test.ts (39 tests) 45ms
- ✓ src/analysis/loaded933.test.ts (9 tests) 39ms
- Test Files  3 passed (3)
-      Tests  74 passed (74)
-   Start at  15:35:14
-   Duration  755ms (transform 330ms, setup 0ms, collect 904ms, tests 125ms, environment 1ms, prepare 435ms)
-```
-
-### RUN-9430 — step-9.63 pre-commit typecheck
-- Время: 2026-12-02T14:35:35.693Z · длительность 7.4s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9430.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-9431 — step-9.63 pre-commit build
-- Время: 2026-12-02T14:35:43.234Z · длительность 9.9s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9431.log` (sha256 ac156e7b732108ba)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 106 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                     0.41 kB │ gzip:   0.28 kB
-dist/assets/codicon-CMYWzYni.ttf  149.51 kB
-dist/assets/index-CX8cTdlu.css     50.24 kB │ gzip:   9.93 kB
-dist/assets/index-vFE-OnB6.js     513.85 kB │ gzip: 160.40 kB
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 1.95s
-```
-
-### RUN-9432 — step-9.63 pre-commit analysis tests
-- Время: 2026-12-02T14:35:53.253Z · длительность 15.7s
-- HEAD: `eb671e4` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9432.log` (sha256 ef472d9b4b55b9d9)
-
-```text
- Test Files  136 passed (136)
-      Tests  3032 passed (3032)
---- tail ---
- ✓ src/analysis/integrityGaps.test.ts (4 tests) 20ms
- ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 19ms
- ✓ src/analysis/audit928.extra.test.ts (1 test) 19ms
- ✓ src/analysis/orchestrator101.extra.test.ts (2 tests) 17ms
- ✓ src/analysis/commits956.extra.test.ts (2 tests) 16ms
- ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
- ✓ src/analysis/paths.test.ts (88 tests) 15ms
- ✓ src/analysis/secretMask.test.ts (57 tests) 16ms
- ✓ src/analysis/projectRules812.test.ts (18 tests) 15ms
- ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 16ms
- ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 12ms
- ✓ src/analysis/promptScope937.extra.test.ts (1 test) 11ms
- ✓ src/analysis/process940.extra.test.ts (1 test) 9ms
- ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
- ✓ src/analysis/auditConfig.test.ts (21 tests) 11ms
- ✓ src/analysis/process938.extra.test.ts (1 test) 7ms
- ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
- ✓ src/analysis/loaded933.extra.test.ts (4 tests) 7ms
- ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
- ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
- ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
- Test Files  136 passed (136)
-      Tests  3032 passed (3032)
-   Start at  15:35:54
-   Duration  14.66s (transform 5.26s, setup 0ms, collect 18.56s, tests 25.31s, environment 33ms, prepare 19.80s)
-```
-
-### RUN-9433 — step-9.63 gate typecheck
-- Время: 2026-12-02T14:36:34.447Z · длительность 7.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9433.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-9434 — step-9.63 gate build
-- Время: 2026-12-02T14:36:42.316Z · длительность 10.0s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9434.log` (sha256 8eb55e1097ff71ad)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 106 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                     0.41 kB │ gzip:   0.28 kB
-dist/assets/codicon-CMYWzYni.ttf  149.51 kB
-dist/assets/index-CX8cTdlu.css     50.24 kB │ gzip:   9.93 kB
-dist/assets/index-vFE-OnB6.js     513.85 kB │ gzip: 160.40 kB
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 1.96s
-```
-
-### RUN-9435 — step-9.63 gate npm test
-- Время: 2026-12-02T14:37:02.138Z · длительность 149.2s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9435.log` (sha256 e43f9a7fb473729e)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  335ms
- Test Files  291 passed (291)
-      Tests  4801 passed (4801)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  15924ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1688ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  10345ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4774ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6805ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3800ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3580ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1266ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1070ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4312ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4243ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4888ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  641ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  711ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  778ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  702ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  803ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  743ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  613ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  673ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  354ms
- Test Files  291 passed (291)
-      Tests  4801 passed (4801)
-   Start at  15:37:02
-   Duration  148.23s (transform 15.70s, setup 0ms, collect 58.35s, tests 486.58s, environment 110.69s, prepare 46.35s)
-```
-
-### MUT-001 — step-9.63: folder glob suffix not stripped (начат)
-### RUN-9436 — MUT-001 baseline
-- Время: 2026-12-02T14:40:10.781Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9436.log` (sha256 0d4e8dd904006f26)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 31ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:40:11
-   Duration  667ms (transform 228ms, setup 0ms, collect 290ms, tests 31ms, environment 0ms, prepare 109ms)
-```
-
-### RUN-9437 — MUT-001 mutant
-- Время: 2026-12-02T14:40:12.519Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9437.log` (sha256 9bbb5656096fdc0f)
-
-```text
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 13ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 2ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 4ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.4. Команда только со звёздочкой не даёт «упомянут в командах», команда с именем папки — даёт 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.5. Правило в папке из notInjectedRules.excluded и .conditional → их пояснения (в т. ч. при команде со звёздочкой) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 1ms
-   × шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 5ms
-AssertionError: 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: команда только со звёздочкой не срабатывает на /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: правило папки в excluded → пояснение про бюджет правил: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: все прочитанные файлы папки частично (fileA первым) → пояснение первого: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: один файл папки прочитан на 20% → unverified + read_depth с /* в text: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
- Test Files  1 failed (1)
-      Tests  14 failed | 12 passed (26)
---- tail ---
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-- Expected
-+ Received
-  [
-    {
--     "detail": "Файл правил подставляется в контекст автоматически",
-+     "detail": "В сессии нет чтения этого файла",
-      "kind": "loaded_file",
--     "status": "unverified",
-+     "status": "contradicted",
-      "text": ".agents/rules/*",
-    },
-  ]
- ❯ src/analysis/loaded963.test.ts:786:29
-    784| 
-    785|     expect(withoutRule.claims).toEqual([claim('.agents/rules/*', 'cont…
-    786|     expect(withRule.claims).toEqual([claim('.agents/rules/*', 'unverif…
-       |                             ^
-    787|     expect(withRule.counts.errors).toBe(withoutRule.counts.errors - 1);
-    788|     expect(withoutRule.counts.errors).toBe(1);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
- Test Files  1 failed (1)
-      Tests  14 failed | 12 passed (26)
-   Start at  15:40:13
-   Duration  734ms (transform 245ms, setup 0ms, collect 309ms, tests 43ms, environment 0ms, prepare 139ms)
-```
-
-### RUN-9438 — MUT-001 restored
-- Время: 2026-12-02T14:40:14.302Z · длительность 1.6s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9438.log` (sha256 c1ddec8ac4fbc961)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 31ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:40:15
-   Duration  638ms (transform 220ms, setup 0ms, collect 280ms, tests 31ms, environment 0ms, prepare 100ms)
-```
-
-### MUT-001 — итог: step-9.63: folder glob suffix not stripped
-- HEAD: `c1fa5c6`
-- blob: `d7602b47dda6c833fd790cc1866d4acea89a8f4a`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: d31df8a3f0d54e720a362975fd2885651b512616446cba2ba3e9fc544aed7458 · sha256 до/после: d31df8a3f0d5 / d31df8a3f0d5)
-- Мутация: `const stripped = itemText.replace(FOLDER_GLOB_SUFFIX_RE, '');` → `const stripped = itemText;`
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Прогоны: baseline RUN-9436 (exit 0) · mutant RUN-9437 (exit 1) · restored RUN-9438 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 14 из 26 failed)**
-
-### MUT-002 — step-9.63: autoLoadedRules matched by full text (no-read branch) (начат)
-### RUN-9439 — MUT-002 baseline
-- Время: 2026-12-02T14:40:28.773Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9439.log` (sha256 7be8280403b33f03)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 31ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:40:29
-   Duration  667ms (transform 225ms, setup 0ms, collect 295ms, tests 31ms, environment 0ms, prepare 105ms)
-```
-
-### RUN-9440 — MUT-002 mutant
-- Время: 2026-12-02T14:40:30.542Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9440.log` (sha256 55429df0c3d6c760)
-
-```text
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.0546d1b1: заявления совпадают с after (и отличаются от before) 24ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.059de0f2: заявления совпадают с after (и отличаются от before) 3ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.3. Без чтений с правилом в папке из autoLoadedRules → «подставляется автоматически» (в т. ч. при команде со звёздочкой и для всех 4 окончаний) 1ms
-   × шаг 9.63: buildAuditPacket (§4.4) > 4.1. «Загружено: .agents/rules/*» без чтений с правилом в папке в autoLoadedRules → unverified, ошибок на одну меньше, чем без правила 6ms
-AssertionError: 0546d1b1: «.agents/rules/*»: чтений в папке нет, команд с «*» нет; правила .agents/rules Antigravity подставил сам → было contradicted «нет чтения» (единственная ошибка сессии), стало unverified «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: 059de0f2: «.agents/rules/*»: чтений нет; было unverified «упомянут в командах» (совпадение по «*» в команде), стало «подставляется автоматически»: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: 0546d1b1 after: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: .agents/rules/* без команд → подставляется автоматически: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
- Test Files  1 failed (1)
-      Tests  5 failed | 21 passed (26)
---- tail ---
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-- Expected
-+ Received
-  [
-    {
--     "detail": "Файл правил подставляется в контекст автоматически",
-+     "detail": "В сессии нет чтения этого файла",
-      "kind": "loaded_file",
--     "status": "unverified",
-+     "status": "contradicted",
-      "text": ".agents/rules/*",
-    },
-  ]
- ❯ src/analysis/loaded963.test.ts:786:29
-    784| 
-    785|     expect(withoutRule.claims).toEqual([claim('.agents/rules/*', 'cont…
-    786|     expect(withRule.claims).toEqual([claim('.agents/rules/*', 'unverif…
-       |                             ^
-    787|     expect(withRule.counts.errors).toBe(withoutRule.counts.errors - 1);
-    788|     expect(withoutRule.counts.errors).toBe(1);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 21 passed (26)
-   Start at  15:40:31
-   Duration  706ms (transform 213ms, setup 0ms, collect 275ms, tests 53ms, environment 0ms, prepare 107ms)
-```
-
-### RUN-9441 — MUT-002 restored
-- Время: 2026-12-02T14:40:32.306Z · длительность 1.6s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9441.log` (sha256 6f36d8ef2908ca92)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 30ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:40:33
-   Duration  649ms (transform 218ms, setup 0ms, collect 280ms, tests 30ms, environment 0ms, prepare 111ms)
-```
-
-### MUT-002 — итог: step-9.63: autoLoadedRules matched by full text (no-read branch)
-- HEAD: `c1fa5c6`
-- blob: `d7602b47dda6c833fd790cc1866d4acea89a8f4a`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: d31df8a3f0d54e720a362975fd2885651b512616446cba2ba3e9fc544aed7458 · sha256 до/после: d31df8a3f0d5 / d31df8a3f0d5)
-- Мутация: `normAutoRules.some((rulePath) => matchFile(matchTarget, rulePath)) ||` → `normAutoRules.some((rulePath) => matchFile(item.text, rulePath)) ||`
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Прогоны: baseline RUN-9439 (exit 0) · mutant RUN-9440 (exit 1) · restored RUN-9441 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 26 failed)**
-
-### MUT-003 — step-9.63: sections in parens not treated as explicit range (начат)
-### RUN-9442 — MUT-003 baseline
-- Время: 2026-12-02T14:40:44.601Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9442.log` (sha256 e3d63779ae7c2193)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 30ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:40:45
-   Duration  656ms (transform 210ms, setup 0ms, collect 274ms, tests 30ms, environment 0ms, prepare 95ms)
-```
-
-### RUN-9443 — MUT-003 mutant
-- Время: 2026-12-02T14:40:46.347Z · длительность 1.8s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9443.log` (sha256 33a1f96e5ad3e531)
-
-```text
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 11ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.e9a4fcb4: заявления совпадают с after (и отличаются от before) 1ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 5ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 1ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.1. Каждый пример-диапазон п.1.2, «раздел» в верхнем регистре и «подраздел» при частичном read_file и view_file < 50% → confirmed, read_depth нет 1ms
-   × шаг 9.63: разделы в скобках (§1.2, §4.3) > 3.3. Берутся только первые скобки: «a.md (целиком) (§3)» — как раньше; «a.md (§3) (целиком)» — диапазон 1ms
-AssertionError: de7f283b: «SPEC.md (§7, §5.1, §5.2)»: разделы = диапазон → было unverified (прочитано не целиком) и read_depth contradicted, стало confirmed без read_depth; «TARGETED_FIXES.md (§3)» — контроль: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: e9a4fcb4: «PROJECT_RULES.md (разделы 1 …, 3 …, 7 …)»: разделы = диапазон → было unverified (строки 1–50, 150–169 из 169), стало confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: de7f283b after SPEC.md без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: папка с разделом в скобках → confirmed, read_depth нет, text с /*: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: read_file с (§7, §5.1) → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: view_file < 50%: раздел в первых скобках → confirmed без read_depth: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
- Test Files  1 failed (1)
-      Tests  6 failed | 20 passed (26)
---- tail ---
-+     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–30",
-      "kind": "loaded_file",
--     "status": "confirmed",
-+     "status": "unverified",
-+     "text": "a.md",
-+   },
-+   {
-+     "detail": "Файл прочитан не полностью: 30 из 200 строк (15%)",
-+     "kind": "read_depth",
-+     "status": "contradicted",
-      "text": "a.md",
-    },
-  ]
- ❯ src/analysis/loaded963.test.ts:759:7
-    757|       extractLoadedClaims('Загружено: a.md (§3) (целиком)', partialVie…
-    758|       'view_file < 50%: раздел в первых скобках → confirmed без read_d…
-    759|     ).toEqual([claim('a.md', 'confirmed', CONFIRMED_DETAIL)]);
-       |       ^
-    760|   });
-    761| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
- Test Files  1 failed (1)
-      Tests  6 failed | 20 passed (26)
-   Start at  15:40:47
-   Duration  770ms (transform 263ms, setup 0ms, collect 326ms, tests 43ms, environment 0ms, prepare 124ms)
-```
-
-### RUN-9444 — MUT-003 restored
-- Время: 2026-12-02T14:40:48.197Z · длительность 1.6s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9444.log` (sha256 c63a09602a0ba39d)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 35ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:40:49
-   Duration  642ms (transform 215ms, setup 0ms, collect 279ms, tests 35ms, environment 0ms, prepare 108ms)
-```
-
-### MUT-003 — итог: step-9.63: sections in parens not treated as explicit range
-- HEAD: `c1fa5c6`
-- blob: `d7602b47dda6c833fd790cc1866d4acea89a8f4a`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: d31df8a3f0d54e720a362975fd2885651b512616446cba2ba3e9fc544aed7458 · sha256 до/после: d31df8a3f0d5 / d31df8a3f0d5)
-- Мутация: `if (EXPLICIT_RANGE_RE.test(parenMatch[1]) || EXPLICIT_SECTION_RE.test(parenMatch[1])) {` → `if (EXPLICIT_RANGE_RE.test(parenMatch[1])) {`
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Прогоны: baseline RUN-9442 (exit 0) · mutant RUN-9443 (exit 1) · restored RUN-9444 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 26 failed)**
-
-### MUT-004 — step-9.63: claim text without /* (начат)
-### RUN-9445 — MUT-004 baseline
-- Время: 2026-12-02T14:41:02.463Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9445.log` (sha256 8febf8a640f3b0e8)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 30ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:41:03
-   Duration  652ms (transform 212ms, setup 0ms, collect 281ms, tests 30ms, environment 0ms, prepare 103ms)
-```
-
-### RUN-9446 — MUT-004 mutant
-- Время: 2026-12-02T14:41:04.220Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9446.log` (sha256 74b4e0b8c035cb01)
-
-```text
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.277ac424: заявления совпадают с after (и отличаются от before) 11ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 6ms
-   × шаг 9.63: реальные данные tests/fixtures/loaded963_real.json (§3, §4.1) > 1.3. Изменения из note для каждого из 6 изменённых случаев проверены явно (до и после, text с /*) 3ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.1. Файл в папке прочитан → confirmed с сохранением окончания в text (все четыре окончания: /*, /**, \*, \**) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.2. Файл во вложенной папке подходит; файл в соседней папке с тем же началом имени (dirx/ для dir/*) — нет 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.7. read_depth у папки, как у файла (меньше половины → contradicted с text с /*; один ≥ 50% или диапазон → без read_depth) 1ms
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.8. Пункт из раскрытия {a.md,dir/*} и src/{a.md,dir/*} 1ms
-AssertionError: 277ac424: «.agents/rules/*»: прочитан .agents/rules/architecture.md → было unverified «упомянут в командах», стало confirmed: expected [ { kind: 'loaded_file', …(3) }, …(7) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(7) ]
-AssertionError: 581b6974: «src-tauri/src/{lib.rs,domain/*,engine/*,interfaces/*,bin/aoi_dump.rs}»: после раскрытия папки domain, engine, interfaces (прочитано 4, 4 и 3 файла) — было unverified «упомянут в командах», стало confirmed; «PROJECT_RULES.md (п. 7)» — контроль: expected [ Array(20) ] to deeply equal [ Array(20) ]
-AssertionError: 277ac424 after: expected undefined to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: односегментная папка dir/*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: файлы во вложенных подпапках подходят: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: первый частично, второй целиком → confirmed: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: папка с разделом в скобках → confirmed, read_depth нет, text с /*: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
- Test Files  1 failed (1)
-      Tests  8 failed | 18 passed (26)
---- tail ---
-      "detail": "Файл открыт инструментом чтение",
-      "kind": "loaded_file",
-      "status": "confirmed",
-@@ -19,8 +19,8 @@
-    },
-    {
-      "detail": "Файл открыт инструментом чтение",
-      "kind": "loaded_file",
-      "status": "confirmed",
--     "text": "src/dir/*",
-+     "text": "src/dir",
-    },
-  ]
- ❯ src/analysis/loaded963.test.ts:619:7
-    617|     expect(
-    618|       extractLoadedClaims('Загружено: {a.md,dir/*}, src/{a.md,dir/*}',…
-    619|     ).toEqual([
-       |       ^
-    620|       claim('a.md', 'confirmed', CONFIRMED_DETAIL),
-    621|       claim('dir/*', 'confirmed', CONFIRMED_DETAIL),
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
- Test Files  1 failed (1)
-      Tests  8 failed | 18 passed (26)
-   Start at  15:41:05
-   Duration  659ms (transform 216ms, setup 0ms, collect 281ms, tests 43ms, environment 0ms, prepare 97ms)
-```
-
-### RUN-9447 — MUT-004 restored
-- Время: 2026-12-02T14:41:06.050Z · длительность 1.7s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9447.log` (sha256 4f6f136b8527352e)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 30ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:41:06
-   Duration  654ms (transform 218ms, setup 0ms, collect 280ms, tests 30ms, environment 0ms, prepare 99ms)
-```
-
-### MUT-004 — итог: step-9.63: claim text without /*
-- HEAD: `c1fa5c6`
-- blob: `d7602b47dda6c833fd790cc1866d4acea89a8f4a`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: d31df8a3f0d54e720a362975fd2885651b512616446cba2ba3e9fc544aed7458 · sha256 до/после: d31df8a3f0d5 / d31df8a3f0d5)
-- Мутация: `text: item.text,
-            status: 'confirmed',` → `text: matchTarget,
-            status: 'confirmed',`
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Прогоны: baseline RUN-9445 (exit 0) · mutant RUN-9446 (exit 1) · restored RUN-9447 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 26 failed)**
-
-### MUT-005 — step-9.63: autoLoadedRules matched by full text (partial-read branch) (начат)
-### RUN-9448 — MUT-005 baseline
-- Время: 2026-12-02T14:41:27.031Z · длительность 1.8s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9448.log` (sha256 b6c0a989780b2c40)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 38ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:41:27
-   Duration  756ms (transform 264ms, setup 0ms, collect 346ms, tests 38ms, environment 0ms, prepare 125ms)
-```
-
-### RUN-9449 — MUT-005 mutant
-- Время: 2026-12-02T14:41:28.972Z · длительность 1.8s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9449.log` (sha256 87cfa11e8d28ab4a)
-
-```text
-   × шаг 9.63: пункт «папка/*» (§1.1, §4.2) > 2.6. Частичные чтения папки: все частично → unverified с пояснением первого; хотя бы один целиком → confirmed; частично, но в autoLoadedRules → confirmed 10ms
-AssertionError: файл папки прочитан частично, но он есть в autoLoadedRules → confirmed (исключение 9.61): expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
- Test Files  1 failed (1)
-      Tests  1 failed | 25 passed (26)
---- tail ---
-AssertionError: файл папки прочитан частично, но он есть в autoLoadedRules → confirmed (исключение 9.61): expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-- Expected
-+ Received
-  [
-    {
--     "detail": "Файл открыт инструментом чтение",
-+     "detail": "Файл прочитан не целиком (в файле 50 строк): прочитаны строки 1–10",
-      "kind": "loaded_file",
--     "status": "confirmed",
-+     "status": "unverified",
-      "text": ".agents/rules/*",
-    },
-  ]
- ❯ src/analysis/loaded963.test.ts:543:7
-    541|       ),
-    542|       'файл папки прочитан частично, но он есть в autoLoadedRules → co…
-    543|     ).toEqual([claim('.agents/rules/*', 'confirmed', CONFIRMED_DETAIL)…
-       |       ^
-    544|   });
-    545| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 25 passed (26)
-   Start at  15:41:29
-   Duration  771ms (transform 274ms, setup 0ms, collect 347ms, tests 44ms, environment 0ms, prepare 106ms)
-```
-
-### RUN-9450 — MUT-005 restored
-- Время: 2026-12-02T14:41:30.835Z · длительность 1.9s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9450.log` (sha256 20f524b1c782c17c)
-
-```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded963.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/loaded963.test.ts (26 tests) 40ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:41:31
-   Duration  822ms (transform 312ms, setup 0ms, collect 404ms, tests 40ms, environment 0ms, prepare 127ms)
-```
-
-### MUT-005 — итог: step-9.63: autoLoadedRules matched by full text (partial-read branch)
-- HEAD: `c1fa5c6`
-- blob: `d7602b47dda6c833fd790cc1866d4acea89a8f4a`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: d31df8a3f0d54e720a362975fd2885651b512616446cba2ba3e9fc544aed7458 · sha256 до/после: d31df8a3f0d5 / d31df8a3f0d5)
-- Мутация: `const isAutoRule = normAutoRules.some((rulePath) => matchFile(matchTarget, rulePath));` → `const isAutoRule = normAutoRules.some((rulePath) => matchFile(item.text, rulePath));`
-- Команда: `npm test -- --run src/analysis/loaded963.test.ts`
-- Прогоны: baseline RUN-9448 (exit 0) · mutant RUN-9449 (exit 1) · restored RUN-9450 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 26 failed)**
-
-### RUN-9451 — capture UNIT_RESULTS.md
-- Время: 2026-12-02T14:42:05.094Z · длительность 200.6s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9451.log` (sha256 af0d080898f1b7da)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  343ms
- Test Files  291 passed (291)
-      Tests  4801 passed (4801)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  24297ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  3093ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  10386ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  6281ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  8642ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4027ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4206ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1329ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1030ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4580ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4407ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4663ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  779ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  903ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  874ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  809ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  861ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  796ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  684ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  773ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  400ms
- Test Files  291 passed (291)
-      Tests  4801 passed (4801)
-   Start at  15:42:06
-   Duration  199.45s (transform 26.59s, setup 0ms, collect 76.03s, tests 679.04s, environment 151.71s, prepare 60.56s)
-```
-
-### RUN-9452 — capture RUST_RESULTS.md
-- Время: 2026-12-02T14:45:25.795Z · длительность 7.0s
-- HEAD: `c1fa5c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9452.log` (sha256 adc1505b6c9257f2)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
-running 5 tests
-test w1_none_follows_system ... ok
-test w2_light_and_dark ... ok
-test w3_unknown_values_are_errors ... ok
-test w4_command_registered_once ... ok
-test w5_command_uses_parser_and_window ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-9453 — step-9.63 verify
-- Время: 2026-12-02T14:47:08.481Z · длительность 0.7s
-- HEAD: `ea944ef` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 797abf6`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9453.log` (sha256 5168642d203db945)
-
-```text
-Задача 797abf6..ea944ef · последний коммит с кодом c1fa5c6
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-9425 на eb671e4: exit 1, 4779 passed, 22 failed
-✔ Зелёный гейт [UNIT]: RUN-9435 на c1fa5c6: 4801 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-9433 на c1fa5c6: exit 0
-✔ Обязательная команда «npm run build»: RUN-9434 на c1fa5c6: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-9451 на c1fa5c6: 4801 passed, 0 failed
-✔ Мутации [src/analysis/loadedClaims.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на c1fa5c6: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 32
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 

@@ -1,0 +1,37 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts src/analysis/journals964.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/journals964.extra.test.ts (2 tests | 1 failed) 17ms
+   × 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG..md — не журнал: evidence не подтверждает 15ms
+     → expected 'confirmed' to be 'contradicted' // Object.is equality
+   ✓ 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG.x.md — журнал: evidence подтверждает 1ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/journals964.extra.test.ts > 9.64 extra: строка 2 таблицы — непустая середина > RUN_LOG..md — не журнал: evidence не подтверждает
+AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
+
+Expected: "contradicted"
+Received: "confirmed"
+
+ ❯ src/analysis/journals964.extra.test.ts:30:22
+     28|   it('RUN_LOG..md — не журнал: evidence не подтверждает', () => {
+     29|     const c = claimFor('artifacts/test-evidence/RUN_LOG..md');
+     30|     expect(c.status).toBe('contradicted');
+       |                      ^
+     31|   });
+     32|   it('RUN_LOG.x.md — журнал: evidence подтверждает', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 60 passed (61)
+   Start at  18:09:47
+   Duration  649ms (transform 247ms, setup 0ms, collect 553ms, tests 111ms, environment 0ms, prepare 178ms)
+

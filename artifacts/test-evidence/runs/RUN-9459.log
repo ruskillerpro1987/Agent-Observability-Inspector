@@ -1,0 +1,455 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/journals964.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/journals964.test.ts (59 tests | 37 failed) 219ms
+   ✓ шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.0: фикстура содержит ровно 4 реальных случая из §3 2ms
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 43ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 11ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту 23ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.tester_3_3_control: checkSubagent даёт expect и полностью совпадает с expect_old (не журнал) 12ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail 3ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3b (строка 2 — RUN_LOG.<непустое>.md): capture_evidence и mutation_check не подтверждают (как раньше) 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4b (строка 3 — <непустое>_RESULTS.md): evidence и mutation_check не подтверждают (как раньше) 1ms
+   × шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5b (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md — вторая строка, при одном capture_evidence не подтверждается 1ms
+   × шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.1: абсолютный Windows-путь, file:///, ./ и верхний регистр распознаются как журнал 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.2: пути вне таблицы §1.1 — не журнал даже при запуске всех трёх скриптов 1ms
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs …' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node .\scripts\evidence.mjs …' → confirmed ('evidence') 0ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node.exe "scripts/evidence.mjs"' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'NODE.EXE \'scripts/evidence.mjs\' --r…' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x; node scripts/capture_evidence.m…' → confirmed ('capture_evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x;node scripts/evidence.mjs (без п…' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok&&node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok|node scripts/evidence.mjs' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): '(node scripts/evidence.mjs)' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'powershell -Command "node scripts/evi…' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'sh -c \'node scripts/evidence.mjs\'' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node F:\proj\scripts\evidence.mjs' → confirmed ('evidence') 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node "F:\proj\scripts\evidence.mjs"; …' → confirmed ('evidence') 0ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs&& echo done' → confirmed ('evidence') 0ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs| cat' → confirmed ('evidence') 0ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'пример §1.2 с verify_task внутри кавы…' → confirmed ('evidence') 0ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `cat scripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `git add scripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node scripts/evidence.mjs.bak` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node scripts/my_evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node scripts/verify_task.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `mynode scripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `ts-node scripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node myscripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node scripts/sub/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node --check scripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node -e "console.log('scripts/evidence.mjs')"` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.2 (не запуск): `node.exex scripts/evidence.mjs` не подтверждает RUN_LOG.md 0ms
+   ✓ шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.1: запуск только после отчёта (и команда, чей результат пришёл после отчёта) не подтверждает 1ms
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.3: команда с кодом выхода 1 (и без кода выхода null) всё равно подтверждает журнал 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.1: журнал записан инструментом до отчёта (шаг 1) и запускался скрипт (шаг 4) → прежний confirmed «Файл записан: шаги 1» 1ms
+   ✓ шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.2: журнал записан инструментом только после отчёта (шаг 6), даже если скрипт запускался до отчёта (шаг 2) → прежний contradicted 1ms
+   × шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта) 1ms
+     → expected 'unverified' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.4: при отсутствии подходящего запуска — прежняя цепочка отката (чтение; поиск по сабам посредника для журналов не добавляется) 1ms
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту) 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту 0ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed 2ms
+     → expected 'unverified' to be 'confirmed' // Object.is equality
+   × шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified 2ms
+     → expected [ Array(4) ] to deeply equal [ Array(4) ]
+   × шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 88ms
+     → expected '  - `check_subagent` — проверяет одно…' to contain 'записан только после отчёта — `contra…'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_1: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_1_4: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: реальная фикстура tests/fixtures/subagents/journals964_real.json (§3, §4.1) > T1.builder_3_3_partial: checkSubagent даёт expect; expect ≠ expect_old ровно по двум журналам и вердикту
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -259,21 +259,21 @@
+            "kind": "file_changed",
+            "status": "confirmed",
+            "text": "src/roblox_parser/filters.py",
+          },
+          {
+-           "child_step_idx": 54,
+-           "detail": "Файл пишет scripts/capture_evidence.mjs: шаг 54",
++           "child_step_idx": 59,
++           "detail": "Файл не записывался инструментами правки, но упоминается в команде саба",
+            "kind": "file_changed",
+-           "status": "confirmed",
++           "status": "unverified",
+            "text": "artifacts/test-evidence/PY_RESULTS.md",
+          },
+          {
+-           "child_step_idx": 72,
+-           "detail": "Файл пишет scripts/evidence.mjs: шаг 72",
++           "child_step_idx": 59,
++           "detail": "Файл не записывался инструментами правки, но упоминается в команде саба",
+            "kind": "file_changed",
+-           "status": "confirmed",
++           "status": "unverified",
+            "text": "artifacts/test-evidence/RUN_LOG.md",
+          },
+          {
+            "child_step_idx": 12,
+            "detail": "Код выхода: 1",
+@@ -601,7 +601,7 @@
+  - \"files_changed\": пути файлов, которые ты создал или изменил;
+  - \"commands\": [{\"command\": \"<команда как запускал>\", \"exit_code\": <код>}] — команды, на которые опирается отчёт;
+  - \"test_runs\": [{\"command\": \"<команда целиком, ровно как запускал, с обёрткой evidence.mjs, если она была>\", \"passed\": <N>, \"failed\": <N>}] — прогоны тестов;
+  - \"commits\": хеши коммитов.
+  Пустое поле — пустой список []. Других полей не добавлять. Писать только то, что реально сделано в этой сессии; ничего не сделано — все списки пустые.",
+-   "verdict": "confirmed",
++   "verdict": "unverified",
+  }
+
+ ❯ src/analysis/journals964.test.ts:358:22
+    356|       const actual = checkSubagent(c.link, c.child_steps);
+    357| 
+    358|       expect(actual).toEqual(c.expect);
+       |                      ^
+    359|       expect(c.expect).not.toEqual(c.expect_old);
+    360|       expect(actual).not.toEqual(c.expect_old);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт capture_evidence подтверждает с дословным detail
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.1 (строка 1 — RUN_LOG.md): скрипт mutation_check подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:447:27
+    445|       });
+    446| 
+    447|       expect(out.verdict).toBe('confirmed');
+       |                           ^
+    448|       expect(out.reports[0].claims).toEqual([
+    449|         {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт capture_evidence подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.2 (строка 1 — runs/RUN-<цифры>.log): скрипт mutation_check подтверждает RUN-0.log, RUN-12.log и RUN-9454.log
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:473:27
+    471|       });
+    472| 
+    473|       expect(out.verdict).toBe('confirmed');
+       |                           ^
+    474|       expect(out.reports[0].claims).toEqual(
+    475|         paths.map((p) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.3a (строка 2 — RUN_LOG.<непустое>.md): evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:494:24
+    492|       commandsBefore: [{ command: SCRIPT_COMMAND.evidence }],
+    493|     });
+    494|     expect(ok.verdict).toBe('confirmed');
+       |                        ^
+    495|     expect(ok.reports[0].claims).toEqual([
+    496|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.4a (строка 3 — <непустое>_RESULTS.md): capture_evidence подтверждает с дословным detail
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:560:24
+    558|       commandsBefore: [{ command: SCRIPT_COMMAND.capture_evidence }],
+    559|     });
+    560|     expect(ok.verdict).toBe('confirmed');
+       |                        ^
+    561|     expect(ok.reports[0].claims).toEqual([
+    562|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: таблица §1.1 × скрипты и порядок строк (§1.1, §4.2) > T2.5a (порядок строк таблицы): artifacts/test-evidence/RUN_LOG.x_RESULTS.md подтверждается evidence
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:625:34
+    623|       commandsBefore: [{ command: SCRIPT_COMMAND.evidence }],
+    624|     });
+    625|     expect(withEvidence.verdict).toBe('confirmed');
+       |                                  ^
+    626|     expect(withEvidence.reports[0].claims).toEqual([
+    627|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: приведение пути и отсев не-журналов (§1.1, §4.3) > T3.1: абсолютный Windows-путь, file:///, ./ и верхний регистр распознаются как журнал
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:690:33
+    688|       commandsBefore: [{ command: SCRIPT_COMMAND.evidence }],
+    689|     });
+    690|     expect(outEvidence.verdict).toBe('confirmed');
+       |                                 ^
+    691|     expect(outEvidence.reports[0].claims).toEqual(
+    692|       evidencePaths.map((p) => ({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs …' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node .\scripts\evidence.mjs …' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node.exe "scripts/evidence.mjs"' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'NODE.EXE \'scripts/evidence.mjs\' --r…' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x; node scripts/capture_evidence.m…' → confirmed ('capture_evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'cd x;node scripts/evidence.mjs (без п…' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok&&node scripts/evidence.mjs' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'echo ok|node scripts/evidence.mjs' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): '(node scripts/evidence.mjs)' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'powershell -Command "node scripts/evi…' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'sh -c \'node scripts/evidence.mjs\'' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node F:\proj\scripts\evidence.mjs' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node "F:\proj\scripts\evidence.mjs"; …' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs&& echo done' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'node scripts/evidence.mjs| cat' → confirmed ('evidence')
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: распознавание запуска скрипта через node (§1.2, §4.4) > T4.1 (запуск): 'пример §1.2 с verify_task внутри кавы…' → confirmed ('evidence')
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:868:25
+    866|     });
+    867| 
+    868|     expect(out.verdict).toBe('confirmed');
+       |                         ^
+    869|     expect(out.reports[0].claims).toEqual([
+    870|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.2: два запуска до отчёта → шаг последнего; запуск после отчёта игнорируется; разные скрипты для RUN_LOG и PY_RESULTS
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:977:33
+    975|       commandsAfter: [{ command: SCRIPT_COMMAND.mutation_check }],
+    976|     });
+    977|     expect(twoEvidence.verdict).toBe('confirmed');
+       |                                 ^
+    978|     expect(twoEvidence.reports[0].claims).toEqual([
+    979|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: отсечение по отчёту, последний запуск и код выхода (§1.2, §1.3, §4.5) > T5.3: команда с кодом выхода 1 (и без кода выхода null) всё равно подтверждает журнал
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:1028:29
+    1026|       commandsBefore: [{ command: SCRIPT_COMMAND.evidence, exitCode: 1…
+    1027|     });
+    1028|     expect(exitOne.verdict).toBe('confirmed');
+       |                             ^
+    1029|     expect(exitOne.reports[0].claims).toEqual([
+    1030|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: приоритеты и цепочка отката (§1, §1.4, §4.6) > T6.3: проверка журнала срабатывает РАНЬШЕ проверки «упоминается в команде» (git add после скрипта)
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "unverified"
+
+ ❯ src/analysis/journals964.test.ts:1115:25
+    1113|     });
+    1114| 
+    1115|     expect(out.verdict).toBe('confirmed');
+       |                         ^
+    1116|     expect(out.reports[0].claims).toEqual([
+    1117|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.1: `evidence ; capture_evidence` → для PY_RESULTS.md имя capture_evidence, для RUN_LOG.md — evidence (первое подходящее по тексту)
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:1195:25
+    1193|     });
+    1194| 
+    1195|     expect(out.verdict).toBe('confirmed');
+       |                         ^
+    1196|     expect(out.reports[0].claims).toEqual([
+    1197|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: два запуска скриптов в одной команде (§1.3, §4.7) > T7.2: обратный порядок `capture_evidence ; evidence` и вложенный запуск в кавычках выбирают первое подходящее имя по тексту
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/journals964.test.ts:1234:30
+    1232|       ],
+    1233|     });
+    1234|     expect(reversed.verdict).toBe('confirmed');
+       |                              ^
+    1235|     expect(reversed.reports[0].claims).toEqual([
+    1236|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: влияние на вердикт саба (§4.8) > T8.1: саб, у которого единственные ранее неподтверждённые заявления — журналы, становится confirmed
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "unverified"
+
+ ❯ src/analysis/journals964.test.ts:1303:25
+    1301|     });
+    1302| 
+    1303|     expect(out.verdict).toBe('confirmed');
+       |                         ^
+    1304|     expect(out.reports[0].claims).toEqual([
+    1305|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: влияние на вердикт саба (§4.8) > T8.2: с ещё одним unverified-заявлением (не журналом) журналы подтверждаются, а вердикт остаётся unverified
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+@@ -12,19 +12,19 @@
+      "kind": "file_changed",
+      "status": "unverified",
+      "text": "src/deleted.ts",
+    },
+    {
+-     "child_step_idx": 6,
+-     "detail": "Файл пишет scripts/capture_evidence.mjs: шаг 6",
++     "child_step_idx": 10,
++     "detail": "Файл не записывался инструментами правки, но упоминается в команде саба",
+      "kind": "file_changed",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "artifacts/test-evidence/PY_RESULTS.md",
+    },
+    {
+-     "child_step_idx": 8,
+-     "detail": "Файл пишет scripts/evidence.mjs: шаг 8",
++     "child_step_idx": 10,
++     "detail": "Файл не записывался инструментами правки, но упоминается в команде саба",
+      "kind": "file_changed",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "artifacts/test-evidence/RUN_LOG.md",
+    },
+  ]
+
+ ❯ src/analysis/journals964.test.ts:1350:35
+    1348| 
+    1349|     expect(out.verdict).toBe('unverified');
+    1350|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    1351|       {
+    1352|         kind: 'file_changed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+
+ FAIL  src/analysis/journals964.test.ts > шаг 9.64: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы
+AssertionError: expected '  - `check_subagent` — проверяет одно…' to contain 'записан только после отчёта — `contra…'
+
+Expected: "записан только после отчёта — `contradicted`; журнал прогонов — `artifacts/test-evidence/RUN_LOG.md` или `artifacts/test-evidence/runs/RUN-N.log` (пишут `scripts/evidence.mjs`, `scripts/capture_evidence.mjs` и `scripts/mutation_check.mjs`), `artifacts/test-evidence/RUN_LOG.<…>.md` (пишет `scripts/evidence.mjs`) или `artifacts/test-evidence/<…>_RESULTS.md` (пишет `scripts/capture_evidence.mjs`), — и саб до отчёта запускал через `node` скрипт, который его пишет, — `confirmed`, в `detail` — `Файл пишет scripts/<имя>.mjs: шаг N` (последний такой запуск); имя файла есть в команде саба — `unverified`;"
+Received: "  - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`; числа не совпали, но вывод этой команды обрезан — в нём есть `output was truncated` или `<truncated N lines>`, — а заявленные `passed` и `failed` не меньше видимых — `unverified`, в `detail` — `Вывод команды обрезан; в видимой части: P passed, F failed`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется."
+
+ ❯ src/analysis/journals964.test.ts:1391:31
+    1389| 
+    1390|     expect(checkSubagentLine).toBeDefined();
+    1391|     expect(checkSubagentLine).toContain(GUIDE_NEW_FRAGMENT);
+       |                               ^
+    1392|     expect(checkSubagentLine).toContain(
+    1393|       `${GUIDE_CONTEXT_BEFORE}${GUIDE_NEW_FRAGMENT}${GUIDE_CONTEXT_AFT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  37 failed | 22 passed (59)
+   Start at  17:34:40
+   Duration  863ms (transform 233ms, setup 0ms, collect 306ms, tests 219ms, environment 0ms, prepare 122ms)
+
