@@ -306,15 +306,246 @@ export function isMentionedInCommands(
   return false;
 }
 
+const SHOWING_LINES_RE = /^Showing lines ([1-9]\d*)-([1-9]\d*) of ([1-9]\d*)$/;
+const PARTIAL_READ_RE =
+  /^Partial read \(lines ([1-9]\d*)-([1-9]\d*) of ([1-9]\d*)\)\. Showing bytes (\d+)-(\d+) of (\d+) in this line range/;
+
+interface ByteChunk {
+  start: number;
+  end: number;
+  total: number;
+}
+
+interface ParsedReadCoverage {
+  startLine: number;
+  endLine: number;
+  totalLines: number;
+  byteChunk: ByteChunk | null;
+}
+
+type FileCompleteness = { complete: true } | { complete: false; detail: string };
+
+function parseReadCoverage(toolName: string, result: ToolResultInfo | null): ParsedReadCoverage | null {
+  if (!result) {
+    return null;
+  }
+  if (result.file_range && result.file_range.total_lines > 0) {
+    return {
+      startLine: result.file_range.start_line,
+      endLine: result.file_range.end_line,
+      totalLines: result.file_range.total_lines,
+      byteChunk: null,
+    };
+  }
+  if (toolName !== 'read_file') {
+    return null;
+  }
+
+  const text = result.text ?? '';
+  const lines = text.split('\n');
+  const hasTimestampPrefix =
+    lines.length > 2 &&
+    lines[0].startsWith('Created At: ') &&
+    lines[1].startsWith('Completed At: ');
+  const header = hasTimestampPrefix ? lines[2] : lines[0];
+
+  const showingMatch = header.match(SHOWING_LINES_RE);
+  if (showingMatch) {
+    return {
+      startLine: Number(showingMatch[1]),
+      endLine: Number(showingMatch[2]),
+      totalLines: Number(showingMatch[3]),
+      byteChunk: null,
+    };
+  }
+
+  const partialMatch = header.match(PARTIAL_READ_RE);
+  if (partialMatch) {
+    return {
+      startLine: Number(partialMatch[1]),
+      endLine: Number(partialMatch[2]),
+      totalLines: Number(partialMatch[3]),
+      byteChunk: {
+        start: Number(partialMatch[4]),
+        end: Number(partialMatch[5]),
+        total: Number(partialMatch[6]),
+      },
+    };
+  }
+
+  return null;
+}
+
+function evaluateFileReadCompleteness(reads: readonly ReadEntry[]): FileCompleteness | null {
+  const okReads = reads.filter((r) => !r.failed);
+  if (okReads.length === 0 || okReads.some((r) => r.parsedCoverage === null)) {
+    return null;
+  }
+
+  const groupsByTotal = new Map<number, { totalLines: number; items: ParsedReadCoverage[] }>();
+  for (const r of okReads) {
+    const cov = r.parsedCoverage!;
+    const groupKey = cov.totalLines;
+    let group = groupsByTotal.get(groupKey);
+    if (!group) {
+      group = { totalLines: cov.totalLines, items: [] };
+      groupsByTotal.set(groupKey, group);
+    }
+    group.items.push(cov);
+  }
+
+  interface IncompleteByteGroup {
+    startLine: number;
+    endLine: number;
+    reached: number;
+    totalBytes: number;
+  }
+
+  interface GroupSummary {
+    totalLines: number;
+    coveredLines: number;
+    merged: { start: number; end: number }[];
+    incomplete: IncompleteByteGroup[];
+  }
+
+  const summaries: GroupSummary[] = [];
+
+  for (const group of groupsByTotal.values()) {
+    const { totalLines, items } = group;
+    const credited: { start: number; end: number }[] = [];
+    const byteGroups = new Map<
+      string,
+      {
+        startLine: number;
+        endLine: number;
+        totalBytes: number;
+        chunks: { start: number; end: number }[];
+      }
+    >();
+
+    for (const cov of items) {
+      if (cov.byteChunk === null) {
+        credited.push({ start: cov.startLine, end: cov.endLine });
+      } else {
+        const key = `${cov.startLine}:${cov.endLine}:${cov.byteChunk.total}`;
+        let bg = byteGroups.get(key);
+        if (!bg) {
+          bg = {
+            startLine: cov.startLine,
+            endLine: cov.endLine,
+            totalBytes: cov.byteChunk.total,
+            chunks: [],
+          };
+          byteGroups.set(key, bg);
+        }
+        bg.chunks.push({ start: cov.byteChunk.start, end: cov.byteChunk.end });
+      }
+    }
+
+    const incomplete: IncompleteByteGroup[] = [];
+    for (const bg of byteGroups.values()) {
+      const sortedChunks = [...bg.chunks].sort((a, b) => a.start - b.start);
+      let reached = 0;
+      for (const ch of sortedChunks) {
+        if (ch.start <= reached + 1) {
+          reached = Math.max(reached, ch.end);
+        }
+      }
+      if (reached >= bg.totalBytes - 1) {
+        credited.push({ start: bg.startLine, end: bg.endLine });
+      } else {
+        incomplete.push({
+          startLine: bg.startLine,
+          endLine: bg.endLine,
+          reached,
+          totalBytes: bg.totalBytes,
+        });
+      }
+    }
+
+    const clamped = credited
+      .map((iv) => ({
+        start: Math.max(1, iv.start),
+        end: Math.min(totalLines, iv.end),
+      }))
+      .filter((iv) => iv.start <= iv.end)
+      .sort((a, b) => a.start - b.start);
+
+    const merged: { start: number; end: number }[] = [];
+    for (const iv of clamped) {
+      if (merged.length === 0) {
+        merged.push({ ...iv });
+      } else {
+        const prev = merged[merged.length - 1];
+        if (iv.start <= prev.end + 1) {
+          prev.end = Math.max(prev.end, iv.end);
+        } else {
+          merged.push({ ...iv });
+        }
+      }
+    }
+
+    let coveredLines = 0;
+    for (const iv of merged) {
+      coveredLines += iv.end - iv.start + 1;
+    }
+
+    if (coveredLines >= totalLines) {
+      return { complete: true };
+    }
+
+    summaries.push({ totalLines, coveredLines, merged, incomplete });
+  }
+
+  let best = summaries[0];
+  for (let i = 1; i < summaries.length; i++) {
+    const g = summaries[i];
+    if (
+      g.coveredLines > best.coveredLines ||
+      (g.coveredLines === best.coveredLines && g.totalLines > best.totalLines)
+    ) {
+      best = g;
+    }
+  }
+
+  const parts: string[] = [];
+  if (best.merged.length > 0) {
+    const formatted = best.merged
+      .map((iv) => (iv.start === iv.end ? `${iv.start}` : `${iv.start}\u2013${iv.end}`))
+      .join(', ');
+    parts.push(`прочитаны строки ${formatted}`);
+  }
+  if (best.incomplete.length > 0) {
+    let topIncomplete = best.incomplete[0];
+    for (let i = 1; i < best.incomplete.length; i++) {
+      if (best.incomplete[i].totalBytes > topIncomplete.totalBytes) {
+        topIncomplete = best.incomplete[i];
+      }
+    }
+    parts.push(
+      `строки ${topIncomplete.startLine}\u2013${topIncomplete.endLine} показаны не полностью (${topIncomplete.reached} из ${topIncomplete.totalBytes} байт)`,
+    );
+  }
+
+  return {
+    complete: false,
+    detail: `Файл прочитан не целиком (в файле ${best.totalLines} строк): ${parts.join('; ')}`,
+  };
+}
+
 export interface FileReadInfo {
   normPath: string;
   failed: boolean;
   range: FileReadRange | null;
 }
 
-export function collectReads(steps: readonly DecodedStep[]): FileReadInfo[] {
+interface ReadEntry extends FileReadInfo {
+  parsedCoverage: ParsedReadCoverage | null;
+}
+
+function collectReadEntries(steps: readonly DecodedStep[]): ReadEntry[] {
   const paired = pairCalls(steps);
-  const fileReads: FileReadInfo[] = [];
+  const fileReads: ReadEntry[] = [];
 
   for (const p of paired) {
     if (p.call.tool_name !== 'read_file' && p.call.tool_name !== 'view_file') {
@@ -332,11 +563,15 @@ export function collectReads(steps: readonly DecodedStep[]): FileReadInfo[] {
 
     let failed = false;
     let range: FileReadRange | null = null;
+    let parsedCoverage: ParsedReadCoverage | null = null;
 
     if (p.result && p.resultStep) {
       failed = isReadFailed(p.resultStep.status, p.result);
-      if (!failed && p.result.file_range && p.result.file_range.total_lines > 0) {
-        range = p.result.file_range;
+      if (!failed) {
+        if (p.result.file_range && p.result.file_range.total_lines > 0) {
+          range = p.result.file_range;
+        }
+        parsedCoverage = parseReadCoverage(p.call.tool_name, p.result);
       }
     }
 
@@ -344,10 +579,19 @@ export function collectReads(steps: readonly DecodedStep[]): FileReadInfo[] {
       normPath: normalizePathForMatching(rawPath),
       failed,
       range,
+      parsedCoverage,
     });
   }
 
   return fileReads;
+}
+
+export function collectReads(steps: readonly DecodedStep[]): FileReadInfo[] {
+  return collectReadEntries(steps).map(({ normPath, failed, range }) => ({
+    normPath,
+    failed,
+    range,
+  }));
 }
 
 /** Правила, которые Antigravity в сессию не подставил (из блока <user_rules>). */
@@ -372,15 +616,16 @@ export function extractLoadedClaims(
     return [];
   }
 
-  const fileReads = collectReads(steps);
+  const fileReads = collectReadEntries(steps);
 
   const readsByFile = new Map<
     string,
     {
       normPath: string;
-      reads: FileReadInfo[];
+      reads: ReadEntry[];
       isReadSuccess: boolean;
       coverageInfo: CoverageResult | null;
+      completeness: FileCompleteness | null;
     }
   >();
 
@@ -392,6 +637,7 @@ export function extractLoadedClaims(
         reads: [],
         isReadSuccess: false,
         coverageInfo: null,
+        completeness: null,
       };
       readsByFile.set(r.normPath, entry);
     }
@@ -405,6 +651,7 @@ export function extractLoadedClaims(
     if (entry.isReadSuccess) {
       const ranges = entry.reads.filter((r) => !r.failed).map((r) => r.range);
       entry.coverageInfo = computeCoverage(ranges);
+      entry.completeness = evaluateFileReadCompleteness(entry.reads);
     }
   }
 
@@ -427,22 +674,38 @@ export function extractLoadedClaims(
     const matchingFiles = allReadFiles.filter((f) => matchFile(item.text, f.normPath));
 
     if (matchingFiles.length > 0) {
-      const hasSuccess = matchingFiles.some((f) => f.isReadSuccess);
-      if (hasSuccess) {
-        claims.push({
-          kind: 'loaded_file',
-          text: item.text,
-          status: 'confirmed',
-          detail: 'Файл открыт инструментом чтение',
-        });
+      const succeededFiles = matchingFiles.filter((f) => f.isReadSuccess);
+      if (succeededFiles.length > 0) {
+        const isAutoRule = normAutoRules.some((rulePath) => matchFile(item.text, rulePath));
+        const allPartial =
+          !item.hasExplicitRange &&
+          !isAutoRule &&
+          succeededFiles.every((f) => f.completeness !== null && !f.completeness.complete);
+        const firstPartial = allPartial
+          ? succeededFiles.find((f) => f.completeness !== null && !f.completeness.complete)
+          : undefined;
+
+        if (firstPartial && firstPartial.completeness && !firstPartial.completeness.complete) {
+          claims.push({
+            kind: 'loaded_file',
+            text: item.text,
+            status: 'unverified',
+            detail: firstPartial.completeness.detail,
+          });
+        } else {
+          claims.push({
+            kind: 'loaded_file',
+            text: item.text,
+            status: 'confirmed',
+            detail: 'Файл открыт инструментом чтение',
+          });
+        }
 
         if (!item.hasExplicitRange) {
-          const coveredFiles = matchingFiles.filter(
-            (f) => f.isReadSuccess && f.coverageInfo !== null,
-          );
+          const coveredFiles = succeededFiles.filter((f) => f.coverageInfo !== null);
           if (
             coveredFiles.length > 0 &&
-            coveredFiles.length === matchingFiles.filter((f) => f.isReadSuccess).length &&
+            coveredFiles.length === succeededFiles.length &&
             coveredFiles.every((f) => f.coverageInfo!.coverage < 0.5)
           ) {
             const best = coveredFiles.reduce((a, b) =>
