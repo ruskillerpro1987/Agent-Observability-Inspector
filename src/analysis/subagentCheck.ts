@@ -193,6 +193,29 @@ const TRUNCATED_OUTPUT_RE = /output was truncated|<truncated \d+ lines>/;
 const IGNORED_STALE_FILE_EXT_RE = /\.(?:md|markdown|txt|rst|log)$/i;
 const EARLY_RUN_DETAIL_SUFFIX = ' (ранний запуск; последний запуск тоже указан в отчёте)';
 
+interface JournalRule {
+  readonly pattern: RegExp;
+  readonly scripts: ReadonlySet<string>;
+}
+
+const JOURNAL_RULES: readonly JournalRule[] = [
+  {
+    pattern: /(?:^|\/)artifacts\/test-evidence\/(?:run_log\.md|runs\/run-\d+\.log)$/,
+    scripts: new Set(['evidence', 'capture_evidence', 'mutation_check']),
+  },
+  {
+    pattern: /(?:^|\/)artifacts\/test-evidence\/run_log\.[^/]+\.md$/,
+    scripts: new Set(['evidence']),
+  },
+  {
+    pattern: /(?:^|\/)artifacts\/test-evidence\/[^/]+_results\.md$/,
+    scripts: new Set(['capture_evidence']),
+  },
+];
+
+const JOURNAL_SCRIPT_RUN_RE =
+  /(?<=^|[\s;&|"'(])node(?:\.exe)?\s+(?:"(?:[^";&|()]*\/)?|'(?:[^';&|()]*\/)?|(?:[^\s"';&|()]*\/)?)scripts\/(evidence|capture_evidence|mutation_check)\.mjs(?=$|[\s"';&|)])/g;
+
 function isPlainJsonObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -789,6 +812,46 @@ function verifyClaim(
   return verifyCommitClaim(claim.text, ctx, withinCut);
 }
 
+function journalScriptsForPath(normPath: string): ReadonlySet<string> | null {
+  for (const rule of JOURNAL_RULES) {
+    if (rule.pattern.test(normPath)) {
+      return rule.scripts;
+    }
+  }
+  return null;
+}
+
+function findJournalScriptInCommand(
+  normCommandLowerSlash: string,
+  allowed: ReadonlySet<string>,
+): string | null {
+  for (const match of normCommandLowerSlash.matchAll(JOURNAL_SCRIPT_RUN_RE)) {
+    const name = match[1];
+    if (allowed.has(name)) {
+      return name;
+    }
+  }
+  return null;
+}
+
+function findLastJournalWriter(
+  ctx: ChildContext,
+  withinCut: (idx: number) => boolean,
+  allowed: ReadonlySet<string>,
+): { child_step_idx: number; script: string } | null {
+  for (let i = ctx.fullCommands.length - 1; i >= 0; i -= 1) {
+    const cmd = ctx.fullCommands[i];
+    if (!withinCut(cmd.child_step_idx)) {
+      continue;
+    }
+    const script = findJournalScriptInCommand(cmd.normCommandLowerSlash, allowed);
+    if (script !== null) {
+      return { child_step_idx: cmd.child_step_idx, script };
+    }
+  }
+  return null;
+}
+
 function verifyFileChangedClaim(
   claimText: string,
   ctx: ChildContext,
@@ -818,6 +881,20 @@ function verifyFileChangedClaim(
   }
 
   const normClaim = normalizeFileClaimPath(claimText);
+  const allowedJournalScripts = journalScriptsForPath(normClaim);
+  if (allowedJournalScripts !== null) {
+    const writer = findLastJournalWriter(ctx, withinCut, allowedJournalScripts);
+    if (writer !== null) {
+      return {
+        kind: 'file_changed',
+        text: claimText,
+        status: 'confirmed',
+        child_step_idx: writer.child_step_idx,
+        detail: `Файл пишет scripts/${writer.script}.mjs: шаг ${writer.child_step_idx}`,
+      };
+    }
+  }
+
   const lastSlash = normClaim.lastIndexOf('/');
   const fileName = lastSlash >= 0 ? normClaim.slice(lastSlash + 1) : normClaim;
   const matchedCmd =
