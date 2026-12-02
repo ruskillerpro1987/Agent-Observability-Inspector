@@ -1,0 +1,967 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded961.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/loaded961.test.ts (39 tests | 28 failed) 74ms
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.774332e7: заявления совпадают с after (и отличаются от before) 15ms
+     → 774332e7: PROJECT_RULES.md прочитан строками 1–50 из 169 → unverified: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.05b3a8d3: заявления совпадают с after (и отличаются от before) 5ms
+     → 05b3a8d3: PROJECT_STATE.md: строки 50–70 и 500–668 (куски по байтам собраны), строки 1–668 обрезаны на 46079 из 180176 байт; ещё 4 файла частично; 15 файлов целиком: expected [ Array(20) ] to deeply equal [ Array(20) ]
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before) 4ms
+     → 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.c3edeb27: заявления совпадают с after (контроль, after = before) 1ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.3e0db5a5: заявления совпадают с after (контроль, after = before) 1ms
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.e071e85d: заявления совпадают с after (и отличаются от before) 2ms
+     → e071e85d: view_file: spec/SPEC.md 1–600, 700–1250, 1350–1757 из 1757 (больше половины) → unverified, read_depth нет: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.7d9244e3: заявления совпадают с after (и отличаются от before) 1ms
+     → 7d9244e3: view_file: spec/SPEC.md 534 из 1762 строк → unverified и read_depth contradicted, как раньше: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(8) ]
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.648a0bab: заявления совпадают с after (контроль, after = before) 1ms
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.120d5a64: заявления совпадают с after (контроль, after = before) 1ms
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.62fa9836: заявления совпадают с after (и отличаются от before) 1ms
+     → 62fa9836: _evidence_lib.mjs 1–260 и 280–329 из 329 (пропуск 261–279); RUN_LOG.md 1–100 и 800–1094 → unverified: expected [ { kind: 'loaded_file', …(3) }, …(4) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(4) ]
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.d5125d12: заявления совпадают с after (и отличаются от before) 1ms
+     → d5125d12: team-roles/SKILL.md четырьмя кусками 1–180 из 183 (строки Created At/Completed At) → unverified: expected [ { kind: 'loaded_file', …(3) }, …(6) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(6) ]
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.22186a20: заявления совпадают с after (контроль, after = before) 1ms
+   × шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before) 1ms
+     → de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(8) ]
+   ✓ шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.2. Фикстура содержит 13 реальных случаев: 8 изменённых и 5 контрольных 1ms
+   × шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.1. Часть файла → unverified с точным пояснением, в том числе без одной последней или первой строки 1ms
+     → 1–150 из 190: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.2. Целиком одним вызовом и несколькими (стык, перекрытие, обратный порядок, 1 из 1) → confirmed 0ms
+   × шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.3. Пропуск в середине, слияние соседних отрезков, вложенный отрезок не укорачивает внешний, одиночная строка без тире 1ms
+     → пропуск в середине → через запятую: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.4. Created At / Completed At перед заголовком и без них; Created At без Completed At → вид неизвестен 1ms
+     → Created At + Completed At перед частичным Showing lines → unverified: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.5. Заголовок с лишним текстом, с нулём или не в той строке → вид неизвестен (confirmed) 1ms
+   ✓ шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.1. Целиком при одном N и частично при другом → confirmed (в обоих порядках) 0ms
+   × шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.2. Частично при разных N не складываются между группами; выбор группы по большему покрытию, при равенстве — большему N (в обоих порядках) 0ms
+     → 1–60 из 100 и 61–120 из 120 не складываются; равное покрытие 60 → большее N=120: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.3. Строки за пределами 1..N обрезаются (в т. ч. в покрытии и при выборе группы) 1ms
+     → 1–50 и 60–900 при N=100 → обрезка до 60–100, покрытие 91 < 100 → не целиком: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.1. Собранные куски от 0 до z (в прямом, обратном порядке, встык +1, с перекрытием и Created At) → строки засчитаны 2ms
+     → собранные куски для части строк (с Created At/Completed At) засчитывают строки 1–100: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.2. Только первый кусок → «строки a–b показаны не полностью (y из z байт)» без части «прочитаны строки» 0ms
+     → expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.3. Пропуск между кусками и кусок не с начала (дошли 0) 0ms
+     → пропуск 400 → 402 (402 > 400 + 1) пропускает второй кусок, дошли остаётся 400: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.4. Граница дошли = z − 1 (засчитано) и дошли = z − 2 (не полностью) 0ms
+     → дошли = z − 2 (998 из 1000) → показано не полностью: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.5. Куски разных (a, b) и одинаковых (a, b) с разным z не складываются 1ms
+     → разные b (200 vs 199) не складываются: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.6. Из нескольких неполных выбирается больший z, при равном z — первый по порядку первого вызова; обе части в одном пояснении 0ms
+     → меньший z первым → побеждает 5000: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.1. Вид неизвестен → confirmed (File is empty, двоичный файл, другой текст, вызов без результата, view_file без file_range) 0ms
+   × шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.2. Вид неизвестен вместе с частичным чтением того же файла → confirmed (в обоих порядках) 1ms
+     → неизвестный вид у другого файла не мешает unverified на нашем файле: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.3. Неудавшееся чтение не учитывается: неудавшееся целиком или с неизвестным текстом + успешное частичное → unverified 0ms
+     → неудавшееся целиком (status 7) + успешное частичное → unverified: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.1. view_file больше половины, но не целиком → unverified, read_depth нет; целиком → confirmed 0ms
+     → 75% файла → unverified без read_depth: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.2. view_file меньше половины → loaded_file unverified и read_depth contradicted 0ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.3. view_file и read_file одного файла при одном N складываются (и не складываются при разных N) 1ms
+     → view_file 1–110 + read_file 111–150 при N=200 → единый отрезок 1–150: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.61: исключения (§1.3, §4.7) > 7.1. Пункт с явным диапазоном → confirmed и без read_depth 0ms
+   × шаг 9.61: исключения (§1.3, §4.7) > 7.2. Файл из autoLoadedRules (прочитанный частично) → confirmed; прочие частично прочитанные → unverified 1ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+   × шаг 9.61: исключения (§1.3, §4.7) > 7.3. Пункт подходит к двум файлам: один целиком (или вид неизвестен) → confirmed; оба частично → unverified с пояснением первого прочитанного 1ms
+     → оба частично → пояснение первого прочитанного (fileA): expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: buildAuditPacket — неизменность вердикта и счётчиков (§4.8) > 8.1. unverified пункт «Загружено» не меняет verdict и counts по сравнению с чтением целиком 6ms
+     → expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.61: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > 9.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «как пункты `a/b.md` и `a/c.md`.» 19ms
+     → текст §2 дописан дословно через пробел сразу после якоря в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'как пункты `a/b.md` и `a/c.md`. Пункт…'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.774332e7: заявления совпадают с after (и отличаются от before)
+AssertionError: 774332e7: PROJECT_RULES.md прочитан строками 1–50 из 169 → unverified: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "task-analysis",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 169 строк): прочитаны строки 1–50",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.05b3a8d3: заявления совпадают с after (и отличаются от before)
+AssertionError: 05b3a8d3: PROJECT_STATE.md: строки 50–70 и 500–668 (куски по байтам собраны), строки 1–668 обрезаны на 46079 из 180176 байт; ещё 4 файла частично; 15 файлов целиком: expected [ Array(20) ] to deeply equal [ Array(20) ]
+
+- Expected
++ Received
+
+@@ -52,13 +52,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "src-tauri/Cargo.toml",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 668 строк): прочитаны строки 50–70, 500–668; строки 1–668 показаны не полностью (46079 из 180176 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+@@ -88,35 +88,35 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "tests/verify_task_rust.test.ts",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 618 строк): прочитаны строки 335–370",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "src/analysis/processChecks.test.ts",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 327 строк): прочитаны строки 1–30",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "artifacts/test-evidence/RUST_RESULTS.md",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 140 строк): прочитаны строки 1–30",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "artifacts/test-evidence/UNIT_RESULTS.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "scripts/aoi_audit.mjs",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 1071 строк): прочитаны строки 1–400",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "artifacts/test-evidence/RUN_LOG.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.581b6974: заявления совпадают с after (и отличаются от before)
+AssertionError: 581b6974: PROJECT_STATE.md: 5 кусков по байтам до 230398 из 234535, строки 801–810 не читались → только «показаны не полностью»; codeLayers.ts 1–800 без аргументов (предел 800 строк) и 800–850: expected [ Array(20) ] to deeply equal [ Array(20) ]
+
+- Expected
++ Received
+
+@@ -34,13 +34,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": ".agents/rules/architecture.md",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 810 строк): строки 1–800 показаны не полностью (230398 из 234535 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+@@ -82,13 +82,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "src-tauri/src/bin/aoi_dump.rs",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 2063 строк): прочитаны строки 1–850",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "src/analysis/codeLayers.ts",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+@@ -112,11 +112,11 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "src/analysis/processChecks.ts",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 413 строк): прочитаны строки 1–250",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "src/analysis/loadedClaims.ts",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.e071e85d: заявления совпадают с after (и отличаются от before)
+AssertionError: e071e85d: view_file: spec/SPEC.md 1–600, 700–1250, 1350–1757 из 1757 (больше половины) → unverified, read_depth нет: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -4,13 +4,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "task-analysis",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 1757 строк): прочитаны строки 1–600, 700–1250, 1350–1757",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "spec/SPEC.md",
+    },
+    {
+      "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.7d9244e3: заявления совпадают с after (и отличаются от before)
+AssertionError: 7d9244e3: view_file: spec/SPEC.md 534 из 1762 строк → unverified и read_depth contradicted, как раньше: expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -10,13 +10,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "spec/parts/part14_ui_inspection_replay.md",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 1–150, 980–1250, 1650–1762",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "spec/SPEC.md",
+    },
+    {
+      "detail": "Файл прочитан не полностью: 534 из 1762 строк (30%)",
+      "kind": "read_depth",
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.62fa9836: заявления совпадают с after (и отличаются от before)
+AssertionError: 62fa9836: _evidence_lib.mjs 1–260 и 280–329 из 329 (пропуск 261–279); RUN_LOG.md 1–100 и 800–1094 → unverified: expected [ { kind: 'loaded_file', …(3) }, …(4) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(4) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 1094 строк): прочитаны строки 1–100, 800–1094",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "artifacts/test-evidence/RUN_LOG.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+@@ -22,11 +22,11 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "scripts/evidence.mjs",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 329 строк): прочитаны строки 1–260, 280–329",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "scripts/_evidence_lib.mjs",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.d5125d12: заявления совпадают с after (и отличаются от before)
+AssertionError: d5125d12: team-roles/SKILL.md четырьмя кусками 1–180 из 183 (строки Created At/Completed At) → unverified: expected [ { kind: 'loaded_file', …(3) }, …(6) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(6) ]
+
+- Expected
++ Received
+
+@@ -10,13 +10,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": ".agents/skills/evidence-protocol/SKILL.md",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 183 строк): прочитаны строки 1–180",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": ".agents/skills/team-roles/SKILL.md",
+    },
+    {
+      "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: реальные данные tests/fixtures/loaded961_real.json (§3, §4.1) > 1.1.de7f283b: заявления совпадают с after (и отличаются от before)
+AssertionError: de7f283b: контроль: «part07.md» подходит к двум файлам — spec/review/part07.md прочитан целиком, plan_fixes/part07.md строками 1–60 из 241 → confirmed (read_depth как был): expected [ { kind: 'loaded_file', …(3) }, …(8) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(8) ]
+
+- Expected
++ Received
+
+@@ -10,13 +10,13 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "part07_diagnostics_notifications.md",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 980–1085, 1150–1400",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "SPEC.md",
+    },
+    {
+      "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)",
+      "kind": "read_depth",
+
+ ❯ src/analysis/loaded961.test.ts:216:47
+    214|       const steps = stepsFromFixtureReads(s.reads);
+    215|       const actual = extractLoadedClaims(s.line, steps, [], s.auto_rul…
+    216|       expect(actual, `${shortId}: ${s.note}`).toEqual(s.after);
+       |                                               ^
+    217|       if (isChanged) {
+    218|         expect(s.after, `${shortId}: в фикстуре after ≠ before`).not.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.1. Часть файла → unverified с точным пояснением, в том числе без одной последней или первой строки
+AssertionError: 1–150 из 190: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–150",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:266:37
+    264|       [],
+    265|     );
+    266|     expect(partial, '1–150 из 190').toEqual([
+       |                                     ^
+    267|       unverifiedClaim(
+    268|         'PROJECT_RULES.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.3. Пропуск в середине, слияние соседних отрезков, вложенный отрезок не укорачивает внешний, одиночная строка без тире
+AssertionError: пропуск в середине → через запятую: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–40, 60–190",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:341:86
+    339|       ...readFileSteps(3, FILE, 'Showing lines 60-190 of 190'),
+    340|     ];
+    341|     expect(extractLoadedClaims(LINE, gap, []), 'пропуск в середине → ч…
+       |                                                                                      ^
+    342|       unverifiedClaim(
+    343|         'PROJECT_RULES.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: read_file «Showing lines» (§1.1, §1.2, §4.2) > 2.4. Created At / Completed At перед заголовком и без них; Created At без Completed At → вид неизвестен
+AssertionError: Created At + Completed At перед частичным Showing lines → unverified: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–50",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:427:7
+    425|       ),
+    426|       'Created At + Completed At перед частичным Showing lines → unver…
+    427|     ).toEqual([
+       |       ^
+    428|       unverifiedClaim(
+    429|         'PROJECT_RULES.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.2. Частично при разных N не складываются между группами; выбор группы по большему покрытию, при равенстве — большему N (в обоих порядках)
+AssertionError: 1–60 из 100 и 61–120 из 120 не складываются; равное покрытие 60 → большее N=120: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 120 строк): прочитаны строки 61–120",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "loadedClaims.ts",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:552:7
+    550|       extractLoadedClaims(LINE, crossNFirst, []),
+    551|       '1–60 из 100 и 61–120 из 120 не складываются; равное покрытие 60…
+    552|     ).toEqual([
+       |       ^
+    553|       unverifiedClaim(
+    554|         'loadedClaims.ts',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: группы по N и обрезка к 1..N (§1.2, §4.3) > 3.3. Строки за пределами 1..N обрезаются (в т. ч. в покрытии и при выборе группы)
+AssertionError: 1–50 и 60–900 при N=100 → обрезка до 60–100, покрытие 91 < 100 → не целиком: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 100 строк): прочитаны строки 1–50, 60–100",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "loadedClaims.ts",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:631:7
+    629|       extractLoadedClaims(LINE, outOfRange, []),
+    630|       '1–50 и 60–900 при N=100 → обрезка до 60–100, покрытие 91 < 100 …
+    631|     ).toEqual([
+       |       ^
+    632|       unverifiedClaim(
+    633|         'loadedClaims.ts',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.1. Собранные куски от 0 до z (в прямом, обратном порядке, встык +1, с перекрытием и Created At) → строки засчитаны
+AssertionError: собранные куски для части строк (с Created At/Completed At) засчитывают строки 1–100: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–100",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:718:7
+    716|       extractLoadedClaims(LINE, partialLinesAssembled, []),
+    717|       'собранные куски для части строк (с Created At/Completed At) зас…
+    718|     ).toEqual([
+       |       ^
+    719|       unverifiedClaim(
+    720|         'PROJECT_STATE.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.2. Только первый кусок → «строки a–b показаны не полностью (y из z байт)» без части «прочитаны строки»
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): строки 1–200 показаны не полностью (46079 из 180176 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:732:56
+    730|       withTimestamps(partialHeader(1, 200, 200, 0, 46079, 180176)),
+    731|     );
+    732|     expect(extractLoadedClaims(LINE, singleChunk, [])).toEqual([
+       |                                                        ^
+    733|       unverifiedClaim(
+    734|         'PROJECT_STATE.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.3. Пропуск между кусками и кусок не с начала (дошли 0)
+AssertionError: пропуск 400 → 402 (402 > 400 + 1) пропускает второй кусок, дошли остаётся 400: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): строки 1–200 показаны не полностью (400 из 1000 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:748:7
+    746|       extractLoadedClaims(LINE, withGap, []),
+    747|       'пропуск 400 → 402 (402 > 400 + 1) пропускает второй кусок, дошл…
+    748|     ).toEqual([
+       |       ^
+    749|       unverifiedClaim(
+    750|         'PROJECT_STATE.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.4. Граница дошли = z − 1 (засчитано) и дошли = z − 2 (не полностью)
+AssertionError: дошли = z − 2 (998 из 1000) → показано не полностью: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): строки 1–200 показаны не полностью (998 из 1000 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:801:7
+    799|       ),
+    800|       'дошли = z − 2 (998 из 1000) → показано не полностью',
+    801|     ).toEqual([
+       |       ^
+    802|       unverifiedClaim(
+    803|         'PROJECT_STATE.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.5. Куски разных (a, b) и одинаковых (a, b) с разным z не складываются
+AssertionError: разные b (200 vs 199) не складываются: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): строки 1–200 показаны не полностью (500 из 1000 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:840:7
+    838|       extractLoadedClaims(LINE, diffB, []),
+    839|       'разные b (200 vs 199) не складываются',
+    840|     ).toEqual([
+       |       ^
+    841|       unverifiedClaim(
+    842|         'PROJECT_STATE.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: куски байт «Partial read» (§1.1, §1.2, §4.4) > 4.6. Из нескольких неполных выбирается больший z, при равном z — первый по порядку первого вызова; обе части в одном пояснении
+AssertionError: меньший z первым → побеждает 5000: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): строки 1–200 показаны не полностью (500 из 5000 байт)",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_STATE.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:891:93
+    889|       ),
+    890|     ];
+    891|     expect(extractLoadedClaims(LINE, smallZFirst, []), 'меньший z перв…
+       |                                                                                             ^
+    892|       expectedLargeZ,
+    893|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.2. Вид неизвестен вместе с частичным чтением того же файла → confirmed (в обоих порядках)
+AssertionError: неизвестный вид у другого файла не мешает unverified на нашем файле: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–50",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "data.txt",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1036:7
+    1034|       extractLoadedClaims(LINE, unknownOnOtherFile, []),
+    1035|       'неизвестный вид у другого файла не мешает unverified на нашем ф…
+    1036|     ).toEqual([
+       |       ^
+    1037|       unverifiedClaim(
+    1038|         'data.txt',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: вид неизвестен и неудавшиеся чтения (§1.1, §1.2, §4.5) > 5.3. Неудавшееся чтение не учитывается: неудавшееся целиком или с неизвестным текстом + успешное частичное → unverified
+AssertionError: неудавшееся целиком (status 7) + успешное частичное → unverified: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–50",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "data.txt",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1052:7
+    1050|       extractLoadedClaims(LINE, failedFullThenPartial, []),
+    1051|       'неудавшееся целиком (status 7) + успешное частичное → unverifie…
+    1052|     ).toEqual([
+       |       ^
+    1053|       unverifiedClaim(
+    1054|         'data.txt',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.1. view_file больше половины, но не целиком → unverified, read_depth нет; целиком → confirmed
+AssertionError: 75% файла → unverified без read_depth: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–150",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "SPEC.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1109:98
+    1107|       total_lines: 200,
+    1108|     });
+    1109|     expect(extractLoadedClaims(LINE, moreThanHalf, []), '75% файла → u…
+       |                                                                                                  ^
+    1110|       [
+    1111|         unverifiedClaim(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.2. view_file меньше половины → loaded_file unverified и read_depth contradicted
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–40",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "SPEC.md",
+    },
+    {
+      "detail": "Файл прочитан не полностью: 40 из 200 строк (20%)",
+      "kind": "read_depth",
+
+ ❯ src/analysis/loaded961.test.ts:1134:57
+    1132|       total_lines: 200,
+    1133|     });
+    1134|     expect(extractLoadedClaims(LINE, lessThanHalf, [])).toEqual([
+       |                                                         ^
+    1135|       unverifiedClaim(
+    1136|         'SPEC.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: view_file с file_range и сложение с read_file (§1.1, §1.3, §4.6) > 6.3. view_file и read_file одного файла при одном N складываются (и не складываются при разных N)
+AssertionError: view_file 1–110 + read_file 111–150 при N=200 → единый отрезок 1–150: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–150",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "SPEC.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1165:7
+    1163|       extractLoadedClaims(LINE, combinedPartial, []),
+    1164|       'view_file 1–110 + read_file 111–150 при N=200 → единый отрезок …
+    1165|     ).toEqual([
+       |       ^
+    1166|       unverifiedClaim(
+    1167|         'SPEC.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: исключения (§1.3, §4.7) > 7.2. Файл из autoLoadedRules (прочитанный частично) → confirmed; прочие частично прочитанные → unverified
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "kind": "loaded_file",
+      "status": "confirmed",
+      "text": "safety.md",
+    },
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–50",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1233:20
+    1231|       [autoRulePath],
+    1232|     );
+    1233|     expect(claims).toEqual([
+       |                    ^
+    1234|       confirmedClaim('safety.md'),
+    1235|       unverifiedClaim(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: исключения (§1.3, §4.7) > 7.3. Пункт подходит к двум файлам: один целиком (или вид неизвестен) → confirmed; оба частично → unverified с пояснением первого прочитанного
+AssertionError: оба частично → пояснение первого прочитанного (fileA): expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 200 строк): прочитаны строки 1–50",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "part07.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1281:7
+    1279|       extractLoadedClaims(line, bothPartialAFirst, []),
+    1280|       'оба частично → пояснение первого прочитанного (fileA)',
+    1281|     ).toEqual([
+       |       ^
+    1282|       unverifiedClaim(
+    1283|         'part07.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: buildAuditPacket — неизменность вердикта и счётчиков (§4.8) > 8.1. unverified пункт «Загружено» не меняет verdict и counts по сравнению с чтением целиком
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл прочитан не целиком (в файле 190 строк): прочитаны строки 1–150",
++     "detail": "Файл открыт инструментом чтение",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "confirmed",
+      "text": "PROJECT_RULES.md",
+    },
+  ]
+
+ ❯ src/analysis/loaded961.test.ts:1338:33
+    1336| 
+    1337|     expect(fullClean.claims).toEqual([confirmedClaim('PROJECT_RULES.md…
+    1338|     expect(partialClean.claims).toEqual([
+       |                                 ^
+    1339|       unverifiedClaim(
+    1340|         'PROJECT_RULES.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/28]⎯
+
+ FAIL  src/analysis/loaded961.test.ts > шаг 9.61: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > 9.1. Строка «- `--no-auto-rules`:» содержит текст §2 дословно сразу после «как пункты `a/b.md` и `a/c.md`.»
+AssertionError: текст §2 дописан дословно через пробел сразу после якоря в ту же строку: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'как пункты `a/b.md` и `a/c.md`. Пункт…'
+
+Expected: "как пункты `a/b.md` и `a/c.md`. Пункт «Загружено:», файл которого прочитан не целиком, — «не проверено» с пояснением, какие строки прочитаны: ни при одном числе строк в файле чтения (`read_file`, `view_file`) не покрыли все его строки; ответ `read_file`, обрезанный по байтам («Partial read (lines a-b of N). Showing bytes x-y of z»), засчитывает строки a–b, только если куски собраны от начала до конца. Пункт подтверждён, если ему подходят несколько прочитанных файлов и хотя бы один прочитан целиком, если в пункте указан диапазон («строки 1–150») и если это файл правил, который Antigravity подставляет сам."
+Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
+
+ ❯ src/analysis/loaded961.test.ts:1395:7
+    1393|       targetLine!,
+    1394|       'текст §2 дописан дословно через пробел сразу после якоря в ту ж…
+    1395|     ).toContain(`${anchor} ${expectedAddition}`);
+       |       ^
+    1396|   });
+    1397| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/28]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  28 failed | 11 passed (39)
+   Start at  02:17:51
+   Duration  611ms (transform 187ms, setup 0ms, collect 243ms, tests 74ms, environment 0ms, prepare 91ms)
+
