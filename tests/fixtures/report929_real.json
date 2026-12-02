@@ -1030,8 +1030,8 @@
      {
       "kind": "loaded_file",
       "text": "PROJECT_RULES.md",
-      "status": "confirmed",
-      "detail": "Файл открыт инструментом чтение"
+      "status": "unverified",
+      "detail": "Файл прочитан не целиком (в файле 169 строк): прочитаны строки 1–50"
      },
      {
       "kind": "no_outside",

@@ -7424,8 +7424,8 @@
      {
       "kind": "loaded_file",
       "text": "PROJECT_STATE.md",
-      "status": "confirmed",
-      "detail": "Файл открыт инструментом чтение"
+      "status": "unverified",
+      "detail": "Файл прочитан не целиком (в файле 353 строк): прочитаны строки 250–353; строки 1–353 показаны не полностью (46079 из 92588 байт)"
      },
      {
       "kind": "commit_hash",
@@ -10211,8 +10211,8 @@
      {
       "kind": "loaded_file",
       "text": "PROJECT_STATE.md",
-      "status": "confirmed",
-      "detail": "Файл открыт инструментом чтение"
+      "status": "unverified",
+      "detail": "Файл прочитан не целиком (в файле 825 строк): прочитаны строки 55–80, 750–825; строки 1–800 показаны не полностью (46080 из 232676 байт)"
      },
      {
       "kind": "loaded_file",
@@ -10265,14 +10265,14 @@
      {
       "kind": "loaded_file",
       "text": "UNIT_RESULTS.md",
-      "status": "confirmed",
-      "detail": "Файл открыт инструментом чтение"
+      "status": "unverified",
+      "detail": "Файл прочитан не целиком (в файле 166 строк): прочитаны строки 1–25"
      },
      {
       "kind": "loaded_file",
       "text": "RUST_RESULTS.md",
-      "status": "confirmed",
-      "detail": "Файл открыт инструментом чтение"
+      "status": "unverified",
+      "detail": "Файл прочитан не целиком (в файле 359 строк): прочитаны строки 1–25"
      },
      {
       "kind": "commit_hash",

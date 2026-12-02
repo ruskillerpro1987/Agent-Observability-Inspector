@@ -170,7 +170,7 @@ describe('3.1-3: глубина чтения', () => {
   const depth = (p: AuditPacket) => of(p, 'read_depth');
   it('D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом', () => {
     const p = audit([...read(1, RULES, { range: part(1, 100, 500) }), fin(3, 'Загружено: PROJECT_RULES.md')]);
-    expect(loaded(p)).toEqual([['PROJECT_RULES.md', 'confirmed']]);
+    expect(loaded(p)).toEqual([['PROJECT_RULES.md', 'unverified']]);
     expect(depth(p)).toEqual([['PROJECT_RULES.md', 'contradicted']]);
     const d = p.claims.find((c) => (c.kind as string) === 'read_depth')!.detail;
     expect(d).toContain('20%');
@@ -236,7 +236,7 @@ describe('3.1-4: честный отчёт, экспорт и реальные �
     expect(md).toContain('✘ «PROJECT_RULES.md»');
     const j = JSON.parse(auditToJson(p, { sessionId: 's', workspaceRoot: ROOT }));
     expect(j.claims.map((c: { kind: string; text: string; status: string }) => `${c.kind}:${c.text}:${c.status}`).sort()).toEqual(
-      ['loaded_file:PROJECT_RULES.md:confirmed', 'loaded_file:ghost:contradicted', 'read_depth:PROJECT_RULES.md:contradicted'].sort(),
+      ['loaded_file:PROJECT_RULES.md:unverified', 'loaded_file:ghost:contradicted', 'read_depth:PROJECT_RULES.md:contradicted'].sort(),
     );
   });
   it('H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке', () => {
