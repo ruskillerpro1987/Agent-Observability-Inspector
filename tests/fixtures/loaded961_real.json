@@ -1922,20 +1922,20 @@
     {
      "kind": "loaded_file",
      "text": "src-tauri/src/domain/*",
-     "status": "contradicted",
-     "detail": "В сессии нет чтения этого файла"
+     "status": "confirmed",
+     "detail": "Файл открыт инструментом чтение"
     },
     {
      "kind": "loaded_file",
      "text": "src-tauri/src/engine/*",
-     "status": "contradicted",
-     "detail": "В сессии нет чтения этого файла"
+     "status": "confirmed",
+     "detail": "Файл открыт инструментом чтение"
     },
     {
      "kind": "loaded_file",
      "text": "src-tauri/src/interfaces/*",
-     "status": "contradicted",
-     "detail": "В сессии нет чтения этого файла"
+     "status": "confirmed",
+     "detail": "Файл открыт инструментом чтение"
     },
     {
      "kind": "loaded_file",
@@ -7507,14 +7507,8 @@
     {
      "kind": "loaded_file",
      "text": "SPEC.md",
-     "status": "unverified",
-     "detail": "Файл прочитан не целиком (в файле 1762 строк): прочитаны строки 980–1085, 1150–1400"
-    },
-    {
-     "kind": "read_depth",
-     "text": "SPEC.md",
-     "status": "contradicted",
-     "detail": "Файл прочитан не полностью: 357 из 1762 строк (20%)"
+     "status": "confirmed",
+     "detail": "Файл открыт инструментом чтение"
     },
     {
      "kind": "loaded_file",
