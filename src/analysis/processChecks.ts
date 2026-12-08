@@ -105,6 +105,17 @@ export function projectGlobMatch(rel: string, glob: string): boolean {
   return new RegExp(`^${re}$`, 'i').test(normRel);
 }
 
+/** CONTRACT-STUB (шаг 9.68): шаблоны итога тестов одного набора из scripts/evidence.config.json — реализует builder (ТЗ §1.1). */
+export interface TestPattern {
+  pass: RegExp | null;
+  fail: RegExp | null;
+}
+
+/** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern наборов suites — реализует builder (ТЗ §1.2). */
+export function parseTestPatterns(_text: string): TestPattern[] {
+  throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована');
+}
+
 export function parseProcessRules(text: string): ProcessRules | null {
   let parsed: unknown;
   try {
