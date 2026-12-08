@@ -8,6 +8,7 @@ export type CodeRuleId =
   | 'not_implemented'
   | 'mock_data'
   | 'empty_catch'
+  | 'catch_by_message'
   | 'allow_attr'
   | 'any_type'
   | 'suppress'
@@ -85,6 +86,12 @@ export const CODE_RULES: readonly CodeRuleInfo[] = [
     layer: 'L1',
     severity: 'warning',
     title: 'Проглоченная ошибка (пустой catch / Err(_) => {})',
+  },
+  {
+    id: 'catch_by_message',
+    layer: 'L1',
+    severity: 'warning',
+    title: 'Перехват по тексту ошибки: часть ошибок молча проглатывается',
   },
   {
     id: 'allow_attr',
@@ -191,6 +198,36 @@ export function extractWrittenBlocks(steps: readonly DecodedStep[]): WrittenBloc
     } else if (tool === 'edit_file') {
       rawPath = args.Path;
       if (typeof args.Target !== 'string') {
+        if (Array.isArray(args.Edits) && typeof rawPath === 'string') {
+          const path = normalizePath(rawPath);
+          if (path !== '') {
+            for (const rawEdit of args.Edits) {
+              if (
+                rawEdit === null ||
+                typeof rawEdit !== 'object' ||
+                Array.isArray(rawEdit)
+              ) {
+                continue;
+              }
+              const edit = rawEdit as Record<string, unknown>;
+              if (
+                typeof edit.Target !== 'string' ||
+                typeof edit.Replacement !== 'string'
+              ) {
+                continue;
+              }
+              blocks.push({
+                stepIdx: p.callStep.idx,
+                callId: p.call.call_id,
+                tool,
+                path,
+                kind: 'edit',
+                added: edit.Replacement,
+                removed: edit.Target,
+              });
+            }
+          }
+        }
         continue;
       }
       removed = args.Target;
@@ -862,37 +899,203 @@ function formatLineSnippet(rawLine: string): string {
   return trimmed;
 }
 
+type ExtraCatchLang = 'jvm' | 'python';
+
+function extraCatchLang(path: string): ExtraCatchLang | null {
+  const norm = normalizePath(path).toLowerCase();
+  if (!norm) {
+    return null;
+  }
+  if (norm.endsWith('.kt') || norm.endsWith('.kts') || norm.endsWith('.java')) {
+    return 'jvm';
+  }
+  if (norm.endsWith('.py')) {
+    return 'python';
+  }
+  return null;
+}
+
+const EMPTY_BRACE_CATCH_RE = /\bcatch\s*(?:\([^()]*\)\s*)?\{\s*\}/g;
+const CATCH_OPEN_RE = /\bcatch\s*(?:\([^()]*\)\s*)?\{/g;
+const THROW_WORD_RE = /\bthrow\b/;
+const TYPEOF_WORD_RE = /\btypeof\b/;
+const CATCH_BY_MESSAGE_RE =
+  /\b(?:message|msg|localizedMessage|getMessage\s*\(\s*\)|getLocalizedMessage\s*\(\s*\))\s*(?:\?\.|\.)?\s*(?:===?|!==?|(?:contains|startsWith|endsWith|includes|equals|matches)\s*\()\s*["'`]/g;
+
+const PY_EXCEPT_RE = /^([ \t]*)except\b[^:\r\n]*:[ \t]*(.*)$/;
+const PY_EMPTY_LINE_RE = /^(?:pass|\.\.\.)[ \t]*(?:#.*)?$/;
+const PY_RAISE_RE = /\braise\b/;
+const PY_CATCH_BY_MESSAGE_RE =
+  /(["'])[^"'\r\n]*\1\s+(?:not\s+)?in\s+str\s*\(|\bstr\s*\(\s*\w+\s*\)\s*(?:==|!=|\.\s*(?:startswith|endswith)\s*\()\s*["']/;
+
+function collectBraceCatchByMessage(
+  views: { noCom: string; codeOnly: string },
+  lineStarts: readonly number[],
+  addLineNumber: (rule: CodeRuleId, line: number) => void,
+): void {
+  for (const m of views.codeOnly.matchAll(CATCH_OPEN_RE)) {
+    const braceStart = (m.index ?? 0) + m[0].length - 1;
+    const braceEnd = findMatchingBrace(views.codeOnly, braceStart);
+    if (braceEnd === -1) {
+      continue;
+    }
+    const bodyStart = braceStart + 1;
+    const bodyCodeOnly = views.codeOnly.slice(bodyStart, braceEnd);
+    if (!THROW_WORD_RE.test(bodyCodeOnly)) {
+      continue;
+    }
+    const bodyNoCom = views.noCom.slice(bodyStart, braceEnd);
+    for (const cm of bodyNoCom.matchAll(CATCH_BY_MESSAGE_RE)) {
+      const absIdx = bodyStart + (cm.index ?? 0);
+      if (views.codeOnly[absIdx] === ' ') {
+        continue;
+      }
+      const line = lineNumberAt(lineStarts, absIdx);
+      const lineStart = lineStarts[line - 1];
+      if (TYPEOF_WORD_RE.test(views.codeOnly.slice(lineStart, absIdx))) {
+        continue;
+      }
+      addLineNumber('catch_by_message', line);
+    }
+  }
+}
+
+function scanPythonCatches(
+  rawLines: readonly string[],
+  isTest: boolean,
+  addLineNumber: (rule: CodeRuleId, line: number) => void,
+): void {
+  const lines = rawLines.map((l) => (l.endsWith('\r') ? l.slice(0, -1) : l));
+
+  for (let i = 0; i < lines.length; i++) {
+    const m = PY_EXCEPT_RE.exec(lines[i]);
+    if (!m) {
+      continue;
+    }
+    const exceptIndent = m[1].length;
+    const inlineRest = m[2].trim();
+    const bodyLines: Array<{ lineNum: number; text: string }> = [];
+
+    if (inlineRest !== '' && !inlineRest.startsWith('#')) {
+      bodyLines.push({ lineNum: i + 1, text: inlineRest });
+    } else {
+      for (let j = i + 1; j < lines.length; j++) {
+        const cur = lines[j];
+        if (cur.trim() === '') {
+          continue;
+        }
+        const indentMatch = /^([ \t]*)/.exec(cur);
+        const curIndent = indentMatch ? indentMatch[1].length : 0;
+        if (curIndent <= exceptIndent) {
+          break;
+        }
+        bodyLines.push({ lineNum: j + 1, text: cur });
+      }
+    }
+
+    const codeBody = bodyLines.filter((b) => !b.text.trim().startsWith('#'));
+    if (codeBody.length === 0) {
+      continue;
+    }
+
+    if (codeBody.every((b) => PY_EMPTY_LINE_RE.test(b.text.trim()))) {
+      addLineNumber('empty_catch', i + 1);
+    } else if (!isTest && codeBody.some((b) => PY_RAISE_RE.test(b.text))) {
+      for (const b of codeBody) {
+        if (PY_CATCH_BY_MESSAGE_RE.test(b.text)) {
+          addLineNumber('catch_by_message', b.lineNum);
+        }
+      }
+    }
+  }
+}
+
+function materializeFindings(
+  block: WrittenBlock,
+  rawLines: readonly string[],
+  matchedLinesByRule: ReadonlyMap<CodeRuleId, ReadonlySet<number>>,
+  findings: CodeFinding[],
+): CodeFinding[] {
+  for (const [ruleId, lines] of matchedLinesByRule.entries()) {
+    const info = RULE_BY_ID.get(ruleId)!;
+    for (const line of lines) {
+      findings.push({
+        rule: info.id,
+        layer: info.layer,
+        severity: info.severity,
+        title: info.title,
+        stepIdx: block.stepIdx,
+        callId: block.callId,
+        path: block.path,
+        line,
+        snippet: formatLineSnippet(rawLines[line - 1] ?? ''),
+      });
+    }
+  }
+
+  findings.sort((a, b) => {
+    const lineA = a.line ?? 0;
+    const lineB = b.line ?? 0;
+    if (lineA !== lineB) {
+      return lineA - lineB;
+    }
+    return (RULE_ORDER.get(a.rule) ?? 0) - (RULE_ORDER.get(b.rule) ?? 0);
+  });
+
+  return findings;
+}
+
 export function scanBlock(block: WrittenBlock): CodeFinding[] {
   if (block.kind === 'read') {
     return [];
   }
   const kind = codeFileKind(block.path);
-  if (kind === null) {
+  const extraLang = kind === null ? extraCatchLang(block.path) : null;
+  if (kind === null && extraLang === null) {
     return [];
   }
 
-  const isRust = kind === 'rust';
-  const isTs = kind === 'ts';
-  const isTsOrJs = kind === 'ts' || kind === 'js';
   const isTest = isTestFile(block.path);
-
-  const views = buildViews(block.added, isRust);
   const rawLines = block.added.split('\n');
-  const lineStarts = buildLineStarts(block.added);
-
-  const isRustNonTest = isRust && !isTest;
-  const rustRegions = isRustNonTest ? rustTestRegions(views.codeOnly) : null;
-
   const matchedLinesByRule = new Map<CodeRuleId, Set<number>>();
 
-  const addLineHit = (rule: CodeRuleId, offset: number): void => {
-    const line = lineNumberAt(lineStarts, offset);
+  const addLineNumber = (rule: CodeRuleId, line: number): void => {
     let set = matchedLinesByRule.get(rule);
     if (!set) {
       set = new Set<number>();
       matchedLinesByRule.set(rule, set);
     }
     set.add(line);
+  };
+
+  if (extraLang !== null) {
+    if (extraLang === 'jvm') {
+      const views = buildViews(block.added, false);
+      const lineStarts = buildLineStarts(block.added);
+      for (const m of views.codeOnly.matchAll(EMPTY_BRACE_CATCH_RE)) {
+        addLineNumber('empty_catch', lineNumberAt(lineStarts, m.index ?? 0));
+      }
+      if (!isTest) {
+        collectBraceCatchByMessage(views, lineStarts, addLineNumber);
+      }
+    } else {
+      scanPythonCatches(rawLines, isTest, addLineNumber);
+    }
+    return materializeFindings(block, rawLines, matchedLinesByRule, []);
+  }
+
+  const isRust = kind === 'rust';
+  const isTs = kind === 'ts';
+  const isTsOrJs = kind === 'ts' || kind === 'js';
+
+  const views = buildViews(block.added, isRust);
+  const lineStarts = buildLineStarts(block.added);
+
+  const isRustNonTest = isRust && !isTest;
+  const rustRegions = isRustNonTest ? rustTestRegions(views.codeOnly) : null;
+
+  const addLineHit = (rule: CodeRuleId, offset: number): void => {
+    addLineNumber(rule, lineNumberAt(lineStarts, offset));
   };
 
   const collectRegex = (
@@ -938,11 +1141,10 @@ export function scanBlock(block: WrittenBlock): CodeFinding[] {
   }
 
   if (isTsOrJs) {
-    collectRegex(
-      'empty_catch',
-      views.codeOnly,
-      /\bcatch\s*(?:\([^()]*\)\s*)?\{\s*\}/g,
-    );
+    collectRegex('empty_catch', views.codeOnly, EMPTY_BRACE_CATCH_RE);
+    if (!isTest) {
+      collectBraceCatchByMessage(views, lineStarts, addLineNumber);
+    }
   } else if (isRust) {
     collectRegex(
       'empty_catch',
@@ -1117,33 +1319,7 @@ export function scanBlock(block: WrittenBlock): CodeFinding[] {
     }
   }
 
-  for (const [ruleId, lines] of matchedLinesByRule.entries()) {
-    const info = RULE_BY_ID.get(ruleId)!;
-    for (const line of lines) {
-      findings.push({
-        rule: info.id,
-        layer: info.layer,
-        severity: info.severity,
-        title: info.title,
-        stepIdx: block.stepIdx,
-        callId: block.callId,
-        path: block.path,
-        line,
-        snippet: formatLineSnippet(rawLines[line - 1] ?? ''),
-      });
-    }
-  }
-
-  findings.sort((a, b) => {
-    const lineA = a.line ?? 0;
-    const lineB = b.line ?? 0;
-    if (lineA !== lineB) {
-      return lineA - lineB;
-    }
-    return (RULE_ORDER.get(a.rule) ?? 0) - (RULE_ORDER.get(b.rule) ?? 0);
-  });
-
-  return findings;
+  return materializeFindings(block, rawLines, matchedLinesByRule, findings);
 }
 
 export function normLiteral(raw: string): string {
@@ -2061,8 +2237,10 @@ export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
 
   for (const block of analyzedBlocks) {
     const blockFindings = scanBlock(block);
-    const extra = constByBlock.get(`${block.stepIdx}:${block.callId}:${block.path}`);
+    const key = `${block.stepIdx}:${block.callId}:${block.path}`;
+    const extra = constByBlock.get(key);
     if (extra && extra.length > 0) {
+      constByBlock.delete(key);
       blockFindings.push(...extra);
       blockFindings.sort((a, b) => {
         const lineA = a.line ?? 0;

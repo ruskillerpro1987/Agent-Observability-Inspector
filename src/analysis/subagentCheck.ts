@@ -170,6 +170,7 @@ const SUSPICIOUS_CODE_RULES: ReadonlySet<CodeRuleId> = new Set([
   'todo_marker',
   'not_implemented',
   'mock_data',
+  'catch_by_message',
   'test_skip',
   'assert_removed',
   'tautology',
