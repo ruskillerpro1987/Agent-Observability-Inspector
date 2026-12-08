@@ -33,13 +33,14 @@ const rules = (fs: CodeFinding[]): CodeRuleId[] => fs.map((f) => f.rule);
 const scan = (path: string, text: string): CodeRuleId[] => rules(scanBlock(create(path, text)));
 
 describe('таблица правил', () => {
-  it('K1: тринадцать правил с фиксированными слоями и серьёзностью', () => {
+  it('K1: четырнадцать правил с фиксированными слоями и серьёзностью', () => {
     expect(CODE_RULES.map((r) => [r.id, r.layer, r.severity])).toEqual([
       ['todo_macro', 'L0', 'warning'],
       ['todo_marker', 'L0', 'warning'],
       ['not_implemented', 'L0', 'warning'],
       ['mock_data', 'L0', 'warning'],
       ['empty_catch', 'L1', 'warning'],
+      ['catch_by_message', 'L1', 'warning'],
       ['allow_attr', 'L1', 'warning'],
       ['any_type', 'L1', 'warning'],
       ['suppress', 'L1', 'warning'],
@@ -52,7 +53,7 @@ describe('таблица правил', () => {
     for (const r of CODE_RULES) {
       expect(r.title.length, r.id).toBeGreaterThan(5);
     }
-    expect(new Set(CODE_RULES.map((r) => r.title)).size).toBe(13);
+    expect(new Set(CODE_RULES.map((r) => r.title)).size).toBe(14);
   });
   it('K2: находка несёт слой, серьёзность и заголовок из таблицы', () => {
     const [f] = scanBlock(create('src/a.test.ts', "it.skip('a', () => { expect(1).toBe(2); });"));

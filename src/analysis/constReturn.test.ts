@@ -29,12 +29,12 @@ const find = (prod: string, test: string, prodPath = PROD, testPath = TEST): Cod
 const names = (fs: CodeFinding[]): string[] => fs.map((f) => f.snippet.split('(')[0]);
 
 describe('таблица и руководство', () => {
-  it('T1: тринадцатое правило const_return: слой anti_slop, предупреждение, заголовок с отличием от остальных', () => {
+  it('T1: последнее (четырнадцатое) правило const_return: слой anti_slop, предупреждение, заголовок с отличием от остальных', () => {
     const last = CODE_RULES[CODE_RULES.length - 1];
-    expect(CODE_RULES).toHaveLength(13);
+    expect(CODE_RULES).toHaveLength(14);
     expect([last.id, last.layer, last.severity]).toEqual(['const_return', 'anti_slop', 'warning']);
     expect(last.title.length).toBeGreaterThan(20);
-    expect(new Set(CODE_RULES.map((r) => r.title)).size).toBe(13);
+    expect(new Set(CODE_RULES.map((r) => r.title)).size).toBe(14);
   });
   it('T2: руководство проверяющего называет const_return и объясняет, что это не вердикт', () => {
     expect(GUIDE).toContain('`const_return`');
