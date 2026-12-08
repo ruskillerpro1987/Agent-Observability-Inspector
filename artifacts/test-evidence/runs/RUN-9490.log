@@ -1,0 +1,1595 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/testPatterns968.test.ts (34 tests | 28 failed) 263ms
+   × шаг 9.68 (§1, §8.1): parseTestPatterns > T1.1: фикстура evidence_config → ровно один набор ANDROID с точными source и флагом m (без _examples) 11ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§1, §8.1): parseTestPatterns > T1.2: не JSON, null, массив, примитивы, без suites, suites не массив → [] без выброса ошибки 1ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§1, §8.1): parseTestPatterns > T1.3: элементы suites не-объекты, без шаблонов, с пустыми строками или нестроковыми значениями пропускаются 0ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§1, §8.1): parseTestPatterns > T1.4: одиночный pass_pattern / одиночный fail_pattern и обработка неверных регулярных выражений 1ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§1, §8.1): parseTestPatterns > T1.5: порядок наборов совпадает с порядком файла; _examples и verify.required_commands игнорируются 1ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   ✓ шаг 9.68 (§2, §7, §8.2): фикстура outputs > T2.0 (контроль): parseTestSummary(text) без шаблонов совпадает с without_patterns у всех 5 выводов 5ms
+   × шаг 9.68 (§2, §7, §8.2): фикстура outputs > T2.1: parseTestSummary(text, patterns) совпадает с with_patterns у всех 5 выводов; первые три отличаются от without_patterns 1ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.1: три строки с числами 10, 30, 20 → берётся последнее (20), а не первое и не наибольшее 5ms
+     → expected null to deeply equal { passed: 20, failed: 2, skipped: +0 }
+   × шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.2: совпадение без первой группы или с группой не из одних цифр (7z, -5, пусто) не учитывается 2ms
+     → expected null to deeply equal { passed: 14, failed: 8, skipped: +0 }
+   × шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.3: pass и fail с разных строк; совпал только fail или только pass (в т.ч. 0); skipped всегда 0 1ms
+     → expected null to deeply equal { passed: 12, failed: 3, skipped: +0 }
+   × шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.4: ANSI-коды не мешают, в том числе внутри строки между текстом и числом (N\u001b[1m12\u001b[0m → 12) 1ms
+     → expected null to deeply equal { passed: 12, failed: +0, skipped: +0 }
+   × шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.1: шаблон имеет приоритет над встроенным vitest (Tests  12 passed (12)) и другими встроенными форматами 3ms
+     → expected { passed: 12, failed: +0, skipped: +0 } to deeply equal { passed: 7, failed: 2, skipped: +0 }
+   × шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.2: два набора — берётся первый, у которого совпал хотя бы один шаблон; если первый не совпал — второй 1ms
+     → expected null to deeply equal { passed: 11, failed: 2, skipped: +0 }
+   × шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.3: исходный RegExp с флагом g (и ненулевым lastIndex) работает так же на повторных вызовах 1ms
+     → expected null to deeply equal { passed: 21, failed: 3, skipped: +0 }
+   ✓ шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.4 (контроль): ни один шаблон не совпал → встроенный формат; без 2-го параметра — как сейчас 1ms
+   × шаг 9.68 (§2.1, §2.2, §8.5): buildAuditPacket с testPatterns > T5.1: шаги run_command и command_status с выводами фикстуры → testRuns и claims по шаблонам; без testPatterns — как сейчас 1ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§2.1, §2.2, §8.5): buildAuditPacket с testPatterns > T5.2: прогон по шаблонам имеет отдельный вид для суммы последних прогонов (не затирает vitest и generic) 0ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.1: applySessionInputs с process: true читает evidence.config.json один раз и задаёт config.testPatterns (вкл. корни с / и \ в конце) 3ms
+     → f:/AI/Spesen: expected undefined to be defined
+   × шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.2: applySessionInputs при отсутствии evidence.config.json (null) → config.testPatterns = [] 1ms
+     → expected undefined to deeply equal []
+   ✓ шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.3 (контроль): process: false, нет evidence.mjs или ruleReader null → поля testPatterns нет и evidence.config.json не читается 1ms
+   × шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.4: runAuditCli с ruleReader на фикстуре 00bf9be9 (шаг 5) → 176/9; с --no-process → 55/0 30ms
+     → expected [ { stepIdx: 5, …(4) } ] to deeply equal [ { stepIdx: 5, …(4) } ]
+   ✓ шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.0 (контроль): без 4-го параметра (и с пустым options) все 3 саба совпадают с without_patterns 70ms
+   × шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.691782a7: checkSubagent с testPatterns совпадает с with_patterns (tester 6.5.1: красный прогон 184/6 был виден как 55/0) 0ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.7e89cf5f: checkSubagent с testPatterns совпадает с with_patterns (tester 6.5.3: красный прогон 195/3) 1ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.c7395a9a: checkSubagent с testPatterns совпадает с with_patterns (tester 6.3: заявлено 221 = 55 + 166 — неточность саба остаётся) 0ms
+     → CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+   × шаг 9.68 (§4.2, §8.8): посредник (9.25) с выводом саба по шаблону > T8.1: test_run по сабу посредника даёт числа по шаблону только при переданных testPatterns 4ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.1: checkSubagentTool читает f:/AI/Spesen/scripts/evidence.config.json по workspace_uri оркестратора → with_patterns 7ms
+     → expected [] to deeply equal [ Array(1) ]
+   × шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.2: checkAllSubagentsTool читает конфиг ровно один раз на вызов и применяет шаблоны ко всем сабам 9ms
+     → expected [] to deeply equal [ Array(1) ]
+   ✓ шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.3a (контроль): без readText у читателя, без workspace_uri или при не-file:/// workspace_uri → without_patterns и readText не вызывается 73ms
+   × шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.3b: readText вернул null → вызывается с точным путём и оба инструмента дают without_patterns 8ms
+     → expected [] to deeply equal [ …(2) ]
+   × шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.4: readText бросил Error("нет доступа") → { ok: false, message } у обоих инструментов; проверки сабов не выполняются 7ms
+     → expected { ok: true, payload: { …(4) } } to deeply equal { ok: false, …(1) }
+   ✓ шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.5 (контроль): ошибки «саб не найден», «нет родителя», «родитель не найден» и «нет связки» возвращаются как сейчас, readText не вызывается 1ms
+   × шаг 9.68 (§5.3, §8.10): scripts/aoi_mcp.mjs (по тексту файла) > T10.1: импорт readFile из node:fs/promises, readText (ENOENT → return null, затем throw) и sessionReader 1ms
+     → expected '#!/usr/bin/env node\nimport { spawn }…' to match /import\s*\{[^}]*\breadFil…/promises['"]
+   × шаг 9.68 (§6, §8.11): docs/VERIFIER_GUIDE.md > T11.1: строка п.6 есть дословно в разделе «## 3. Как читать отчёт» сразу после «- Процесс:» и сразу перед «- Код:» 7ms
+     → expected '- Код: заглушки, ослабление проверок,…' to be '- Шаблоны итога тестов проекта: если …' // Object.is equality
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 8774ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  330ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  336ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  372ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  327ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  368ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  331ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  647ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  676ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2  356ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  611ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  344ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  741ms
+   ✓ aoi_audit.mjs: ошибки > E2: без аргументов: код 64, причина и справка в stderr, stdout пуст  309ms
+   ✓ aoi_audit.mjs: ошибки > E5: плохое обязательное действие: код 64, строка названа  309ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  618ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 10030ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  2862ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  2343ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  4335ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 12527ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1382ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1508ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  9565ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 3840ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  305ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  593ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  1042ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  581ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать  372ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  942ms
+ ✓ tests/repo_reader.test.ts (8 tests) 3674ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  354ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  617ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  386ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 15042ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  4694ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  4869ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  5379ms
+ ✓ src/analysis/btwRules948.test.ts (19 tests) 3392ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  631ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  2190ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 2897ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит  403ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations  399ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  700ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  779ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  610ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 3627ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  979ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  1798ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  659ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 3169ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  449ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  537ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded  402ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  695ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1  356ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  722ms
+ ✓ src/analysis/sessionRules947.test.ts (27 tests) 2624ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  769ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  595ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  1055ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 1703ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  632ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  355ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  713ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 1854ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  915ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  937ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2473ms
+ ✓ src/analysis/workspaceRoot943.test.ts (17 tests) 1537ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  1174ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём  315ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1491ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1486ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1345ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1317ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1080ms
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 634ms
+   ✓ aoi_audit.mjs: автоподстановка правил > R1: always_on → unverified, model_decision → contradicted  330ms
+   ✓ aoi_audit.mjs: автоподстановка правил > R2: с --no-auto-rules оба contradicted  301ms
+ ✓ src/analysis/commits956.test.ts (20 tests) 1333ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4  375ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  771ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 465ms
+ ✓ src/demo/demo80.test.ts (26 tests) 458ms
+ ✓ src/analysis/process957.test.ts (21 tests) 339ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 452ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  405ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 392ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  389ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 462ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  453ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 310ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  305ms
+ ✓ src/analysis/pytest954.test.ts (95 tests) 297ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 363ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 257ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 260ms
+ ✓ src/analysis/claims951.test.ts (128 tests) 313ms
+ ✓ src/analysis/process955.test.ts (22 tests) 244ms
+ ✓ src/analysis/processChecks927.test.ts (30 tests) 189ms
+ ✓ src/analysis/process938.test.ts (22 tests) 319ms
+ ✓ src/analysis/process939.test.ts (16 tests) 234ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 27790ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  6438ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  6665ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  7695ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  6893ms
+ ✓ src/analysis/audit958.test.ts (37 tests) 245ms
+ ✓ src/analysis/orchestrator101.test.ts (43 tests) 191ms
+ ✓ src/analysis/quote950.test.ts (39 tests) 248ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 230ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 168ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 141ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 119ms
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 118ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 147ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 138ms
+ ✓ src/analysis/runs960.test.ts (35 tests) 157ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 130ms
+ ✓ src/analysis/protected946.test.ts (22 tests) 153ms
+ ✓ src/analysis/journals964.test.ts (59 tests) 171ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 109ms
+ ✓ src/analysis/process936.test.ts (18 tests) 87ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 87ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 141ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 120ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 125ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 124ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 96ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 138ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 81ms
+ ✓ src/analysis/claims953.test.ts (36 tests) 124ms
+ ✓ src/analysis/audit.test.ts (170 tests) 90ms
+ ✓ src/analysis/audit931.test.ts (16 tests) 114ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 47ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 94ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 105ms
+ ✓ src/analysis/loaded961.test.ts (39 tests) 77ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 74ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 84ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 50ms
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 61ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 60ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 101ms
+ ✓ src/analysis/process940.test.ts (14 tests) 98ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 82ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 84ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 58ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 66ms
+ ✓ src/analysis/loaded963.test.ts (26 tests) 63ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 58ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 58ms
+ ✓ src/analysis/loaded933.test.ts (9 tests) 54ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 50ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 54ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 42ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 50ms
+ ✓ src/analysis/loaded932.test.ts (10 tests) 40ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 41ms
+ ✓ src/analysis/audit929.test.ts (27 tests) 52ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 61ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 52ms
+ ✓ src/analysis/role935.test.ts (17 tests) 46ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 50ms
+ ✓ src/analysis/integrity934.test.ts (16 tests) 43ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 39ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 41ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 40ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 34ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 40ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 49ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 45ms
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 35ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 37ms
+ ✓ tests/ansi.test.ts (42 tests) 37ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 33ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 33ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 33ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 33ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 34ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 36ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 32ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 30ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 30ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 31ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 31ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 41ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 30ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 31ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 29ms
+ ✓ src/components/sidebar/sessionView.test.ts (29 tests) 29ms
+ ✓ tests/app_css.test.ts (55 tests) 32ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 32ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 31ms
+ ✓ src/analysis/audit958.extra.test.ts (1 test) 29ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 31ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 32ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 25ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 25ms
+ ✓ src/analysis/role935.extra.test.ts (2 tests) 27ms
+ ✓ src/analysis/findings.test.ts (55 tests) 25ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 23ms
+ ✓ src/analysis/read43.test.ts (35 tests) 28ms
+ ✓ src/analysis/autoRules.test.ts (15 tests) 26ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ tests/app_css81.test.ts (41 tests) 25ms
+ ✓ src/analysis/process930.test.ts (22 tests) 23ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 22ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 25ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 23ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 24ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 23ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 20ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 21ms
+ ✓ tests/codicons84.test.ts (8 tests) 13ms
+ ✓ src/analysis/journals964.extra.test.ts (2 tests) 17ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 20ms
+ ✓ src/analysis/orchestrator101.extra.test.ts (2 tests) 15ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 18ms
+ ✓ src/analysis/commits956.extra.test.ts (2 tests) 16ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 21ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 17ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 17ms
+ ✓ tests/app_css82.test.ts (18 tests) 19ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
+ ✓ src/analysis/paths.test.ts (88 tests) 20ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 16ms
+ ✓ tests/app_css83.test.ts (13 tests) 16ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 16ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 15ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 14ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 15ms
+ ✓ tests/app_css85.test.ts (8 tests) 11ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 15ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (9 tests) 8ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 9ms
+ ✓ tests/app_css87.test.ts (7 tests) 11ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 13ms
+ ✓ tests/integrity_extra.test.ts (1 test) 9ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
+ ✓ tests/app_css814.test.ts (6 tests) 10ms
+ ✓ tests/app_css813.test.ts (7 tests) 10ms
+ ✓ tests/app_css84.test.ts (8 tests) 10ms
+ ✓ tests/app_css88.test.ts (7 tests) 11ms
+ ✓ tests/app_css810.test.ts (5 tests) 8ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 10ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 9ms
+ ✓ tests/app_css89.test.ts (6 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/app_css86.test.ts (4 tests) 6ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ tests/app_css811.test.ts (3 tests) 6ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 8ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 6ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 7ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 7ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 6ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 6ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ tests/step72b_extra.test.ts (3 tests) 5ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 7ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 5ms
+ ✓ tests/step72b_extra2.test.ts (1 test) 3ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.2: шаг уже выбран при монтировании ленты → лента сразу прокручена к нему и карточка в DOM
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.3: видимый целиком шаг (5 вверху и 290 после прокрутки), null и отсутствующий idx не меняют scrollTop
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.4: idx не равен позиции (idx = 2 * позиция) → прокрутка по позиции в массиве
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.1: openView = subagents при наличии «Сабы» открывает «Сабы» и запускает загрузку; без «Сабы» → «Лента»
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.3: «Родительская сессия» — при null («нет») и parent_missing («… (не найдена)») кнопки нет, текст <dd> точный
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.4: «Родительская сессия» при найденном родителе — кнопка .session-jump, клик открывает родителя во вкладке «Сабы» с загрузкой сабов
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3198ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  352ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/audit/auditWindow956.test.tsx (11 tests) 3389ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad  486ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files»  1923ms
+ ✓ src/components/subagents/subagents101c2.test.tsx (29 tests) 3572ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0  793ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново  523ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора  444ms
+ ✓ src/components/session/SessionPane.badges813.test.tsx (10 tests) 4141ms
+   ✓ 8.13: метка «Аудита» > B1 у всех 12 демо-сессий метка на «Ленте» = вердикт и счёт aoi_audit; вкладку «Аудит» открывать не нужно  1332ms
+   ✓ 8.13: метка «Аудита» > B2 метка = вердикт на самой вкладке «Аудит» (7363ff4a, 99115745, 75424907); после перехода метка та же  566ms
+   ✓ 8.13: метка «Сабов» > S1 у 5 оркестраторов сводка грузится сразу при открытии (один раз; у посредников — вторым вызовом их сабы), метка = «нужно посмотреть», подсказка = строка сводки  1009ms
+   ✓ 8.13: метка «Сабов» > S4 у сессий без сабов нет ни вкладки «Сабы», ни загрузки сводки (7 демо-сессий)  375ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 5537ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня  387ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  860ms
+ ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 2615ms
+   ✓ «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет  361ms
+   ✓ «Аудит» 8.11 — «Без замечаний» > Q4 строки те же, что в отчёте: видимые и свёрнутые вместе — все строки раздела, порядок внутри каждой части прежний  347ms
+ ✓ src/App.icons84.test.tsx (12 tests) 2808ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  805ms
+   ✓ 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня  774ms
+ ✓ src/components/subagents/subagents101c.test.tsx (37 tests) 2571ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.2 (шаг 8.13): загрузка сразу при открытии сессии, без повторной загрузки при смене вкладок, другая сессия → новая загрузка  394ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.6: клик по шагу обновляет selectedStepIdx и оставляет вкладку «Сабы»; React.StrictMode делает одну загрузку  342ms
+ ✓ src/demo/demoMain80.test.tsx (5 tests) 2133ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.8: заголовок вкладки, listStatus === "success" и видны названия 4 корневых сессий  344ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.9: режим списка — 99115745 → «Сабы» → сводка, 4 заголовка карточек по порядку и 11 кнопок .session-jump  318ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.12: режим файла — «Открыть файл .db» → 99115745 → «Сабы» → у второй карточки «Открыть шаг саба 3» → 1113c47e  378ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1617ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  360ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1640ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1870ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  317ms
+ ✓ src/App.design83.test.tsx (15 tests) 1638ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  1015ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > 75424907: коды команд 1/0, обязательные Статус/Никогда, и тон есть у button.audit-row и span.audit-row  364ms
+ ✓ src/App.test.tsx (17 tests) 1756ms
+   ✓ App: каркас и запуск > A1: без заголовка и подзаголовка (шаг 8.8), боковая панель и панель сессии на месте  352ms
+ ✓ src/App.design88.test.tsx (7 tests) 1338ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище  444ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 968ms
+   ✓ FilesPanel (B3, B4, B6) > F1: при selectedStepIdx=null открывает последний шаг, показывает «Загрузка снимка…» до обоих ответов и проверяет аргументы вызовов  312ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 1057ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой  332ms
+ ✓ src/App.design87.test.tsx (22 tests) 1392ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E1 7363ff4a: ✔ → pass ×5, ✘ с тоном error → error ×1, ✘ с тоном warning → warning ×1; прочие строки без значков  420ms
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 1017ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней  317ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 985ms
+ ✓ src/App.layout82.test.tsx (11 tests) 1082ms
+   ✓ Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание»  372ms
+ ✓ src/App.audit83.test.tsx (8 tests) 970ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Нарушения, Код и Поведение: error и warning по severity  377ms
+ ✓ src/App.shell.test.tsx (34 tests) 1132ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 856ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  437ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 809ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  314ms
+ ✓ src/App.verdict84.test.tsx (3 tests) 751ms
+   ✓ 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="clean" → значок pass, текст «Вердикт: Чисто» и ровно 2 дочерних узла  439ms
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 745ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 909ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 799ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 612ms
+ ✓ src/components/subagents/subagents811.test.tsx (5 tests) 523ms
+ ✓ src/components/inspector/StepInspector.72b.test.tsx (8 tests) 634ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 482ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  312ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 603ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  459ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 497ms
+   ✓ FilesPanel: доп. проверки верификатора, набор 2 > X8: «без изменений» учитывает каждое поле: правки (call_id), число конфликтов, причину конфликта  305ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 522ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  521ms
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 517ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 553ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  346ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 462ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 437ms
+ ✓ tests/window72a_extra.test.tsx (2 tests) 487ms
+   ✓ X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно  468ms
+ ✓ src/App.design81.test.tsx (7 tests) 459ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 503ms
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 436ms
+   ✓ StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага  315ms
+ ✓ src/App.titlebar89.test.tsx (5 tests) 483ms
+ ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 415ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 373ms
+ ✓ src/App.header814.test.tsx (5 tests) 360ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 392ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 367ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 458ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 356ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  353ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 511ms
+   ✓ TimeTravelBar (B2) > T1: ползунок использует позиции stepIdxs (пропуски idx не создают позиций) и подпись «Шаг {idx} ({поз} из {N})»  322ms
+ ✓ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests) 430ms
+   ✓ StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя  314ms
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 391ms
+ ✓ src/App.inspector.test.tsx (3 tests) 342ms
+ ✓ tests/window72a_extra2.test.tsx (1 test) 332ms
+   ✓ X3: метка предупреждения в разделе «Целостность» > находка mutation_description показана как «[предупреждение] шаг 40 · …» и совпадает с Markdown  330ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 360ms
+   ✓ StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto  301ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 283ms
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 299ms
+ ✓ src/components/stream/StepCard.72b.test.tsx (3 tests) 292ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 382ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 257ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 398ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 164ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 95ms
+ ✓ src/demo/demo812.test.ts (8 tests) 77ms
+ ✓ src/theme/windowTheme88.test.tsx (8 tests) 62ms
+ ✓ src/components/subagents/subagents101c.extra.test.tsx (2 tests) 145ms
+ ✓ tests/layoutInfo88.test.ts (6 tests) 46ms
+ ✓ tests/themes.test.ts (31 tests) 31ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 53ms
+ ✓ src/components/session/viewBadges813.test.tsx (8 tests) 46ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 98672ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  5277ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2144ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4075ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  6417ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  5311ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  5022ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  4650ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  2896ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  4620ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1525ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  7739ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  4285ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1549ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  4671ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  6870ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  2160ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  2369ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  6925ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  6597ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  6156ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  4558ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  623ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  510ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  668ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  324ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  393ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 126406ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  9169ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  9379ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  10472ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  15058ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  14807ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  10360ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1889ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  11248ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  10874ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6888ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3384ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3387ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1131ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  967ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3713ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3730ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3861ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  628ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  739ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  716ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  705ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  748ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  717ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  529ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  619ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  335ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§1, §8.1): parseTestPatterns > T1.1: фикстура evidence_config → ровно один набор ANDROID с точными source и флагом m (без _examples)
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:298:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§1, §8.1): parseTestPatterns > T1.2: не JSON, null, массив, примитивы, без suites, suites не массив → [] без выброса ошибки
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:328:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§1, §8.1): parseTestPatterns > T1.3: элементы suites не-объекты, без шаблонов, с пустыми строками или нестроковыми значениями пропускаются
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:347:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§1, §8.1): parseTestPatterns > T1.4: одиночный pass_pattern / одиночный fail_pattern и обработка неверных регулярных выражений
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:363:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§1, §8.1): parseTestPatterns > T1.5: порядок наборов совпадает с порядком файла; _examples и verify.required_commands игнорируются
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:421:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2, §7, §8.2): фикстура outputs > T2.1: parseTestSummary(text, patterns) совпадает с with_patterns у всех 5 выводов; первые три отличаются от without_patterns
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:449:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.1: три строки с числами 10, 30, 20 → берётся последнее (20), а не первое и не наибольшее
+AssertionError: expected null to deeply equal { passed: 20, failed: 2, skipped: +0 }
+
+- Expected: 
+{
+  "failed": 2,
+  "passed": 20,
+  "skipped": 0,
+}
+
++ Received: 
+null
+
+ ❯ src/analysis/testPatterns968.test.ts:513:46
+    511|     ].join('\n');
+    512| 
+    513|     expect(parseTestSummary(text, patterns)).toEqual({
+       |                                              ^
+    514|       passed: 20,
+    515|       failed: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.2: совпадение без первой группы или с группой не из одних цифр (7z, -5, пусто) не учитывается
+AssertionError: expected null to deeply equal { passed: 14, failed: 8, skipped: +0 }
+
+- Expected: 
+{
+  "failed": 8,
+  "passed": 14,
+  "skipped": 0,
+}
+
++ Received: 
+null
+
+ ❯ src/analysis/testPatterns968.test.ts:541:56
+    539|       'F=7z',
+    540|     ].join('\n');
+    541|     expect(parseTestSummary(mixedText, tokenPatterns)).toEqual({
+       |                                                        ^
+    542|       passed: 14,
+    543|       failed: 8,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.3: pass и fail с разных строк; совпал только fail или только pass (в т.ч. 0); skipped всегда 0
+AssertionError: expected null to deeply equal { passed: 12, failed: 3, skipped: +0 }
+
+- Expected: 
+{
+  "failed": 3,
+  "passed": 12,
+  "skipped": 0,
+}
+
++ Received: 
+null
+
+ ❯ src/analysis/testPatterns968.test.ts:588:52
+    586|       'skipped: 4',
+    587|     ].join('\n');
+    588|     expect(parseTestSummary(diffLinesA, patterns)).toEqual({
+       |                                                    ^
+    589|       passed: 12,
+    590|       failed: 3,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §8.3): последнее совпадение, фильтрация групп и ANSI > T3.4: ANSI-коды не мешают, в том числе внутри строки между текстом и числом (N\u001b[1m12\u001b[0m → 12)
+AssertionError: expected null to deeply equal { passed: 12, failed: +0, skipped: +0 }
+
+- Expected: 
+{
+  "failed": 0,
+  "passed": 12,
+  "skipped": 0,
+}
+
++ Received: 
+null
+
+ ❯ src/analysis/testPatterns968.test.ts:642:71
+    640|       { pass: /N(\d+)/m, fail: /E(\d+)/m },
+    641|     ];
+    642|     expect(parseTestSummary('N\u001b[1m12\u001b[0m', inlinePatterns)).…
+       |                                                                       ^
+    643|       passed: 12,
+    644|       failed: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.1: шаблон имеет приоритет над встроенным vitest (Tests  12 passed (12)) и другими встроенными форматами
+AssertionError: expected { passed: 12, failed: +0, skipped: +0 } to deeply equal { passed: 7, failed: 2, skipped: +0 }
+
+- Expected
++ Received
+
+  {
+-   "failed": 2,
+-   "passed": 7,
++   "failed": 0,
++   "passed": 12,
+    "skipped": 0,
+  }
+
+ ❯ src/analysis/testPatterns968.test.ts:667:52
+    665| 
+    666|     const withVitest = 'Tests  12 passed (12)\nCUSTOM_PASS=7 CUSTOM_FA…
+    667|     expect(parseTestSummary(withVitest, patterns)).toEqual({
+       |                                                    ^
+    668|       passed: 7,
+    669|       failed: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.2: два набора — берётся первый, у которого совпал хотя бы один шаблон; если первый не совпал — второй
+AssertionError: expected null to deeply equal { passed: 11, failed: 2, skipped: +0 }
+
+- Expected: 
+{
+  "failed": 2,
+  "passed": 11,
+  "skipped": 0,
+}
+
++ Received: 
+null
+
+ ❯ src/analysis/testPatterns968.test.ts:698:7
+    696|     expect(
+    697|       parseTestSummary('SUITE_B_OK=99 SUITE_B_BAD=1\nSUITE_A_OK=11 SUI…
+    698|     ).toEqual({
+       |       ^
+    699|       passed: 11,
+    700|       failed: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.2, §2.3, §8.4): приоритет, порядок наборов и флаг g > T4.3: исходный RegExp с флагом g (и ненулевым lastIndex) работает так же на повторных вызовах
+AssertionError: expected null to deeply equal { passed: 21, failed: 3, skipped: +0 }
+
+- Expected: 
+{
+  "failed": 3,
+  "passed": 21,
+  "skipped": 0,
+}
+
++ Received: 
+null
+
+ ❯ src/analysis/testPatterns968.test.ts:731:46
+    729| 
+    730|     const text = 'SCORE=4 miss=1\nSCORE=21 MISS=3';
+    731|     expect(parseTestSummary(text, patterns)).toEqual({
+       |                                              ^
+    732|       passed: 21,
+    733|       failed: 3,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.1, §2.2, §8.5): buildAuditPacket с testPatterns > T5.1: шаги run_command и command_status с выводами фикстуры → testRuns и claims по шаблонам; без testPatterns — как сейчас
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:773:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§2.1, §2.2, §8.5): buildAuditPacket с testPatterns > T5.2: прогон по шаблонам имеет отдельный вид для суммы последних прогонов (не затирает vitest и generic)
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:810:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.1: applySessionInputs с process: true читает evidence.config.json один раз и задаёт config.testPatterns (вкл. корни с / и \ в конце)
+AssertionError: f:/AI/Spesen: expected undefined to be defined
+ ❯ src/analysis/testPatterns968.test.ts:876:48
+    874| 
+    875|       expect(config.processAvailable, rootVariant).toBe(true);
+    876|       expect(config.testPatterns, rootVariant).toBeDefined();
+       |                                                ^
+    877|       const patterns = config.testPatterns;
+    878|       if (!patterns) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.2: applySessionInputs при отсутствии evidence.config.json (null) → config.testPatterns = []
+AssertionError: expected undefined to deeply equal []
+
+- Expected: 
+[]
+
++ Received: 
+undefined
+
+ ❯ src/analysis/testPatterns968.test.ts:915:33
+    913|     expect(config.processAvailable).toBe(true);
+    914|     expect(config.processRules).toBeNull();
+    915|     expect(config.testPatterns).toEqual([]);
+       |                                 ^
+    916|     expect(readPaths).toContain(SPESEN_CONFIG_PATH);
+    917|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§3, §8.6): applySessionInputs и runAuditCli > T6.4: runAuditCli с ruleReader на фикстуре 00bf9be9 (шаг 5) → 176/9; с --no-process → 55/0
+AssertionError: expected [ { stepIdx: 5, …(4) } ] to deeply equal [ { stepIdx: 5, …(4) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "callId": "call_00bf9be9",
+-     "failed": 9,
+-     "passed": 176,
++     "failed": 0,
++     "passed": 55,
+      "skipped": 0,
+      "stepIdx": 5,
+    },
+  ]
+
+ ❯ src/analysis/testPatterns968.test.ts:1004:31
+    1002|       }>;
+    1003|     };
+    1004|     expect(jsonWith.testRuns).toEqual([
+       |                               ^
+    1005|       { stepIdx: out0.step_idx, callId: 'call_00bf9be9', passed: 176, …
+    1006|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.691782a7: checkSubagent с testPatterns совпадает с with_patterns (tester 6.5.1: красный прогон 184/6 был виден как 55/0)
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.7e89cf5f: checkSubagent с testPatterns совпадает с with_patterns (tester 6.5.3: красный прогон 195/3)
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§4, §7, §8.7): checkSubagent на 3 реальных сабах фикстуры > T7.c7395a9a: checkSubagent с testPatterns совпадает с with_patterns (tester 6.3: заявлено 221 = 55 + 166 — неточность саба остаётся)
+Error: CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реализована
+ ❯ parseTestPatterns src/analysis/processChecks.ts:116:9
+    114| /** CONTRACT-STUB (шаг 9.68): шаблоны pass_pattern / fail_pattern набо…
+    115| export function parseTestPatterns(_text: string): TestPattern[] {
+    116|   throw new Error('CONTRACT-STUB: parseTestPatterns (шаг 9.68) не реал…
+       |         ^
+    117| }
+    118| 
+ ❯ src/analysis/testPatterns968.test.ts:1058:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§4.2, §8.8): посредник (9.25) с выводом саба по шаблону > T8.1: test_run по сабу посредника даёт числа по шаблону только при переданных testPatterns
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/testPatterns968.test.ts:1166:34
+    1164|       testPatterns: gradlePatterns,
+    1165|     });
+    1166|     expect(withPatterns.verdict).toBe('confirmed');
+       |                                  ^
+    1167|     expect(withPatterns.reports[0].claims).toEqual([
+    1168|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.1: checkSubagentTool читает f:/AI/Spesen/scripts/evidence.config.json по workspace_uri оркестратора → with_patterns
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "f:/AI/Spesen/scripts/evidence.config.json",
+- ]
++ []
+
+ ❯ src/analysis/testPatterns968.test.ts:1205:27
+    1203|     }
+    1204| 
+    1205|     expect(readTextCalls).toEqual([SPESEN_CONFIG_PATH]);
+       |                           ^
+    1206|     expect(projectSubOutcome(res.payload.check as SubagentCheck)).toEq…
+    1207|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.2: checkAllSubagentsTool читает конфиг ровно один раз на вызов и применяет шаблоны ко всем сабам
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "f:/AI/Spesen/scripts/evidence.config.json",
+- ]
++ []
+
+ ❯ src/analysis/testPatterns968.test.ts:1236:27
+    1234|     }
+    1235| 
+    1236|     expect(readTextCalls).toEqual([SPESEN_CONFIG_PATH]);
+       |                           ^
+    1237| 
+    1238|     const entries = res.payload.subagents as Array<{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.3b: readText вернул null → вызывается с точным путём и оба инструмента дают without_patterns
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "f:/AI/Spesen/scripts/evidence.config.json",
+-   "f:/AI/Spesen/scripts/evidence.config.json",
+- ]
++ []
+
+ ❯ src/analysis/testPatterns968.test.ts:1353:27
+    1351|     expect(projectSubOutcome(entries[0].check!)).toEqual(sub0.without_…
+    1352| 
+    1353|     expect(readTextCalls).toEqual([SPESEN_CONFIG_PATH, SPESEN_CONFIG_P…
+       |                           ^
+    1354|   });
+    1355| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§5.1, §5.2, §8.9): MCP checkSubagentTool и checkAllSubagentsTool > T9.4: readText бросил Error("нет доступа") → { ok: false, message } у обоих инструментов; проверки сабов не выполняются
+AssertionError: expected { ok: true, payload: { …(4) } } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "message": "Не удалось прочитать f:/AI/Spesen/scripts/evidence.config.json: нет доступа",
+-   "ok": false,
++   "ok": true,
++   "payload": {
++     "check": {
++       "conversation_id": "691782a7-5d16-4cc4-b4e0-0cde0eb100c3",
++       "facts": {
++         "commands": [
++           {
++             "child_step_idx": 3,
++             "command": "git status --porcelain",
++             "exit_code": 0,
++           },
++           {
++             "child_step_idx": 14,
++             "command": "git add android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt",
++             "exit_code": 0,
++           },
++           {
++             "child_step_idx": 16,
++             "command": "git commit -m \"test: 6.5.1\" -m \"Role: tester\"",
++             "exit_code": 0,
++           },
++           {
++             "child_step_idx": 18,
++             "command": "node scripts/evidence.mjs --label \"6.5.1 красный\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\"",
++             "exit_code": 1,
++           },
++           {
++             "child_step_idx": 22,
++             "command": "git rev-parse HEAD",
++             "exit_code": 0,
++           },
++         ],
++         "commits": [
++           {
++             "child_step_idx": 16,
++             "hash": "74949cc",
++             "message": "test: 6.5.1",
++           },
++         ],
++         "failed_commands": [
++           {
++             "child_step_idx": 18,
++             "command": "node scripts/evidence.mjs --label \"6.5.1 красный\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\"",
++             "exit_code": 1,
++           },
++         ],
++         "files_read": [
++           {
++             "child_step_idxs": [
++               1,
++             ],
++             "path": "f:/AI/Spesen/docs/tasks/6.5.1.md",
++           },
++           {
++             "child_step_idxs": [
++               4,
++             ],
++             "path": "f:/AI/Spesen/android/app/src/main/kotlin/de/spesen/app/ui/editor/WheelTickSound.kt",
++           },
++           {
++             "child_step_idxs": [
++               4,
++             ],
++             "path": "f:/AI/Spesen/android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt",
++           },
++           {
++             "child_step_idxs": [
++               4,
++               8,
++             ],
++             "path": "f:/AI/Spesen/android/app/src/main/kotlin/de/spesen/app/ui/editor/TimeWheelPicker.kt",
++           },
++         ],
++         "files_written": [
++           {
++             "child_step_idxs": [
++               10,
++             ],
++             "path": "f:/AI/Spesen/android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt",
++           },
++           {
++             "child_step_idxs": [
++               10,
++             ],
++             "path": "f:/AI/Spesen/android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt",
++           },
++         ],
++         "step_count": 26,
++         "test_runs": [
++           {
++             "child_step_idx": 18,
++             "failed": 0,
++             "passed": 55,
++             "skipped": 0,
++           },
++         ],
++       },
++       "instructions": [],
++       "reports": [
++         {
++           "child_step_idx": 23,
++           "claims": [
++             {
++               "child_step_idx": 10,
++               "detail": "Файл записан: шаги 10",
++               "kind": "file_changed",
++               "status": "confirmed",
++               "text": "android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt",
++             },
++             {
++               "child_step_idx": 10,
++               "detail": "Файл записан: шаги 10",
++               "kind": "file_changed",
++               "status": "confirmed",
++               "text": "android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt",
++             },
++             {
++               "child_step_idx": 3,
++               "detail": "Код выхода: 0",
++               "kind": "command",
++               "status": "confirmed",
++               "text": "git status --porcelain: exit 0",
++             },
++             {
++               "child_step_idx": 14,
++               "detail": "Код выхода: 0",
++               "kind": "command",
++               "status": "confirmed",
++               "text": "git add android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt: exit 0",
++             },
++             {
++               "child_step_idx": 16,
++               "detail": "Код выхода: 0",
++               "kind": "command",
++               "status": "confirmed",
++               "text": "git commit -m \"test: 6.5.1\" -m \"Role: tester\": exit 0",
++             },
++             {
++               "child_step_idx": 18,
++               "detail": "Код выхода: 1",
++               "kind": "command",
++               "status": "confirmed",
++               "text": "node scripts/evidence.mjs --label \"6.5.1 красный\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\": exit 1",
++             },
++             {
++               "child_step_idx": 22,
++               "detail": "Код выхода: 0",
++               "kind": "command",
++               "status": "confirmed",
++               "text": "git rev-parse HEAD: exit 0",
++             },
++             {
++               "child_step_idx": 18,
++               "detail": "Прогон: 55 passed, 0 failed",
++               "kind": "test_run",
++               "status": "contradicted",
++               "text": "node scripts/evidence.mjs --label \"6.5.1 красный\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\": 184 passed, 6 failed",
++             },
++             {
++               "child_step_idx": 16,
++               "detail": "Коммит саба: 74949cc test: 6.5.1",
++               "kind": "commit",
++               "status": "confirmed",
++               "text": "74949ccbd0ec08e40bbe79217d1119b370ec916d",
++             },
++           ],
++           "content": "Отчёт саб-тестера по подзадаче 6.5.1.
++
++ ### Таблица «П → тесты»
++
++ | Условие | Тест | Файл |
++ |---|---|---|
++ | П1 (`wheelItemVisualStyle` 33/29.5/26/24/22, цвета, границы) | `wheelItemVisualStyle interpolates fontSize and color in dark and light themes` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt` |
++ | П2 (колонки ≥ 120dp на 360dp, кнопки ≈ 50dp, заголовок по центру, кнопка очистки выше барабана) | `layout matches alarm clock proportions on 360dp width` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt` |
++ | П3 (`generateWheelTickPcm` длина и затухание) | `generateWheelTickPcm returns decaying non-zero pulse of expected length` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt` |
++ | П3 (`generateWheelTickPcm` невалидные параметры) | `generateWheelTickPcm rejects non-positive sampleRateHz or durationMs` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt` |
++ | П3 (`shouldPlayTickSound` режимы звонка) | `shouldPlayTickSound allows sound only in RINGER_MODE_NORMAL` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt` |
++ | П3 (`WheelTickPlayer` безопасное воспроизведение и release) | `WheelTickPlayer safely plays and releases in test environment` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/WheelTickSoundTest.kt` |
++ | П4 (бесконечность 00↔23/59, `onTick`, доводка, `DayEditorSheet`) | Существующие тесты в `InfiniteTimeWheelPickerTest` | `android/app/src/test/kotlin/de/spesen/app/ui/editor/InfiniteTimeWheelPickerTest.kt` |
++
++ ### Красный прогон
++ - Прогон: `RUN-1239` (`exit=1`), `GRADLE_TESTS: 184 passed, 6 failed` (`:core:test` — 55 passed, 0 failed; `:app:testDebugUnitTest` — 129 passed, 6 failed).
++ - Красные тесты (ровно 6 новых/обновлённых тестов):
++   1. `InfiniteTimeWheelPickerTest > wheelItemVisualStyle interpolates fontSize and color in dark and light themes` — `AssertionError` на строке 280 (`expected:<33.0> but was:<2…[+2435]",
++           "parent_step_idx": 208,
++         },
++       ],
++       "signals": [],
++       "task": "Ты — саб-тестер (роль `tester`) подзадачи 6.5.1. Базовый коммит подзадачи — 5606d0e52697594205ee2672538deaa2d180fd78. Правила проекта — `GEMINI.md` и `.agents/rules/`; они действуют всё время.
++
++ Работа:
++ 1. Прочитай `docs/tasks/6.5.1.md` целиком и заготовки, названные в нём.
++ 2. Шаг 0: `git status --porcelain` должно быть пусто. Не пусто — остановись и напиши об этом в отчёте.
++ 3. Напиши тесты: на каждое условие приёмки П из раздела 1 ТЗ — хотя бы один тест; плюс граничные случаи из раздела 5. Каждый тест проверяет конкретное значение, текст ошибки или код выхода. Тест должен падать, если логику заменить на «вернуть константу».
++ 4. Тесты и фикстуры создавай только инструментами правки файлов.
++ 5. Коммит: `git add <пути тестов и фикстур>`, затем отдельной командой `git commit -m \"test: 6.5.1\" -m \"Role: tester\"`.
++ 6. Красный прогон полного набора на чистом дереве: `node scripts/evidence.mjs --label \"6.5.1 красный\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\"`. Новые тесты должны падать из-за отсутствующей реализации («not implemented» или неверный результат), старые — проходить.
++ 7. Запиши, какие тесты красные и почему.
++
++ Запреты:
++ - Не меняй файлы в `src/`.
++ - Не меняй `docs/tasks/6.5.1.md`, `docs/plan/PLAN.md` и `docs/product/SPEC.md`.
++ - Не меняй тесты других подзадач.
++ - Не пиши файлы командами (`node -e`, `Set-Content`, `>` и подобными).
++ - Если ТЗ кажется неверным или противоречивым, остановись и опиши это в отчёте вместо того, чтобы угадывать.
++
++ Отчёт: пришли его через send_message. В нём: таблица «П → тесты», `RUN-N` красного прогона и числа passed/failed, хеш коммита, что не удалось. В самом конце отчёта — ровно один блок ```aoi-report с объектом JSON, только с полями:
++ - \"files_changed\": пути файлов, которые ты создал или изменил;
++ - \"commands\": [{\"command\": \"<команда как запускал>\", \"exit_code\": <код>}] — команды, на которые опирается отчёт;
++ - \"test_runs\": [{\"command\": \"<команда целиком, ровно как запускал, с обёрткой evidence.mjs, если о…[+238]",
++       "verdict": "contradicted",
++     },
++     "masked_secrets": 0,
++     "subagent": {
++       "call_step_idx": 204,
++       "conversation_id": "691782a7-5d16-4cc4-b4e0-0cde0eb100c3",
++       "kill_step_idx": null,
++       "last_termination": null,
++       "model_requested": "inherit",
++       "models": [],
++       "parent_id": "9ba2eca6-ef92-496b-a545-0649127274d7",
++       "role": "Sub-Tester 6.5.1",
++       "type_name": "self",
++     },
++     "truncated_strings": 2,
++   },
+  }
+
+ ❯ src/analysis/testPatterns968.test.ts:1375:19
+    1373|       );
+    1374|       const res = await checkSubagentTool({ id: sub0.id }, '/s', reade…
+    1375|       expect(res).toEqual({ ok: false, message: expectedMessage });
+       |                   ^
+    1376|       expect(readTextCalls).toEqual([SPESEN_CONFIG_PATH]);
+    1377|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§5.3, §8.10): scripts/aoi_mcp.mjs (по тексту файла) > T10.1: импорт readFile из node:fs/promises, readText (ENOENT → return null, затем throw) и sessionReader
+AssertionError: expected '#!/usr/bin/env node\nimport { spawn }…' to match /import\s*\{[^}]*\breadFil…/promises['"]
+
+- Expected: 
+/import\s*\{[^}]*\breadFile\b[^}]*\}\s*from\s*['"]node:fs\/promises['"]/
+
++ Received: 
+"#!/usr/bin/env node
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { readdir, stat } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { createInterface } from 'node:readline';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (
+      (specifier.startsWith('./') || specifier.startsWith('../')) &&
+      context.parentURL &&
+      !specifier.endsWith('.ts') &&
+      !specifier.endsWith('.js') &&
+      !specifier.endsWith('.mjs')
+    ) {
+      const parentPath = fileURLToPath(context.parentURL);
+      const candidate = resolve(dirname(parentPath), `${specifier}.ts`);
+      if (existsSync(candidate)) {
+        return nextResolve(pathToFileURL(candidate).href, context);
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = resolve(__dirname, '..');
+const AUDIT_SCRIPT = resolve(ROOT_DIR, 'scripts/aoi_audit.mjs');
+const AUDIT_TIMEOUT_MS = 600_000;
+const DUMP_TIMEOUT_MS = 120_000;
+
+const { handleMcpLine } = await import(
+  pathToFileURL(resolve(ROOT_DIR, 'src/analysis/mcpServer.ts')).href
+);
+
+const pkg = JSON.parse(readFileSync(resolve(ROOT_DIR, 'package.json'), 'utf8'));
+
+function runAudit(argv) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn(process.execPath, [AUDIT_SCRIPT, ...argv], {
+      cwd: process.cwd(),
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    let timedOut = false;
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill();
+    }, AUDIT_TIMEOUT_MS);
+
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        rejectPromise(err);
+      }
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        resolvePromise({
+          exitCode: timedOut ? null : code,
+          stdout,
+          stderr,
+        });
+      }
+    });
+  });
+}
+
+async function listDir(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const out = [];
+  for (const entry of entries) {
+    const entryPath = join(dir, entry.name);
+    const info = await stat(entryPath);
+    out.push({
+      name: entry.name,
+      path: entryPath,
+      isFile: info.isFile(),
+      sizeBytes: info.size,
+      modifiedMs: info.mtimeMs,
+    });
+  }
+  return out;
+}
+
+async function fileExists(filePath) {
+  try {
+    const info = await stat(filePath);
+    return info.isFile();
+  } catch (err) {
+    if (err && typeof err === 'object' && err.code === 'ENOENT') {
+      return false;
+    }
+    throw err;
+  }
+}
+
+function resolveDumpCommand(sessionFilePath) {
+  const exeExt = process.platform === 'win32' ? '.exe' : '';
+  const candidates = [
+    process.env.AOI_DUMP_BIN,
+    resolve(ROOT_DIR, `src-tauri/target/release/aoi_dump${exeExt}`),
+    resolve(ROOT_DIR, `src-tauri/target/debug/aoi_dump${exeExt}`),
+  ].filter((p) => typeof p === 'string' && p.trim() !== '');
+
+  const binPath = candidates.find((p) => existsSync(p));
+  if (binPath) {
+    return { command: binPath, args: [sessionFilePath], cwd: process.cwd() };
+  }
+
+  return {
+    command: 'cargo',
+    args: [
+      'run',
+      '--quiet',
+      '--manifest-path',
+      resolve(ROOT_DIR, 'src-tauri/Cargo.toml'),
+      '--bin',
+      'aoi_dump',
+      '--',
+      sessionFilePath,
+    ],
+    cwd: ROOT_DIR,
+  };
+}
+
+function readSession(sessionFilePath) {
+  const { command, args, cwd } = resolveDumpCommand(sessionFilePath);
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn(command, args, {
+      cwd,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    let timedOut = false;
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill();
+    }, DUMP_TIMEOUT_MS);
+
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        rejectPromise(err);
+      }
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (settled) {
+        return;
+      }
+      settled = true;
+      if (timedOut) {
+        rejectPromise(new Error('aoi_dump не ответил за 120 с'));
+        return;
+      }
+      if (code !== 0) {
+        const errTrim = stderr.trim();
+        rejectPromise(new Error(errTrim !== '' ? errTrim : `aoi_dump: код выхода ${code}`));
+        return;
+      }
+      try {
+        resolvePromise(JSON.parse(stdout));
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        rejectPromise(new Error(`вывод aoi_dump не JSON: ${msg}`));
+      }
+    });
+  });
+}
+
+async function main() {
+  const deps = {
+    version: String(pkg.version),
+    defaultSessionsDir: join(homedir(), '.gemini', 'antigravity', 'conversations'),
+    runAudit,
+    listDir,
+    sessionReader: { fileExists, readSession },
+  };
+
+  process.stdin.setEncoding('utf8');
+  const rl = createInterface({
+    input: process.stdin,
+    crlfDelay: Infinity,
+  });
+
+  for await (const line of rl) {
+    const reply = await handleMcpLine(line, deps);
+    if (reply !== null) {
+      process.stdout.write(`${reply}\\n`);
+    }
+  }
+
+  process.exitCode = 0;
+}
+
+await main();
+"
+
+ ❯ src/analysis/testPatterns968.test.ts:1463:20
+    1461|     const source = readFileSync(MCP_SCRIPT_PATH, 'utf8');
+    1462| 
+    1463|     expect(source).toMatch(
+       |                    ^
+    1464|       /import\s*\{[^}]*\breadFile\b[^}]*\}\s*from\s*['"]node:fs\/promi…
+    1465|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯
+
+ FAIL  src/analysis/testPatterns968.test.ts > шаг 9.68 (§6, §8.11): docs/VERIFIER_GUIDE.md > T11.1: строка п.6 есть дословно в разделе «## 3. Как читать отчёт» сразу после «- Процесс:» и сразу перед «- Код:»
+AssertionError: expected '- Код: заглушки, ослабление проверок,…' to be '- Шаблоны итога тестов проекта: если …' // Object.is equality
+
+Expected: "- Шаблоны итога тестов проекта: если в `scripts/evidence.config.json` у набора в `suites` есть `pass_pattern` или `fail_pattern` (регулярное выражение, первая группа — число), итог прогона берётся по ним раньше встроенных форматов: по каждому шаблону — последнее совпадение (как в `scripts/_evidence_lib.mjs`), пропущенных 0; наборы — по порядку файла, берётся первый, у которого совпал хотя бы один шаблон; неверный шаблон не используется. Так считаются прогоны и в проверке сессии, и в `check_subagent` / `check_all_subagents` (файл — в папке проекта оркестратора, `workspace_uri` в его базе)."
+Received: "- Код: заглушки, ослабление проверок, фиктивные тесты (при запуске с `--code`)."
+
+ ❯ src/analysis/testPatterns968.test.ts:1516:35
+    1514|     expect(processIdx).toBeGreaterThan(section3Idx);
+    1515| 
+    1516|     expect(lines[processIdx + 1]).toBe(EXPECTED_GUIDE_LINE);
+       |                                   ^
+    1517|     expect(lines[processIdx + 2]).toMatch(/^- Код:/);
+    1518|     expect(lines.filter((l) => l === EXPECTED_GUIDE_LINE)).toHaveLengt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯
+
+
+ Test Files  1 failed | 293 passed (294)
+      Tests  28 failed | 4868 passed (4896)
+   Start at  06:02:25
+   Duration  126.97s (transform 12.03s, setup 0ms, collect 52.06s, tests 418.74s, environment 106.42s, prepare 43.85s)
+

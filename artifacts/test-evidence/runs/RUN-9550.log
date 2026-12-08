@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/testPatterns968.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/testPatterns968.test.ts (34 tests) 115ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  06:23:51
+   Duration  1.13s (transform 388ms, setup 0ms, collect 484ms, tests 115ms, environment 0ms, prepare 152ms)
+
