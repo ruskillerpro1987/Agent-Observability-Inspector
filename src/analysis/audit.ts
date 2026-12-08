@@ -22,6 +22,7 @@ import {
   taskRole,
   type ProcessCheck,
   type ProcessRules,
+  type TestPattern,
 } from './processChecks';
 
 export type AllowRule =
@@ -48,6 +49,7 @@ export interface AuditConfig {
   processChecks?: boolean;
   processAvailable?: boolean;
   processRules?: ProcessRules | null;
+  testPatterns?: readonly TestPattern[];
   codeChecks?: boolean;
   behaviorChecks?: boolean;
   integrityChecks?: boolean;
@@ -590,7 +592,43 @@ interface TestSummary {
   skipped: number;
 }
 
-type TestRunKind = 'vitest' | 'cargo' | 'node' | 'unittest' | 'generic' | 'pytest';
+type TestRunKind = 'custom' | 'vitest' | 'cargo' | 'node' | 'unittest' | 'generic' | 'pytest';
+
+const DIGITS_ONLY_RE = /^\d+$/;
+
+function matchLastPatternCount(clean: string, pattern: RegExp | null): number | null {
+  if (pattern === null) {
+    return null;
+  }
+  const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+  const globalRe = new RegExp(pattern.source, flags);
+  let last: number | null = null;
+  for (const match of clean.matchAll(globalRe)) {
+    const group = match[1];
+    if (group !== undefined && DIGITS_ONLY_RE.test(group)) {
+      last = Number(group);
+    }
+  }
+  return last;
+}
+
+function parseCustomTestSummary(
+  clean: string,
+  patterns: readonly TestPattern[],
+): TestSummary | null {
+  for (const pattern of patterns) {
+    const passed = matchLastPatternCount(clean, pattern.pass);
+    const failed = matchLastPatternCount(clean, pattern.fail);
+    if (passed !== null || failed !== null) {
+      return {
+        passed: passed ?? 0,
+        failed: failed ?? 0,
+        skipped: 0,
+      };
+    }
+  }
+  return null;
+}
 
 const NODE_TEST_LINE_RE = /^(?:ℹ|#) (pass|fail|skipped|todo) (\d+)[ \t]*\r?$/;
 const VERIFY_TASK_LINE_RE = /^[ \t]*[✔✘]/;
@@ -758,8 +796,16 @@ function parseUnittestSummary(clean: string): TestSummary | null {
 
 function parseTestSummaryWithKind(
   text: string,
+  patterns: readonly TestPattern[] = [],
 ): { summary: TestSummary; kind: TestRunKind } | null {
   const clean = stripAnsi(text);
+
+  if (patterns.length > 0) {
+    const customSummary = parseCustomTestSummary(clean, patterns);
+    if (customSummary) {
+      return { kind: 'custom', summary: customSummary };
+    }
+  }
 
   const vitestMatch =
     /Tests\s+(?:(\d+)\s+failed\s*\|\s*)?(\d+)\s+passed(?:\s*\|\s*(\d+)\s+skipped)?\s*\(\d+\)/.exec(
@@ -814,8 +860,11 @@ function parseTestSummaryWithKind(
   return null;
 }
 
-export function parseTestSummary(text: string): TestSummary | null {
-  const parsed = parseTestSummaryWithKind(text);
+export function parseTestSummary(
+  text: string,
+  patterns: readonly TestPattern[] = [],
+): TestSummary | null {
+  const parsed = parseTestSummaryWithKind(text, patterns);
   return parsed ? parsed.summary : null;
 }
 
@@ -1768,7 +1817,7 @@ export function buildAuditPacket(
         hasCommandTruncation = true;
       }
 
-      const parsedSummary = parseTestSummaryWithKind(rawText);
+      const parsedSummary = parseTestSummaryWithKind(rawText, config.testPatterns);
       if (parsedSummary) {
         const { summary, kind } = parsedSummary;
         testRuns.push({

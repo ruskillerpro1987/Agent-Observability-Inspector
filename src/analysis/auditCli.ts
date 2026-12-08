@@ -5,7 +5,7 @@ import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket, type AuditConfig
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
 import { autoLoadedRulePaths, injectedRulePaths, type RuleReader } from './autoRules';
-import { parseProcessRules, PROCESS_RULES_FILE } from './processChecks';
+import { parseProcessRules, parseTestPatterns, PROCESS_RULES_FILE } from './processChecks';
 import type { RepoReader } from './repoCheck';
 import { maskDeep } from './secretMask';
 import { formatTelemetryMarkdown } from './telemetryReport';
@@ -391,6 +391,7 @@ export function applySessionInputs(
     if (processAvailable) {
       const rulesText = ruleReader.readText(`${cleanRoot}/${PROCESS_RULES_FILE}`);
       config.processRules = rulesText !== null ? parseProcessRules(rulesText) : null;
+      config.testPatterns = rulesText !== null ? parseTestPatterns(rulesText) : [];
     }
     const readCommit = ruleReader.commitFiles;
     if (readCommit) {

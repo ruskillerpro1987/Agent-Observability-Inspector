@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { readdir, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -113,6 +113,17 @@ async function fileExists(filePath) {
   }
 }
 
+async function readText(filePath) {
+  try {
+    return await readFile(filePath, 'utf8');
+  } catch (err) {
+    if (err && typeof err === 'object' && err.code === 'ENOENT') {
+      return null;
+    }
+    throw err;
+  }
+}
+
 function resolveDumpCommand(sessionFilePath) {
   const exeExt = process.platform === 'win32' ? '.exe' : '';
   const candidates = [
@@ -205,7 +216,7 @@ async function main() {
     defaultSessionsDir: join(homedir(), '.gemini', 'antigravity', 'conversations'),
     runAudit,
     listDir,
-    sessionReader: { fileExists, readSession },
+    sessionReader: { fileExists, readSession, readText },
   };
 
   process.stdin.setEncoding('utf8');

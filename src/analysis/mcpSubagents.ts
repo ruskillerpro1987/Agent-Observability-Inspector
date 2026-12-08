@@ -1,4 +1,6 @@
 import type { DecodedStep } from '../types/domain';
+import { workspaceFromUri } from './auditCli';
+import { parseTestPatterns, PROCESS_RULES_FILE, type TestPattern } from './processChecks';
 import { maskDeep } from './secretMask';
 import {
   checkSubagent,
@@ -10,6 +12,7 @@ import { summarizeSubagentChecks, type SubagentSummaryEntry } from './subagentSu
 export interface SessionReader {
   fileExists(path: string): Promise<boolean>;
   readSession(path: string): Promise<unknown>;
+  readText?(path: string): Promise<string | null>;
 }
 
 export type ToolOutcome =
@@ -19,6 +22,7 @@ export type ToolOutcome =
 interface ParsedSession {
   steps: unknown[];
   parent_cascade_id: string | null;
+  workspace_uri?: unknown;
   subagents: {
     subagents: Record<string, unknown>[];
     problems: unknown[];
@@ -363,6 +367,31 @@ async function loadDelegates(
   return delegates;
 }
 
+/** Загружает шаблоны итога тестов из scripts/evidence.config.json проекта оркестратора. */
+async function loadTestPatternsForSession(
+  session: ParsedSession,
+  reader: SessionReader,
+): Promise<{ ok: true; testPatterns: TestPattern[] } | { ok: false; message: string }> {
+  if (!reader.readText) {
+    return { ok: true, testPatterns: [] };
+  }
+  const root = workspaceFromUri(session.workspace_uri);
+  if (root === null) {
+    return { ok: true, testPatterns: [] };
+  }
+  const configPath = `${root}/${PROCESS_RULES_FILE}`;
+  let text: string | null;
+  try {
+    text = await reader.readText(configPath);
+  } catch (err) {
+    return { ok: false, message: `Не удалось прочитать ${configPath}: ${errorMessage(err)}` };
+  }
+  if (text === null) {
+    return { ok: true, testPatterns: [] };
+  }
+  return { ok: true, testPatterns: parseTestPatterns(text) };
+}
+
 /** Проверяет отчёты и заявления саб-агента по его id, автоматически находя родителя. */
 export async function checkSubagentTool(
   args: unknown,
@@ -397,11 +426,17 @@ export async function checkSubagentTool(
     return { ok: false, message: `Родитель ${parentId} не запускал саба ${id}` };
   }
 
+  const patternsResult = await loadTestPatternsForSession(parentLoaded.session, reader);
+  if (!patternsResult.ok) {
+    return patternsResult;
+  }
+
   const delegates = await loadDelegates(childLoaded.session, dir, reader);
   const check = checkSubagent(
     link as unknown as SubagentLinkInput,
     childLoaded.session.steps as DecodedStep[],
     delegates,
+    { testPatterns: patternsResult.testPatterns },
   );
 
   const payload = {
@@ -428,6 +463,12 @@ export async function checkAllSubagentsTool(
   if (!parentLoaded.ok) {
     return parentLoaded;
   }
+
+  const patternsResult = await loadTestPatternsForSession(parentLoaded.session, reader);
+  if (!patternsResult.ok) {
+    return patternsResult;
+  }
+  const checkOptions = { testPatterns: patternsResult.testPatterns };
 
   const summaryEntries: SubagentSummaryEntry[] = [];
   const subagents: Array<{
@@ -462,7 +503,12 @@ export async function checkAllSubagentsTool(
       childLoaded.status === 'ok' ? (childLoaded.session.steps as DecodedStep[]) : null;
     const delegates =
       childLoaded.status === 'ok' ? await loadDelegates(childLoaded.session, dir, reader) : [];
-    const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps, delegates);
+    const check = checkSubagent(
+      link as unknown as SubagentLinkInput,
+      childSteps,
+      delegates,
+      checkOptions,
+    );
     summaryEntries.push({
       id: childId,
       role: subagent.role,

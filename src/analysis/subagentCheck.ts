@@ -3,6 +3,7 @@ import { buildAuditPacket } from './audit';
 import { analyzeBehavior } from './behavior';
 import { pairCalls } from './callPairing';
 import { analyzeCode, type CodeRuleId } from './codeLayers';
+import type { TestPattern } from './processChecks';
 
 export interface SubagentLinkInput {
   conversation_id: string;
@@ -18,6 +19,10 @@ export interface DelegateInput {
   call_step_idx: number;
   workspace: string | null;
   steps: readonly DecodedStep[];
+}
+
+export interface CheckSubagentOptions {
+  testPatterns?: readonly TestPattern[];
 }
 
 export type SubClaimKind =
@@ -314,9 +319,16 @@ function mapFileSummaries(
   }));
 }
 
-function buildChildContext(childSteps: readonly DecodedStep[], workspace: string | null): ChildContext {
+function buildChildContext(
+  childSteps: readonly DecodedStep[],
+  workspace: string | null,
+  testPatterns?: readonly TestPattern[],
+): ChildContext {
   const sorted = [...childSteps].sort((a, b) => a.idx - b.idx);
-  const packet = buildAuditPacket(sorted, { workspaceRoot: workspace ?? '' });
+  const packet = buildAuditPacket(sorted, {
+    workspaceRoot: workspace ?? '',
+    testPatterns: testPatterns ?? [],
+  });
   const runCommandPairs = pairCalls(sorted).filter((p) => p.call.tool_name === 'run_command');
 
   const commands: SubCommand[] = [];
@@ -1409,6 +1421,7 @@ function selectOrderedDelegates(
   delegates: readonly DelegateInput[],
   delegateCache: Array<ChildContext | undefined>,
   cut: number | null,
+  testPatterns?: readonly TestPattern[],
 ): DelegateEntry[] {
   const entries: DelegateEntry[] = [];
   for (let orderIdx = 0; orderIdx < delegates.length; orderIdx += 1) {
@@ -1422,7 +1435,7 @@ function selectOrderedDelegates(
       getContext(): ChildContext {
         let cached = delegateCache[orderIdx];
         if (!cached) {
-          cached = buildChildContext(input.steps, input.workspace);
+          cached = buildChildContext(input.steps, input.workspace, testPatterns);
           delegateCache[orderIdx] = cached;
         }
         return cached;
@@ -1470,8 +1483,11 @@ export function checkSubagent(
   link: SubagentLinkInput,
   childSteps: readonly DecodedStep[] | null,
   delegates: readonly DelegateInput[] = [],
+  options: CheckSubagentOptions = {},
 ): SubagentCheck {
-  const ctx = childSteps === null ? null : buildChildContext(childSteps, link.workspace);
+  const testPatterns = options.testPatterns;
+  const ctx =
+    childSteps === null ? null : buildChildContext(childSteps, link.workspace, testPatterns);
   const delegateCache: Array<ChildContext | undefined> = new Array(delegates.length);
   const blockResults: ReportBlockParseResult[] = link.reports.map((report) =>
     parseReportBlock(report.content),
@@ -1503,7 +1519,12 @@ export function checkSubagent(
 
     const childStepIdx = findReportChildStepIdx(ctx.sorted, report.content);
     if (block.status === 'ok') {
-      const orderedDelegates = selectOrderedDelegates(delegates, delegateCache, childStepIdx);
+      const orderedDelegates = selectOrderedDelegates(
+        delegates,
+        delegateCache,
+        childStepIdx,
+        testPatterns,
+      );
       return {
         parent_step_idx: report.step_idx,
         child_step_idx: childStepIdx,
