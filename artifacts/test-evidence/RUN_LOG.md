@@ -1848,3 +1848,30 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-9690 — step-9.70 verify_task
+- Время: 2026-12-08T21:32:29.028Z · длительность 0.7s
+- HEAD: `dd8b3e1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base db63262`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9690.log` (sha256 12800c61551b9103)
+
+```text
+Задача db63262..dd8b3e1 · последний коммит с кодом 5607f3d
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-9648 на 9e00945: exit 1, 4924 passed, 22 failed
+✔ Зелёный гейт [UNIT]: RUN-9657 на 5607f3d: 4946 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-9655 на 5607f3d: exit 0
+✔ Обязательная команда «npm run build»: RUN-9656 на 5607f3d: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-9688 на 5607f3d: 4946 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 5607f3d: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-006, MUT-007, MUT-008, MUT-009, MUT-010 (5/4 разных KILLED на текущей версии, на 5607f3d: MUT-006, MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 48
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
