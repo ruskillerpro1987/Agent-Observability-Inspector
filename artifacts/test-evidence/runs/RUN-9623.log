@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/silencer969.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/silencer969.test.ts (28 tests) 70ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  13:09:58
+   Duration  670ms (transform 235ms, setup 0ms, collect 319ms, tests 70ms, environment 0ms, prepare 95ms)
+

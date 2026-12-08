@@ -1,0 +1,17 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/silencer969.test.ts src/analysis/codeLayers.test.ts src/analysis/constReturn.test.ts src/analysis/mcpServer.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/constReturn.test.ts (49 tests) 38ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 33ms
+ ✓ src/analysis/silencer969.test.ts (28 tests) 96ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 286ms
+
+ Test Files  4 passed (4)
+      Tests  174 passed (174)
+   Start at  13:04:10
+   Duration  840ms (transform 547ms, setup 0ms, collect 1.22s, tests 453ms, environment 1ms, prepare 440ms)
+
