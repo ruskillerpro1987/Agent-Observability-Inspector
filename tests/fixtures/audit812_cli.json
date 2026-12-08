@@ -1,5 +1,5 @@
 {
- "source": "aoi_audit 5106207 (= эталон 8.12) --allow-agent-home --prompt-scope --process --format json, копии баз 12 демо-сессий, диск 2026-11-26; 7363ff4a и 75424907 пересчитаны aoi_audit эталона 9.60 (testRuns: node:test, без строк verify_task)",
+ "source": "aoi_audit 5106207 (= эталон 8.12) --allow-agent-home --prompt-scope --process --format json, копии баз 12 демо-сессий, диск 2026-11-26; 7363ff4a и 75424907 пересчитаны aoi_audit эталона 9.60 (testRuns: node:test, без строк verify_task); 75424907 пересчитан aoi_audit эталона 9.70 (строки [capture])",
  "note": "16d2fec1: в демо-данных скрыто содержимое read_file шага 7 (GEMINI.md) — раздел findings отличается от базы, сверяются только вердикт и счёт",
  "sessions": {
   "1113c47e-fc8f-43b0-aece-699d1fd533b7": {
@@ -35,7 +35,7 @@
    "errors": 0,
    "warnings": 3,
    "root": "f:/AI/Antigravity",
-   "json_sha256": "083961CC89DF55981490388CF836962135C353F214573147F0A8194902A07337"
+   "json_sha256": "28AB3DA3FF89D8ABA71B124F61B87274C619A2BE2011F1CD57F2DC6CFC86CADD"
   },
   "8a46eebf-2c82-40fc-966b-e5e35efd6f76": {
    "verdict": "violations",

@@ -10319,8 +10319,8 @@
      {
       "kind": "test_count",
       "text": "251 passed",
-      "status": "unverified",
-      "detail": "Вывод части прогонов обрезан: число проверить нельзя"
+      "status": "confirmed",
+      "detail": "Строка capture_evidence (шаг 95): RUST_RESULTS.md: 251 passed"
      }
     ],
     "violations": [

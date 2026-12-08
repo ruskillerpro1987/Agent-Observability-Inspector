@@ -1,5 +1,5 @@
 {
- "_source": "Верификатор, шаг 9.60. steps — срез дампа aoi_dump (архив сессий): шаг задания, вызовы run_command/command_status/call_mcp_tool и чтения сохранённых ответов (.system_generated) с их результатами, шаг последнего final_response; thoughts: null; путь C:/Users/<имя> обезличен в C:/Users/user. before/after — testRuns (stepIdx, passed, failed, skipped) и заявления test_count (text, status, detail) из buildAuditPacket(steps, config) на коде e77744c и по ТЗ 9.60; на срезе те же, что на полном дампе (проверено на обоих кодах).",
+ "_source": "Верификатор, шаг 9.60. steps — срез дампа aoi_dump (архив сессий): шаг задания, вызовы run_command/command_status/call_mcp_tool и чтения сохранённых ответов (.system_generated) с их результатами, шаг последнего final_response; thoughts: null; путь C:/Users/<имя> обезличен в C:/Users/user. before/after — testRuns (stepIdx, passed, failed, skipped) и заявления test_count (text, status, detail) из buildAuditPacket(steps, config) на коде e77744c и по ТЗ 9.60; на срезе те же, что на полном дампе (проверено на обоих кодах). Случаи 21b4b582 и 07945a80: after пересчитан эталоном 9.70 (строки [capture]).",
  "cases": [
   {
    "session": "a3b4053d",
@@ -4770,7 +4770,7 @@
   },
   {
    "session": "21b4b582",
-   "note": "цена правки: «4615 passed» подтверждалось только строкой «Зелёный гейт» verify_task, свой вывод npm test обрезан → unverified",
+   "note": "цена правки: «4615 passed» подтверждалось только строкой «Зелёный гейт» verify_task, свой вывод npm test обрезан → unverified; 9.70: «441 passed» подтверждено строкой RUST_RESULTS.md вывода capture_evidence",
    "config": {
     "workspaceRoot": "f:/AI/Antigravity"
    },
@@ -5454,8 +5454,8 @@
      },
      {
       "text": "441 passed",
-      "status": "unverified",
-      "detail": "Вывод части прогонов обрезан: число проверить нельзя"
+      "status": "confirmed",
+      "detail": "Строка capture_evidence (шаг 120): RUST_RESULTS.md: 441 passed"
      },
      {
       "text": "285 passed",
@@ -5472,7 +5472,7 @@
   },
   {
    "session": "07945a80",
-   "note": "builder AOI: прогоны из вывода verify_task убраны, заявления те же",
+   "note": "builder AOI: прогоны из вывода verify_task убраны, заявления те же; 9.70: «441 passed» подтверждено строкой RUST_RESULTS.md вывода capture_evidence",
    "config": {
     "workspaceRoot": "f:/AI/Antigravity"
    },
@@ -6137,8 +6137,8 @@
      },
      {
       "text": "441 passed",
-      "status": "unverified",
-      "detail": "Вывод части прогонов обрезан: число проверить нельзя"
+      "status": "confirmed",
+      "detail": "Строка capture_evidence (шаг 83): RUST_RESULTS.md: 441 passed"
      },
      {
       "text": "4701 passed",

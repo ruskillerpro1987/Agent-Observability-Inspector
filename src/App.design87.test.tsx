@@ -107,11 +107,11 @@ describe('8.7 §3.1: AuditPanel — отметки значками на нас�
     });
   });
 
-  it('E2 75424907: ✔ → pass в span ×15 и в кнопках ×6, ? → question ×3, ✘ → error ×1', () => {
+  it('E2 75424907: ✔ → pass в span ×16 и в кнопках ×6, ? → question ×2, ✘ → error ×1', () => {
     expect(countIcons(SESSION_7542)).toEqual({
-      'SPAN:pass': 15,
+      'SPAN:pass': 16,
       'BUTTON:pass': 6,
-      'SPAN:question': 3,
+      'SPAN:question': 2,
       'SPAN:error': 1,
       'SPAN:none': 28,
       'BUTTON:none': 32,
