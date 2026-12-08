@@ -1,5 +1,5 @@
 import type { DecodedStep } from '../types/domain';
-import { buildAuditPacket } from './audit';
+import { buildAuditPacket, parseCaptureSummaryLines } from './audit';
 import { analyzeBehavior } from './behavior';
 import { pairCalls } from './callPairing';
 import { analyzeCode, type CodeRuleId } from './codeLayers';
@@ -111,6 +111,7 @@ interface OutputEntry {
   idx: number;
   isCommand: boolean;
   text: string;
+  rawText: string;
 }
 
 interface FullCommandEntry {
@@ -395,6 +396,7 @@ function buildChildContext(
         idx: step.idx,
         isCommand: COMMAND_TOOL_NAMES.has(step.tool_result.tool_name),
         text: step.tool_result.text.toLowerCase(),
+        rawText: step.tool_result.text,
       });
     }
   }
@@ -981,6 +983,31 @@ function isStepOutputTruncated(ctx: ChildContext, stepIdx: number): boolean {
   return output !== undefined && TRUNCATED_OUTPUT_RE.test(output.text);
 }
 
+function matchCaptureDetailAtStep(
+  ctx: ChildContext,
+  stepIdx: number,
+  passed: number,
+  failed: number,
+): string | null {
+  const output = ctx.outputs.find((o) => o.idx === stepIdx);
+  if (output === undefined) {
+    return null;
+  }
+  const lines = parseCaptureSummaryLines(output.rawText);
+  const matchedLine = lines.find((line) => line.passed === passed && line.failed === failed);
+  if (matchedLine) {
+    return `Строка capture_evidence: ${matchedLine.file}: ${matchedLine.passed} passed, ${matchedLine.failed} failed`;
+  }
+  if (lines.length >= 2) {
+    const sumPassed = lines.reduce((acc, line) => acc + line.passed, 0);
+    const sumFailed = lines.reduce((acc, line) => acc + line.failed, 0);
+    if (sumPassed === passed && sumFailed === failed) {
+      return `Сумма строк capture_evidence: ${lines.map((line) => line.passed).join(' + ')} = ${sumPassed} passed, ${sumFailed} failed`;
+    }
+  }
+  return null;
+}
+
 /** Оценивает заявление command/test_run по найденному запуску команды в контексте сессии. */
 function evaluateMatchedCommandClaim(
   claim: ExtractedClaim,
@@ -1013,6 +1040,21 @@ function evaluateMatchedCommandClaim(
       status: 'confirmed',
       detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
     };
+  }
+
+  if (claim.passed !== undefined && claim.failed !== undefined) {
+    const captureDetail = matchCaptureDetailAtStep(
+      ctx,
+      matchedCmd.child_step_idx,
+      claim.passed,
+      claim.failed,
+    );
+    if (captureDetail !== null) {
+      return {
+        status: 'confirmed',
+        detail: captureDetail,
+      };
+    }
   }
 
   if (

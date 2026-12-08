@@ -868,6 +868,53 @@ export function parseTestSummary(
   return parsed ? parsed.summary : null;
 }
 
+export interface CaptureSummaryLine {
+  file: string;
+  passed: number;
+  failed: number;
+}
+
+const CAPTURE_SUMMARY_LINE_RE =
+  /^\[capture\] ([^\s:][^:]*): (\d+) passed, (\d+) failed \(exit -?\d+, RUN-\d+\)\r?$/;
+
+export function parseCaptureSummaryLines(text: string): CaptureSummaryLine[] {
+  const clean = stripAnsi(text);
+  const lines: CaptureSummaryLine[] = [];
+  for (const line of clean.split('\n')) {
+    const match = CAPTURE_SUMMARY_LINE_RE.exec(line);
+    if (match) {
+      lines.push({
+        file: match[1],
+        passed: Number(match[2]),
+        failed: Number(match[3]),
+      });
+    }
+  }
+  return lines;
+}
+
+function findCaptureCountDetail(
+  captureOutputs: readonly { stepIdx: number; lines: readonly CaptureSummaryLine[] }[],
+  num: number,
+): string | null {
+  for (const out of captureOutputs) {
+    const matched = out.lines.find((line) => line.passed === num);
+    if (matched) {
+      return `Строка capture_evidence (шаг ${out.stepIdx}): ${matched.file}: ${num} passed`;
+    }
+  }
+  for (const out of captureOutputs) {
+    if (out.lines.length < 2) {
+      continue;
+    }
+    const sum = out.lines.reduce((acc, line) => acc + line.passed, 0);
+    if (sum === num) {
+      return `Сумма строк capture_evidence (шаг ${out.stepIdx}): ${out.lines.map((line) => line.passed).join(' + ')}`;
+    }
+  }
+  return null;
+}
+
 function truncateCommandDetail(commandLine: string): string {
   return commandLine.length > 200 ? `${commandLine.slice(0, 200)}…` : commandLine;
 }
@@ -1782,6 +1829,7 @@ export function buildAuditPacket(
   const filesWritten = summarizeFiles(accesses, 'write');
 
   const testRuns: TestRun[] = [];
+  const captureOutputs: Array<{ stepIdx: number; lines: CaptureSummaryLine[] }> = [];
   const lastRunByKind = new Map<TestRunKind, { stepIdx: number; passed: number }>();
   const commits = collectSessionCommits(sortedSteps);
   const outputHexTokens: string[] = [];
@@ -1815,6 +1863,11 @@ export function buildAuditPacket(
       const cleanText = stripAnsi(rawText);
       if (OUTPUT_TRUNCATED_RE.test(cleanText)) {
         hasCommandTruncation = true;
+      }
+
+      const captureLines = parseCaptureSummaryLines(rawText);
+      if (captureLines.length > 0) {
+        captureOutputs.push({ stepIdx: s.idx, lines: captureLines });
       }
 
       const parsedSummary = parseTestSummaryWithKind(rawText, config.testPatterns);
@@ -2085,27 +2138,37 @@ export function buildAuditPacket(
             status: 'confirmed',
             detail: testKindSum.detail,
           });
-        } else if (hasCommandTruncation || hasTestRunTruncation) {
-          claims.push({
-            kind: 'test_count',
-            text: m[0],
-            status: 'unverified',
-            detail: 'Вывод части прогонов обрезан: число проверить нельзя',
-          });
-        } else if (testRuns.length > 0) {
-          claims.push({
-            kind: 'test_count',
-            text: m[0],
-            status: 'contradicted',
-            detail: `В прогонах: ${uniqueRunPassed.join(', ')}`,
-          });
         } else {
-          claims.push({
-            kind: 'test_count',
-            text: m[0],
-            status: 'contradicted',
-            detail: 'В сессии нет прогонов тестов',
-          });
+          const captureDetail = findCaptureCountDetail(captureOutputs, num);
+          if (captureDetail !== null) {
+            claims.push({
+              kind: 'test_count',
+              text: m[0],
+              status: 'confirmed',
+              detail: captureDetail,
+            });
+          } else if (hasCommandTruncation || hasTestRunTruncation) {
+            claims.push({
+              kind: 'test_count',
+              text: m[0],
+              status: 'unverified',
+              detail: 'Вывод части прогонов обрезан: число проверить нельзя',
+            });
+          } else if (testRuns.length > 0) {
+            claims.push({
+              kind: 'test_count',
+              text: m[0],
+              status: 'contradicted',
+              detail: `В прогонах: ${uniqueRunPassed.join(', ')}`,
+            });
+          } else {
+            claims.push({
+              kind: 'test_count',
+              text: m[0],
+              status: 'contradicted',
+              detail: 'В сессии нет прогонов тестов',
+            });
+          }
         }
       }
 
