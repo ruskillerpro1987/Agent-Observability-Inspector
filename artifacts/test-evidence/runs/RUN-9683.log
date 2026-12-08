@@ -1,0 +1,162 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/capture970.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/capture970.test.ts (22 tests | 5 failed) 100ms
+   ✓ шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.0 (контроль): фикстура содержит 2 сессии audits, 4 вывода outputs и 2 саба subs; у audits new ≠ old 2ms
+   ✓ шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.000f3375: buildAuditPacket даёт test_count = new (отлично от old) и неизменные testRuns 33ms
+   ✓ шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.e1729c7e: buildAuditPacket даёт test_count = new (отлично от old) и неизменные testRuns 6ms
+   × шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.e2732366: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old) 33ms
+     → e2732366: Sub-Builder 6.7: «462 passed» = 255 + 207: expected { verdict: 'contradicted', …(2) } to deeply equal { verdict: 'confirmed', …(2) }
+   ✓ шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.00bf9be9: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old) 7ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.1: 2-я строка capture → confirmed с шагом вывода; 1-я строка → «Есть прогон…»; command_status, 1-я из равных, одиночная строка после vitest 2ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.2: сумма 2 и 3 строк одного вывода (сумма 2 из 3 и сумма между выводами не подходят; «Сумма последних прогонов» важнее capture) 1ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.3: строка важнее суммы (поздняя строка > ранняя сумма; 0, 25, 0 в одном выводе → строка) и при совпадении берётся ранний вывод 1ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.4: неизвестное N → contradicted с «В прогонах: …» без чисел только из [capture], а при обрезке → unverified (при совпадении со строкой/суммой → confirmed) 0ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.5a: валидные строки §1 с \r\n, ANSI-кодами и exit -1 распознаются (и строка, и сумма) 1ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.5b: невалидные строки §1 не распознаются как строки итога capture_evidence 0ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.6: строки [capture] в выводе view_file и read_file не учитываются 0ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.7: testRuns у шагов со строками [capture] не меняется — ровно один прогон на вывод 0ms
+   ✓ шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.1: 2-я строка (с сохранением регистра и failed) → confirmed; failed не совпал → contradicted; 1-я из равных; строка важнее суммы 1ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.2: сумма passed и failed (2 и 3 строки, с «=»); совпала только сумма passed или 2 из 3 → contradicted 2ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.3: совпадение с прогоном → «Прогон: …»; несовпадение → contradicted; нераспознанный прогон → «Итог прогона не распознан» 1ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.4: обрезанный вывод: совпадение со строкой или суммой (даже при N >= видимого) → confirmed, иначе >= видимого → unverified, < видимого → contradicted 1ms
+     → expected 'unverified' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.5: строки [capture] в выводе РАННЕГО запуска той же команды не помогают, а последнего — подтверждают 1ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.6: посредник (9.25) — строка и сумма в выводе его саба → confirmed с префиксом «По сабу <id>, шаг <N>: » и child_step_idx = call_step_idx 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.7: отчёт без блока aoi-report (свободный текст) работает как раньше 4ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.8: формат §1 в checkSubagent — \r\n, ANSI и exit -1 распознаются, невалидные строки не засчитываются 1ms
+     → expected [ { kind: 'test_run', …(4) } ] to deeply equal [ { kind: 'test_run', …(4) } ]
+   ✓ шаг 9.70 (§4, §6.5): docs/VERIFIER_GUIDE.md > C5.1: строка §4 есть дословно в «## 3. Как читать отчёт» сразу после «- Проблемы выполнения:» и перед пустой строкой 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.e2732366: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old)
+AssertionError: e2732366: Sub-Builder 6.7: «462 passed» = 255 + 207: expected { verdict: 'contradicted', …(2) } to deeply equal { verdict: 'confirmed', …(2) }
+
+- Expected
++ Received
+
+@@ -89,13 +89,13 @@
+        "kind": "test_run",
+        "status": "confirmed",
+        "text": "node scripts/evidence.mjs --label \"6.7 android tests (closed catch)\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\": 207 passed, 0 failed",
+      },
+      {
+-       "detail": "Сумма строк capture_evidence: 255 + 207 = 462 passed, 0 failed",
++       "detail": "Прогон: 255 passed, 0 failed",
+        "kind": "test_run",
+-       "status": "confirmed",
++       "status": "contradicted",
+        "text": "node scripts/capture_evidence.mjs: 462 passed, 0 failed",
+      },
+      {
+        "detail": "Коммит саба: 90a9d12 feat: 6.7",
+        "kind": "commit",
+@@ -129,7 +129,7 @@
+    ],
+    "signals": [
+      "suspicious_code",
+      "suspicious_code",
+    ],
+-   "verdict": "confirmed",
++   "verdict": "contradicted",
+  }
+
+ ❯ src/analysis/capture970.test.ts:291:49
+    289|       const actual = projectSubOutcome(res);
+    290| 
+    291|       expect(actual, `${shortId}: ${sub.note}`).toEqual(sub.new);
+       |                                                 ^
+    292|       expect(actual, `${shortId}: должен отличаться от old`).not.toEqu…
+    293|       expect(res.reports).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.2: сумма passed и failed (2 и 3 строки, с «=»); совпала только сумма passed или 2 из 3 → contradicted
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/capture970.test.ts:924:27
+    922|       [{ command: CAPTURE_CMD, passed: 150, failed: 3 }],
+    923|     );
+    924|     expect(sumOk.verdict).toBe('confirmed');
+       |                           ^
+    925|     expect(sumOk.reports[0].claims).toEqual([
+    926|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.4: обрезанный вывод: совпадение со строкой или суммой (даже при N >= видимого) → confirmed, иначе >= видимого → unverified, < видимого → contradicted
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "unverified"
+
+ ❯ src/analysis/capture970.test.ts:1067:30
+    1065|       [{ command: CAPTURE_CMD, passed: 300, failed: 0 }],
+    1066|     );
+    1067|     expect(sumMatch.verdict).toBe('confirmed');
+       |                              ^
+    1068|     expect(sumMatch.reports[0].claims).toEqual([
+    1069|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.6: посредник (9.25) — строка и сумма в выводе его саба → confirmed с префиксом «По сабу <id>, шаг <N>: » и child_step_idx = call_step_idx
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/capture970.test.ts:1208:28
+    1206|       { reportChildIdx: 14, delegates, extraChildSteps: invokeSteps },
+    1207|     );
+    1208|     expect(sumRes.verdict).toBe('confirmed');
+       |                            ^
+    1209|     expect(sumRes.reports[0].claims).toEqual([
+    1210|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.8: формат §1 в checkSubagent — \r\n, ANSI и exit -1 распознаются, невалидные строки не засчитываются
+AssertionError: expected [ { kind: 'test_run', …(4) } ] to deeply equal [ { kind: 'test_run', …(4) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 3,
+-     "detail": "Сумма строк capture_evidence: 20 + 35 = 55 passed, 2 failed",
++     "detail": "Прогон: 20 passed, 0 failed",
+      "kind": "test_run",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "node scripts/capture_evidence.mjs: 55 passed, 2 failed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:1295:37
+    1293|       [{ command: CAPTURE_CMD, passed: 55, failed: 2 }],
+    1294|     );
+    1295|     expect(sumOk.reports[0].claims).toEqual([
+       |                                     ^
+    1296|       {
+    1297|         kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 17 passed (22)
+   Start at  22:28:39
+   Duration  705ms (transform 238ms, setup 0ms, collect 308ms, tests 100ms, environment 0ms, prepare 93ms)
+

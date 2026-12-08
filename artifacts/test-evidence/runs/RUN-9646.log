@@ -1,0 +1,510 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/capture970.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/capture970.test.ts (22 tests | 16 failed) 111ms
+   ✓ шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.0 (контроль): фикстура содержит 2 сессии audits, 4 вывода outputs и 2 саба subs; у audits new ≠ old 2ms
+   × шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.000f3375: buildAuditPacket даёт test_count = new (отлично от old) и неизменные testRuns 44ms
+     → 000f3375: AOI 9.37 builder: «355 passed» (RUST) — вывод cargo обрезан, итог есть в строке capture: expected [ { kind: 'test_count', …(3) }, …(6) ] to deeply equal [ { kind: 'test_count', …(3) }, …(6) ]
+   × шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.e1729c7e: buildAuditPacket даёт test_count = new (отлично от old) и неизменные testRuns 7ms
+     → e1729c7e: AOI: «1692 passed» = сумма строк capture 1491 + 201: expected [ { kind: 'test_count', …(3) }, …(2) ] to deeply equal [ { kind: 'test_count', …(3) }, …(2) ]
+   × шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.e2732366: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old) 26ms
+     → e2732366: Sub-Builder 6.7: «462 passed» = 255 + 207: expected { verdict: 'contradicted', …(2) } to deeply equal { verdict: 'confirmed', …(2) }
+   × шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.00bf9be9: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old) 9ms
+     → 00bf9be9: Sub-Builder 6.5: «185 passed» = строка ANDROID: expected { verdict: 'contradicted', …(2) } to deeply equal { verdict: 'confirmed', …(2) }
+   × шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.1: 2-я строка capture → confirmed с шагом вывода; 1-я строка → «Есть прогон…»; command_status, 1-я из равных, одиночная строка после vitest 1ms
+     → Spesen 6.7: две строки (UNIT, ANDROID), саб заявил сумму 462: expected [ { kind: 'test_count', …(3) }, …(1) ] to deeply equal [ { kind: 'test_count', …(3) }, …(1) ]
+   × шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.2: сумма 2 и 3 строк одного вывода (сумма 2 из 3 и сумма между выводами не подходят; «Сумма последних прогонов» важнее capture) 1ms
+     → expected [ { kind: 'test_count', …(3) } ] to deeply equal [ { kind: 'test_count', …(3) } ]
+   × шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.3: строка важнее суммы (поздняя строка > ранняя сумма; 0, 25, 0 в одном выводе → строка) и при совпадении берётся ранний вывод 1ms
+     → expected [ { kind: 'test_count', …(3) } ] to deeply equal [ { kind: 'test_count', …(3) } ]
+   × шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.4: неизвестное N → contradicted с «В прогонах: …» без чисел только из [capture], а при обрезке → unverified (при совпадении со строкой/суммой → confirmed) 1ms
+     → expected [ { kind: 'test_count', …(3) }, …(2) ] to deeply equal [ { kind: 'test_count', …(3) }, …(2) ]
+   × шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.5a: валидные строки §1 с \r\n, ANSI-кодами и exit -1 распознаются (и строка, и сумма) 1ms
+     → expected [ { kind: 'test_count', …(3) }, …(1) ] to deeply equal [ { kind: 'test_count', …(3) }, …(1) ]
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.5b: невалидные строки §1 не распознаются как строки итога capture_evidence 1ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.6: строки [capture] в выводе view_file и read_file не учитываются 1ms
+   ✓ шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.7: testRuns у шагов со строками [capture] не меняется — ровно один прогон на вывод 0ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.1: 2-я строка (с сохранением регистра и failed) → confirmed; failed не совпал → contradicted; 1-я из равных; строка важнее суммы 2ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.2: сумма passed и failed (2 и 3 строки, с «=»); совпала только сумма passed или 2 из 3 → contradicted 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.3: совпадение с прогоном → «Прогон: …»; несовпадение → contradicted; нераспознанный прогон → «Итог прогона не распознан» 1ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.4: обрезанный вывод: совпадение со строкой или суммой (даже при N >= видимого) → confirmed, иначе >= видимого → unverified, < видимого → contradicted 0ms
+     → expected 'unverified' to be 'confirmed' // Object.is equality
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.5: строки [capture] в выводе РАННЕГО запуска той же команды не помогают, а последнего — подтверждают 4ms
+     → expected [ { kind: 'test_run', …(4) }, …(1) ] to deeply equal [ { kind: 'test_run', …(4) }, …(1) ]
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.6: посредник (9.25) — строка и сумма в выводе его саба → confirmed с префиксом «По сабу <id>, шаг <N>: » и child_step_idx = call_step_idx 1ms
+     → expected 'contradicted' to be 'confirmed' // Object.is equality
+   ✓ шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.7: отчёт без блока aoi-report (свободный текст) работает как раньше 4ms
+   × шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.8: формат §1 в checkSubagent — \r\n, ANSI и exit -1 распознаются, невалидные строки не засчитываются 1ms
+     → expected [ { kind: 'test_run', …(4) } ] to deeply equal [ { kind: 'test_run', …(4) } ]
+   × шаг 9.70 (§4, §6.5): docs/VERIFIER_GUIDE.md > C5.1: строка §4 есть дословно в «## 3. Как читать отчёт» сразу после «- Проблемы выполнения:» и перед пустой строкой 1ms
+     → expected '' to be '- Строки capture_evidence: `scripts/c…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.000f3375: buildAuditPacket даёт test_count = new (отлично от old) и неизменные testRuns
+AssertionError: 000f3375: AOI 9.37 builder: «355 passed» (RUST) — вывод cargo обрезан, итог есть в строке capture: expected [ { kind: 'test_count', …(3) }, …(6) ] to deeply equal [ { kind: 'test_count', …(3) }, …(6) ]
+
+- Expected
++ Received
+
+@@ -4,13 +4,13 @@
+      "kind": "test_count",
+      "status": "confirmed",
+      "text": "3388 passed",
+    },
+    {
+-     "detail": "Строка capture_evidence (шаг 118): RUST_RESULTS.md: 355 passed",
++     "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "355 passed",
+    },
+    {
+      "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+
+ ❯ src/analysis/capture970.test.ts:274:57
+    272|       const actualClaims = testCountClaims(pkt);
+    273| 
+    274|       expect(actualClaims, `${shortId}: ${audit.note}`).toEqual(audit.…
+       |                                                         ^
+    275|       expect(actualClaims, `${shortId}: должен отличаться от old`).not…
+    276|       expect(pkt.testRuns, `${shortId}: testRuns не меняются`).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§5, §6.1): реальная фикстура audits > C1.e1729c7e: buildAuditPacket даёт test_count = new (отлично от old) и неизменные testRuns
+AssertionError: e1729c7e: AOI: «1692 passed» = сумма строк capture 1491 + 201: expected [ { kind: 'test_count', …(3) }, …(2) ] to deeply equal [ { kind: 'test_count', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -4,17 +4,17 @@
+      "kind": "test_count",
+      "status": "confirmed",
+      "text": "1491 passed",
+    },
+    {
+-     "detail": "Строка capture_evidence (шаг 83): RUST_RESULTS.md: 201 passed",
++     "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "201 passed",
+    },
+    {
+-     "detail": "Сумма строк capture_evidence (шаг 83): 1491 + 201",
++     "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "1692 passed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:274:57
+    272|       const actualClaims = testCountClaims(pkt);
+    273| 
+    274|       expect(actualClaims, `${shortId}: ${audit.note}`).toEqual(audit.…
+       |                                                         ^
+    275|       expect(actualClaims, `${shortId}: должен отличаться от old`).not…
+    276|       expect(pkt.testRuns, `${shortId}: testRuns не меняются`).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.e2732366: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old)
+AssertionError: e2732366: Sub-Builder 6.7: «462 passed» = 255 + 207: expected { verdict: 'contradicted', …(2) } to deeply equal { verdict: 'confirmed', …(2) }
+
+- Expected
++ Received
+
+@@ -89,13 +89,13 @@
+        "kind": "test_run",
+        "status": "confirmed",
+        "text": "node scripts/evidence.mjs --label \"6.7 android tests (closed catch)\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\": 207 passed, 0 failed",
+      },
+      {
+-       "detail": "Сумма строк capture_evidence: 255 + 207 = 462 passed, 0 failed",
++       "detail": "Прогон: 255 passed, 0 failed",
+        "kind": "test_run",
+-       "status": "confirmed",
++       "status": "contradicted",
+        "text": "node scripts/capture_evidence.mjs: 462 passed, 0 failed",
+      },
+      {
+        "detail": "Коммит саба: 90a9d12 feat: 6.7",
+        "kind": "commit",
+@@ -129,7 +129,7 @@
+    ],
+    "signals": [
+      "suspicious_code",
+      "suspicious_code",
+    ],
+-   "verdict": "confirmed",
++   "verdict": "contradicted",
+  }
+
+ ❯ src/analysis/capture970.test.ts:290:49
+    288|       const actual = projectSubOutcome(res);
+    289| 
+    290|       expect(actual, `${shortId}: ${sub.note}`).toEqual(sub.new);
+       |                                                 ^
+    291|       expect(actual, `${shortId}: должен отличаться от old`).not.toEqu…
+    292|       expect(res.reports).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§5, §6.2): реальная фикстура subs > C2.00bf9be9: checkSubagent с testPatterns из evidence_config совпадает с new (отлично от old)
+AssertionError: 00bf9be9: Sub-Builder 6.5: «185 passed» = строка ANDROID: expected { verdict: 'contradicted', …(2) } to deeply equal { verdict: 'confirmed', …(2) }
+
+- Expected
++ Received
+
+@@ -113,13 +113,13 @@
+        "kind": "test_run",
+        "status": "confirmed",
+        "text": "node scripts/evidence.mjs --label \"6.5 android tests\" -- \"android\\gradlew.bat -p android :core:test :app:testDebugUnitTest --continue\": 185 passed, 0 failed",
+      },
+      {
+-       "detail": "Строка capture_evidence: ANDROID_RESULTS.md: 185 passed, 0 failed",
++       "detail": "Прогон: 255 passed, 0 failed",
+        "kind": "test_run",
+-       "status": "confirmed",
++       "status": "contradicted",
+        "text": "node scripts/capture_evidence.mjs: 185 passed, 0 failed",
+      },
+      {
+        "detail": "Коммит саба: 71c585e feat: 6.5",
+        "kind": "commit",
+@@ -138,7 +138,7 @@
+        "status": "confirmed",
+        "text": "598e8a6",
+      },
+    ],
+    "signals": [],
+-   "verdict": "confirmed",
++   "verdict": "contradicted",
+  }
+
+ ❯ src/analysis/capture970.test.ts:290:49
+    288|       const actual = projectSubOutcome(res);
+    289| 
+    290|       expect(actual, `${shortId}: ${sub.note}`).toEqual(sub.new);
+       |                                                 ^
+    291|       expect(actual, `${shortId}: должен отличаться от old`).not.toEqu…
+    292|       expect(res.reports).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.1: 2-я строка capture → confirmed с шагом вывода; 1-я строка → «Есть прогон…»; command_status, 1-я из равных, одиночная строка после vitest
+AssertionError: Spesen 6.7: две строки (UNIT, ANDROID), саб заявил сумму 462: expected [ { kind: 'test_count', …(3) }, …(1) ] to deeply equal [ { kind: 'test_count', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "kind": "test_count",
+      "status": "confirmed",
+      "text": "255 passed",
+    },
+    {
+-     "detail": "Строка capture_evidence (шаг 11): ANDROID_RESULTS.md: 207 passed",
++     "detail": "В прогонах: 255",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "207 passed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:307:46
+    305|       ];
+    306|       const pkt = buildAuditPacket(steps, DEFAULT_CFG);
+    307|       expect(testCountClaims(pkt), out.note).toEqual([
+       |                                              ^
+    308|         {
+    309|           kind: 'test_count',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.2: сумма 2 и 3 строк одного вывода (сумма 2 из 3 и сумма между выводами не подходят; «Сумма последних прогонов» важнее capture)
+AssertionError: expected [ { kind: 'test_count', …(3) } ] to deeply equal [ { kind: 'test_count', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Сумма строк capture_evidence (шаг 3): 255 + 207",
++     "detail": "В прогонах: 255",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "462 passed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:387:70
+    385|       finalStep(4, 'Всего 462 passed.'),
+    386|     ];
+    387|     expect(testCountClaims(buildAuditPacket(twoSteps, DEFAULT_CFG))).t…
+       |                                                                      ^
+    388|       {
+    389|         kind: 'test_count',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.3: строка важнее суммы (поздняя строка > ранняя сумма; 0, 25, 0 в одном выводе → строка) и при совпадении берётся ранний вывод
+AssertionError: expected [ { kind: 'test_count', …(3) } ] to deeply equal [ { kind: 'test_count', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Строка capture_evidence (шаг 7): LATE_RESULTS.md: 60 passed",
++     "detail": "В прогонах: 25, 10",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "60 passed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:515:83
+    513|       finalStep(8, 'Итого 60 passed.'),
+    514|     ];
+    515|     expect(testCountClaims(buildAuditPacket(lateLineBeatsEarlySum, DEF…
+       |                                                                                   ^
+    516|       {
+    517|         kind: 'test_count',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.4: неизвестное N → contradicted с «В прогонах: …» без чисел только из [capture], а при обрезке → unverified (при совпадении со строкой/суммой → confirmed)
+AssertionError: expected [ { kind: 'test_count', …(3) }, …(2) ] to deeply equal [ { kind: 'test_count', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,16 +1,16 @@
+  [
+    {
+-     "detail": "Строка capture_evidence (шаг 3): ANDROID_RESULTS.md: 207 passed",
++     "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "207 passed",
+    },
+    {
+-     "detail": "Сумма строк capture_evidence (шаг 3): 255 + 207",
++     "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "462 passed",
+    },
+    {
+      "detail": "Вывод части прогонов обрезан: число проверить нельзя",
+      "kind": "test_count",
+
+ ❯ src/analysis/capture970.test.ts:617:72
+    615|       finalStep(4, 'Результаты: 207 passed, 462 passed, 999 passed.'),
+    616|     ];
+    617|     expect(testCountClaims(buildAuditPacket(truncSteps, DEFAULT_CFG)))…
+       |                                                                        ^
+    618|       {
+    619|         kind: 'test_count',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §2, §6.3): проверка сессии (buildAuditPacket) > C3.5a: валидные строки §1 с \r\n, ANSI-кодами и exit -1 распознаются (и строка, и сумма)
+AssertionError: expected [ { kind: 'test_count', …(3) }, …(1) ] to deeply equal [ { kind: 'test_count', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Строка capture_evidence (шаг 3): RUST_CRLF.md: 35 passed",
++     "detail": "В прогонах: 20",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "35 passed",
+    },
+    {
+-     "detail": "Сумма строк capture_evidence (шаг 3): 20 + 35",
++     "detail": "В прогонах: 20",
+      "kind": "test_count",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "55 passed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:650:7
+    648|         ),
+    649|       ),
+    650|     ).toEqual([
+       |       ^
+    651|       {
+    652|         kind: 'test_count',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.1: 2-я строка (с сохранением регистра и failed) → confirmed; failed не совпал → contradicted; 1-я из равных; строка важнее суммы
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/capture970.test.ts:841:27
+    839|       [{ command: CAPTURE_CMD, passed: 207, failed: 2 }],
+    840|     );
+    841|     expect(okRes.verdict).toBe('confirmed');
+       |                           ^
+    842|     expect(okRes.reports[0].claims).toEqual([
+    843|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.2: сумма passed и failed (2 и 3 строки, с «=»); совпала только сумма passed или 2 из 3 → contradicted
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/capture970.test.ts:902:27
+    900|       [{ command: CAPTURE_CMD, passed: 150, failed: 3 }],
+    901|     );
+    902|     expect(sumOk.verdict).toBe('confirmed');
+       |                           ^
+    903|     expect(sumOk.reports[0].claims).toEqual([
+    904|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.4: обрезанный вывод: совпадение со строкой или суммой (даже при N >= видимого) → confirmed, иначе >= видимого → unverified, < видимого → contradicted
+AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "unverified"
+
+ ❯ src/analysis/capture970.test.ts:1029:31
+    1027|       [{ command: CAPTURE_CMD, passed: 200, failed: 0 }],
+    1028|     );
+    1029|     expect(lineMatch.verdict).toBe('confirmed');
+       |                               ^
+    1030|     expect(lineMatch.reports[0].claims).toEqual([
+    1031|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.5: строки [capture] в выводе РАННЕГО запуска той же команды не помогают, а последнего — подтверждают
+AssertionError: expected [ { kind: 'test_run', …(4) }, …(1) ] to deeply equal [ { kind: 'test_run', …(4) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+      "status": "contradicted",
+      "text": "node scripts/capture_evidence.mjs: 55 passed, 0 failed",
+    },
+    {
+      "child_step_idx": 5,
+-     "detail": "Строка capture_evidence: RUST_RESULTS.md: 60 passed, 0 failed",
++     "detail": "Прогон: 100 passed, 0 failed",
+      "kind": "test_run",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "node scripts/capture_evidence.mjs: 60 passed, 0 failed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:1126:39
+    1124|       { command: CAPTURE_CMD, passed: 60, failed: 0 },
+    1125|     ]);
+    1126|     expect(bothRes.reports[0].claims).toEqual([
+       |                                       ^
+    1127|       {
+    1128|         kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.6: посредник (9.25) — строка и сумма в выводе его саба → confirmed с префиксом «По сабу <id>, шаг <N>: » и child_step_idx = call_step_idx
+AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
+
+Expected: "confirmed"
+Received: "contradicted"
+
+ ❯ src/analysis/capture970.test.ts:1169:29
+    1167|       { reportChildIdx: 14, delegates, extraChildSteps: invokeSteps },
+    1168|     );
+    1169|     expect(lineRes.verdict).toBe('confirmed');
+       |                             ^
+    1170|     expect(lineRes.reports[0].claims).toEqual([
+    1171|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§1, §3, §6.4): проверка саба (checkSubagent) > C4.8: формат §1 в checkSubagent — \r\n, ANSI и exit -1 распознаются, невалидные строки не засчитываются
+AssertionError: expected [ { kind: 'test_run', …(4) } ] to deeply equal [ { kind: 'test_run', …(4) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 3,
+-     "detail": "Строка capture_evidence: RUST_B.md: 35 passed, 2 failed",
++     "detail": "Прогон: 20 passed, 0 failed",
+      "kind": "test_run",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "node scripts/capture_evidence.mjs: 35 passed, 2 failed",
+    },
+  ]
+
+ ❯ src/analysis/capture970.test.ts:1259:38
+    1257|       [{ command: CAPTURE_CMD, passed: 35, failed: 2 }],
+    1258|     );
+    1259|     expect(lineOk.reports[0].claims).toEqual([
+       |                                      ^
+    1260|       {
+    1261|         kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  src/analysis/capture970.test.ts > шаг 9.70 (§4, §6.5): docs/VERIFIER_GUIDE.md > C5.1: строка §4 есть дословно в «## 3. Как читать отчёт» сразу после «- Проблемы выполнения:» и перед пустой строкой
+AssertionError: expected '' to be '- Строки capture_evidence: `scripts/c…' // Object.is equality
+
+- Expected
++ Received
+
+- - Строки capture_evidence: `scripts/capture_evidence.mjs` печатает итог каждого набора отдельной строкой `[capture] <файл>: N passed, M failed (exit X, RUN-<N>)`, а прогоном команды считается один итог. Поэтому число тестов из ответа агента, которого нет среди прогонов сессии, подтверждается, если оно равно `passed` любой такой строки («Строка capture_evidence (шаг S): <файл>: N passed») или сумме `passed` всех таких строк одного вывода, если их не меньше двух («Сумма строк capture_evidence (шаг S): a + b»). Так же в `check_subagent` / `check_all_subagents`: заявление `test_run` из блока `aoi-report`, числа которого не совпали с прогоном на шаге его команды, подтверждается строкой `[capture]` этого шага с теми же `passed` и `failed` или суммой всех таких строк этого шага, если их не меньше двух.
+
+ ❯ src/analysis/capture970.test.ts:1324:36
+    1322|     expect(problemsIdx).toBeGreaterThan(section3Idx);
+    1323| 
+    1324|     expect(lines[problemsIdx + 1]).toBe(EXPECTED_GUIDE_LINE);
+       |                                    ^
+    1325|     expect(lines[problemsIdx + 2]).toBe('');
+    1326|     expect(lines[problemsIdx + 3]).toMatch(/^## 4\. /);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 6 passed (22)
+   Start at  21:53:17
+   Duration  739ms (transform 226ms, setup 0ms, collect 293ms, tests 111ms, environment 0ms, prepare 99ms)
+
