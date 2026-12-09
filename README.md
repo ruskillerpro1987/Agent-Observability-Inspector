@@ -16,7 +16,7 @@
 <table>
 <tr>
 <td><a href="https://github.com/ruskillerpro1987/aoi-starter-project-template"><img src="docs/assets/starter-logo.svg" width="56" alt="aoi-starter"></a></td>
-<td align="left"><sub>🔗 СВЯЗАННЫЙ ПРОЕКТ</sub><br><a href="https://github.com/ruskillerpro1987/aoi-starter-project-template"><b>aoi-starter-project-template</b></a><br>Готовый шаблон проекта: оркестратор принимает работу саб-агентов только после проверки AOI.</td>
+<td align="left"><sub>🔗 СВЯЗАННЫЙ ПРОЕКТ</sub><br><a href="https://github.com/ruskillerpro1987/aoi-starter-project-template"><b>AOI Project Template</b></a><br>Готовый шаблон проекта: оркестратор принимает работу саб-агентов только после проверки AOI.</td>
 </tr>
 </table>
 
@@ -107,7 +107,7 @@ flowchart LR
 - **[Установка для человека](docs/guide/install.md)** — пошаговые команды в PowerShell, настройка `~/.gemini/config/mcp_config.json`, проверка подключения и разбор частых ошибок.
 - **[Установка для ИИ-агента](docs/guide/install_agent.md)** — можно поручить установку ИИ-агенту: дайте ему этот файл, и он по шагам склонирует репозиторий, соберёт `aoi_dump`, аккуратно добавит сервер `aoi` в конфиг и проверит работу после перезапуска.
 
-Готовый проект, где оркестратор принимает работу саб-агентов только после проверки AOI, — шаблон **[aoi-starter-project-template](https://github.com/ruskillerpro1987/aoi-starter-project-template)**.
+Готовый проект, где оркестратор принимает работу саб-агентов только после проверки AOI, — шаблон **[AOI Project Template](https://github.com/ruskillerpro1987/aoi-starter-project-template)**.
 
 ## Окно AOI и демо-стенд
 
