@@ -47,6 +47,8 @@
         "scripts/aoi_mcp.mjs",
         "docs/**",
         "README.md",
+        ".github/ISSUE_TEMPLATE/**",
+        "SECURITY.md",
         "package.json",
         "package-lock.json",
         "pnpm-lock.yaml",
