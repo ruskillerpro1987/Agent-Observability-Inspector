@@ -288,3 +288,28 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-9707 — DOCS-1.1 verify
+- Время: 2026-12-09T05:15:34.703Z · длительность 0.3s
+- HEAD: `4aa75c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 895b15e --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9707.log` (sha256 a0b24c6a3fb41f8b)
+
+```text
+Задача 895b15e..4aa75c8 · последний коммит с кодом c871626 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-9704 на c871626: 4973 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-9699 на c871626: exit 0
+✔ Обязательная команда «npm run build»: RUN-9700 на c871626: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-9705 на c871626: 4973 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 8
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
