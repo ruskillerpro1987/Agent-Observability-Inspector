@@ -280,7 +280,13 @@ fn apply_operation(
             }
         }
         "edit_file" => {
-            if let (Some(raw_path), Some(raw_target), Some(raw_replacement)) = (
+            if arg_str(op.call, "Target").is_none() {
+                if let (Some(raw_path), Some(Value::Array(items))) =
+                    (arg_str(op.call, "Path"), op.call.arguments.get("Edits"))
+                {
+                    apply_edit_list(files, op, raw_path, items);
+                }
+            } else if let (Some(raw_path), Some(raw_target), Some(raw_replacement)) = (
                 arg_str(op.call, "Path"),
                 arg_str(op.call, "Target"),
                 arg_str(op.call, "Replacement"),
@@ -448,6 +454,115 @@ fn apply_edit(files: &mut BTreeMap<String, FileSnapshot>, edit: &EditOperation<'
             updated.push_str(&current[..first_idx]);
             updated.push_str(&replacement);
             updated.push_str(&current[first_idx + target.len()..]);
+            entry.content = Some(updated);
+        }
+    }
+}
+
+/// `edit_file` with a list of edits (`Edits: [{Target, Replacement}, ...]`): all edits are matched
+/// against the content before the call, each `Target` replaces all of its occurrences, and the
+/// call is all-or-nothing (empty, missing or overlapping targets leave the content unchanged).
+fn apply_edit_list(
+    files: &mut BTreeMap<String, FileSnapshot>,
+    op: &PairedOperation<'_>,
+    raw_path: &str,
+    items: &[Value],
+) {
+    let mut pairs: Vec<(&str, &str)> = Vec::with_capacity(items.len());
+    for item in items {
+        let (Some(target), Some(replacement)) = (
+            item.get("Target").and_then(Value::as_str),
+            item.get("Replacement").and_then(Value::as_str),
+        ) else {
+            return;
+        };
+        pairs.push((target, replacement));
+    }
+    if pairs.is_empty() {
+        return;
+    }
+
+    let key = path_key(raw_path);
+    if key.is_empty() {
+        return;
+    }
+
+    let edit_at = |i: usize| EditOperation {
+        step_idx: op.result_step.idx,
+        call_id: &op.call.call_id,
+        tool: "edit_file",
+        raw_path,
+        raw_target: pairs[i].0,
+        raw_replacement: pairs[i].1,
+        allow_multiple: true,
+    };
+    let patch_at = |i: usize| FilePatch {
+        step_idx: op.result_step.idx,
+        call_id: op.call.call_id.clone(),
+        tool: "edit_file".to_string(),
+        target: pairs[i].0.to_string(),
+        replacement: pairs[i].1.to_string(),
+    };
+
+    let entry = files.entry(key.clone()).or_insert_with(|| FileSnapshot {
+        path: key,
+        completeness: FileCompleteness::Partial,
+        content: None,
+        partial_patches: Vec::new(),
+        conflicts: Vec::new(),
+        deleted: false,
+    });
+
+    match entry.completeness {
+        FileCompleteness::Partial => {
+            entry.partial_patches.extend((0..pairs.len()).map(patch_at));
+        }
+        FileCompleteness::Conflict => {}
+        FileCompleteness::Full => {
+            let Some(current) = entry.content.clone() else {
+                entry.completeness = FileCompleteness::Partial;
+                entry.partial_patches.extend((0..pairs.len()).map(patch_at));
+                return;
+            };
+
+            let normalized: Vec<(String, String)> = pairs
+                .iter()
+                .map(|(t, r)| (t.replace("\r\n", "\n"), r.replace("\r\n", "\n")))
+                .collect();
+
+            let mut ranges: Vec<(usize, usize, usize)> = Vec::new();
+            for (i, (target, _)) in normalized.iter().enumerate() {
+                if target.is_empty() {
+                    record_conflict(entry, &edit_at(i), ConflictReason::EmptyTarget);
+                    return;
+                }
+                let before = ranges.len();
+                for (start, _) in current.match_indices(target.as_str()) {
+                    ranges.push((start, start + target.len(), i));
+                }
+                if ranges.len() == before {
+                    record_conflict(entry, &edit_at(i), ConflictReason::TargetNotFound);
+                    return;
+                }
+            }
+
+            ranges.sort_unstable();
+            for pair in ranges.windows(2) {
+                if pair[1].0 < pair[0].1 {
+                    let i = pair[0].2.max(pair[1].2);
+                    record_conflict(entry, &edit_at(i), ConflictReason::AmbiguousTarget);
+                    return;
+                }
+            }
+
+            let mut updated = String::with_capacity(current.len());
+            let mut pos = 0;
+            for (start, end, i) in ranges {
+                updated.push_str(&current[pos..start]);
+                updated.push_str(&normalized[i].1);
+                pos = end;
+            }
+            updated.push_str(&current[pos..]);
             entry.content = Some(updated);
         }
     }
