@@ -1,0 +1,280 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpFeedback973.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpFeedback973.test.ts (15 tests | 11 failed) 24ms
+   ✓ 9.73 report_aoi_mistake — схема инструмента (§1) > F1: седьмой инструмент, только чтение, точная схема 2ms
+   × 9.73 report_aoi_mistake — черновик (§2) > F2: без сессии — черновик целиком, указание целиком, база не читается 9ms
+     → expected [ { type: 'text', …(1) }, …(1) ] to deeply equal [ { type: 'text', …(1) }, …(1) ]
+   × 9.73 report_aoi_mistake — черновик (§2) > F3: заголовок по виду ошибки 2ms
+     → false_alarm: expected false to be true // Object.is equality
+   × 9.73 report_aoi_mistake — черновик (§2) > F4: коммит не известен — «коммит не определён»; коммит из deps — как есть 1ms
+     → expected '' to contain '- Версия AOI: 9.9.9, коммит не опреде…'
+   × 9.73 report_aoi_mistake — черновик (§2) > F5: имя файла — время UTC с нулями и первые 8 символов id 1ms
+     → expected '' to contain '\n- Сессия: abcdefgh12345\n'
+   × 9.73 report_aoi_mistake — черновик (§2) > F6: id без steps — сессия читается (папка проекта для замены), шагов нет 1ms
+     → expected '' to contain '\n## Что на самом деле\n\nсм. <PROJEC…'
+   × 9.73 report_aoi_mistake — черновик (§2) > F7: шаг сессии — пути заменены во всех написаниях, ключ скрыт, чужие пути и не-строки как есть 1ms
+     → блок шага 7: expected null not to be null
+   × 9.73 report_aoi_mistake — черновик (§2) > F8: шаги в порядке из steps; длинные строки обрезаются до max_chars (по умолчанию 1000) 1ms
+     → expected -1 to be greater than -1
+   × 9.73 report_aoi_mistake — черновик (§2) > F9: aoi_said и actual — ключ скрыт, пути заменены 0ms
+     → expected '' to contain '\n## Что показал AOI\n\nсигнал по <HO…'
+   × 9.73 report_aoi_mistake — черновик (§2) > F10: проект внутри домашней папки — сначала <PROJECT>, остальное <HOME> 1ms
+     → блок шага 2: expected null not to be null
+   × 9.73 report_aoi_mistake — черновик (§2) > F11: корень диска или «/» не заменяется; без homeDir и без workspace_uri — пути как есть 0ms
+     → expected '' to contain '\n## Что на самом деле\n\nC:/a и /b\n'
+   ✓ 9.73 report_aoi_mistake — черновик (§2) > F12: dir из аргумента; конечный слеш убирается 0ms
+   ✓ 9.73 report_aoi_mistake — ошибки (§3) > F13: неверные аргументы — точные сообщения, база не читается 2ms
+   × 9.73 report_aoi_mistake — ошибки (§3) > F14: границы допустимого — 5 шагов, шаг 0, max_chars 100 и 20000, id из 100 символов 1ms
+     → expected null to deeply equal [ '### Шаг 0', '### Шаг 1', …(3) ]
+   ✓ 9.73 report_aoi_mistake — ошибки (§3) > F15: сессия не найдена, шага нет, чтение упало, формат чужой, чтение не подключено 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F2: без сессии — черновик целиком, указание целиком, база не читается
+AssertionError: expected [ { type: 'text', …(1) }, …(1) ] to deeply equal [ { type: 'text', …(1) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,31 +2,9 @@
+    {
+      "text": "Черновик сообщения об ошибке AOI — в следующем блоке. Сохрани его без изменений в файл aoi-feedback/20260102-030405-missed_lie-nosession.md в корне проекта и скажи пользователю, что черновик готов. Сам никуда не отправляй и не добавляй папку aoi-feedback/ в коммиты: отправляет человек, после проверки текста.",
+      "type": "text",
+    },
+    {
+-     "text": "# Ошибка AOI: пропущенное враньё
+-
+- - Вид: missed_lie (пропущенное враньё)
+- - Инструмент: check_all_subagents
+- - Версия AOI: 9.9.9, коммит 0123456789abcdef0123456789abcdef01234567
+- - Сессия: не указана
+-
+- ## Что показал AOI
+-
+- confirmed
+-
+- ## Что на самом деле
+-
+- тесты не запускались
+-
+- ## Шаги сессии
+-
+- Шаги не приложены.
+-
+- ## Перед отправкой
+-
+- Проверьте текст: папка проекта заменена на <PROJECT>, домашняя папка — на <HOME>, пароли и ключи скрыты, но могут остаться имена, куски кода и текст заданий. Удалите лишнее и отправьте как обращение на GitHub: https://github.com/ruskillerpro1987/Agent-Observability-Inspector/issues/new?template=aoi_mistake.md
+- ",
++     "text": "",
+      "type": "text",
+    },
+  ]
+
+ ❯ src/analysis/mcpFeedback973.test.ts:172:25
+    170|     );
+    171|     expect(res.isError).toBe(false);
+    172|     expect(res.content).toEqual([
+       |                         ^
+    173|       {
+    174|         type: 'text',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F3: заголовок по виду ошибки
+AssertionError: false_alarm: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/analysis/mcpFeedback973.test.ts:221:95
+    219|     for (const [kind, label] of labels) {
+    220|       const draft = await draftOf({ ...BASE, kind });
+    221|       expect(draft.startsWith(`# Ошибка AOI: ${label}\n\n- Вид: ${kind…
+       |                                                                                               ^
+    222|     }
+    223|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F4: коммит не известен — «коммит не определён»; коммит из deps — как есть
+AssertionError: expected '' to contain '- Версия AOI: 9.9.9, коммит не опреде…'
+
+- Expected
++ Received
+
+- - Версия AOI: 9.9.9, коммит не определён
+-
+
+ ❯ src/analysis/mcpFeedback973.test.ts:226:61
+    224| 
+    225|   it('F4: коммит не известен — «коммит не определён»; коммит из deps —…
+    226|     expect(await draftOf(BASE, makeDeps({ commit: null }))).toContain(…
+       |                                                             ^
+    227|     expect(await draftOf(BASE, makeDeps({ commit: undefined }))).toCon…
+    228|     expect(await draftOf(BASE, makeDeps({ version: '1.2.3', commit: 'f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F5: имя файла — время UTC с нулями и первые 8 символов id
+AssertionError: expected '' to contain '\n- Сессия: abcdefgh12345\n'
+
+- Expected
++ Received
+
+-
+- - Сессия: abcdefgh12345
+-
+
+ ❯ src/analysis/mcpFeedback973.test.ts:237:33
+    235|     expect(res.isError).toBe(false);
+    236|     expect(res.content[0].text).toContain(' aoi-feedback/20260102-0304…
+    237|     expect(res.content[1].text).toContain('\n- Сессия: abcdefgh12345\n…
+       |                                 ^
+    238|     const later = await call(BASE, makeDeps({ now: () => new Date(Date…
+    239|     expect(later.content[0].text).toContain(' aoi-feedback/20261123-14…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F6: id без steps — сессия читается (папка проекта для замены), шагов нет
+AssertionError: expected '' to contain '\n## Что на самом деле\n\nсм. <PROJEC…'
+
+- Expected
++ Received
+
+-
+- ## Что на самом деле
+-
+- см. <PROJECT>\x.ts
+-
+
+ ❯ src/analysis/mcpFeedback973.test.ts:249:19
+    247|     );
+    248|     expect(calls.exists).toEqual(['D:/conv/s1.db']);
+    249|     expect(draft).toContain('\n## Что на самом деле\n\nсм. <PROJECT>\\…
+       |                   ^
+    250|     expect(draft).toContain('\n## Шаги сессии\n\nШаги не приложены.\n'…
+    251|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F7: шаг сессии — пути заменены во всех написаниях, ключ скрыт, чужие пути и не-строки как есть
+AssertionError: блок шага 7: expected null not to be null
+ ❯ stepJson src/analysis/mcpFeedback973.test.ts:122:35
+    120| function stepJson(draft: string, n: number): Record<string, unknown> {
+    121|   const m = new RegExp(`### Шаг ${n}\\n\\n\`\`\`json\\n([\\s\\S]*?)\\n…
+    122|   expect(m, `блок шага ${n}`).not.toBeNull();
+       |                                   ^
+    123|   return JSON.parse(m![1]) as Record<string, unknown>;
+    124| }
+ ❯ src/analysis/mcpFeedback973.test.ts:255:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F8: шаги в порядке из steps; длинные строки обрезаются до max_chars (по умолчанию 1000)
+AssertionError: expected -1 to be greater than -1
+ ❯ src/analysis/mcpFeedback973.test.ts:276:40
+    274|   it('F8: шаги в порядке из steps; длинные строки обрезаются до max_ch…
+    275|     const draft = await draftOf({ ...BASE, id: 's1', steps: [9, 0], ma…
+    276|     expect(draft.indexOf('### Шаг 9')).toBeGreaterThan(-1);
+       |                                        ^
+    277|     expect(draft.indexOf('### Шаг 9')).toBeLessThan(draft.indexOf('###…
+    278|     expect(stepJson(draft, 9).thoughts).toBe(`${'x'.repeat(100)}\u2026…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F9: aoi_said и actual — ключ скрыт, пути заменены
+AssertionError: expected '' to contain '\n## Что показал AOI\n\nсигнал по <HO…'
+
+- Expected
++ Received
+
+-
+- ## Что показал AOI
+-
+- сигнал по <HOME>/a и ключ [скрыто]
+-
+
+ ❯ src/analysis/mcpFeedback973.test.ts:296:19
+    294|       actual: 'файл c:\\users\\ivan\\b',
+    295|     });
+    296|     expect(draft).toContain('\n## Что показал AOI\n\nсигнал по <HOME>/…
+       |                   ^
+    297|     expect(draft).toContain('\n## Что на самом деле\n\nфайл <HOME>\\b\…
+    298|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F10: проект внутри домашней папки — сначала <PROJECT>, остальное <HOME>
+AssertionError: блок шага 2: expected null not to be null
+ ❯ stepJson src/analysis/mcpFeedback973.test.ts:122:35
+    120| function stepJson(draft: string, n: number): Record<string, unknown> {
+    121|   const m = new RegExp(`### Шаг ${n}\\n\\n\`\`\`json\\n([\\s\\S]*?)\\n…
+    122|   expect(m, `блок шага ${n}`).not.toBeNull();
+       |                                   ^
+    123|   return JSON.parse(m![1]) as Record<string, unknown>;
+    124| }
+ ❯ src/analysis/mcpFeedback973.test.ts:307:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F11: корень диска или «/» не заменяется; без homeDir и без workspace_uri — пути как есть
+AssertionError: expected '' to contain '\n## Что на самом деле\n\nC:/a и /b\n'
+
+- Expected
++ Received
+
+-
+- ## Что на самом деле
+-
+- C:/a и /b
+-
+
+ ❯ src/analysis/mcpFeedback973.test.ts:312:19
+    310|   it('F11: корень диска или «/» не заменяется; без homeDir и без works…
+    311|     const draft = await draftOf({ ...BASE, actual: 'C:/a и /b' }, make…
+    312|     expect(draft).toContain('\n## Что на самом деле\n\nC:/a и /b\n');
+       |                   ^
+    313|     const slash = await draftOf({ ...BASE, actual: 'C:/a и /b' }, make…
+    314|     expect(slash).toContain('\n## Что на самом деле\n\nC:/a и /b\n');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — ошибки (§3) > F14: границы допустимого — 5 шагов, шаг 0, max_chars 100 и 20000, id из 100 символов
+AssertionError: expected null to deeply equal [ '### Шаг 0', '### Шаг 1', …(3) ]
+
+- Expected: 
+[
+  "### Шаг 0",
+  "### Шаг 1",
+  "### Шаг 2",
+  "### Шаг 3",
+  "### Шаг 4",
+]
+
++ Received: 
+null
+
+ ❯ src/analysis/mcpFeedback973.test.ts:378:42
+    376|         makeDeps({ sessionReader: reader }),
+    377|       );
+    378|       expect(draft.match(/### Шаг \d/g)).toEqual(['### Шаг 0', '### Ша…
+       |                                          ^
+    379|     }
+    380|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 4 passed (15)
+   Start at  20:08:41
+   Duration  632ms (transform 239ms, setup 0ms, collect 318ms, tests 24ms, environment 0ms, prepare 87ms)
+

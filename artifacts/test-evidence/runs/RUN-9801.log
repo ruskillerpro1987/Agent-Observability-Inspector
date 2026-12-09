@@ -1,0 +1,226 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpFeedback973.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpFeedback973.test.ts (15 tests | 14 failed) 10ms
+   ✓ 9.73 report_aoi_mistake — схема инструмента (§1) > F1: седьмой инструмент, только чтение, точная схема 2ms
+   × 9.73 report_aoi_mistake — черновик (§2) > F2: без сессии — черновик целиком, указание целиком, база не читается 4ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F3: заголовок по виду ошибки 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F4: коммит не известен — «коммит не определён»; коммит из deps — как есть 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F5: имя файла — время UTC с нулями и первые 8 символов id 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F6: id без steps — сессия читается (папка проекта для замены), шагов нет 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F7: шаг сессии — пути заменены во всех написаниях, ключ скрыт, чужие пути и не-строки как есть 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F8: шаги в порядке из steps; длинные строки обрезаются до max_chars (по умолчанию 1000) 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F9: aoi_said и actual — ключ скрыт, пути заменены 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F10: проект внутри домашней папки — сначала <PROJECT>, остальное <HOME> 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F11: корень диска или «/» не заменяется; без homeDir и без workspace_uri — пути как есть 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — черновик (§2) > F12: dir из аргумента; конечный слеш убирается 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — ошибки (§3) > F13: неверные аргументы — точные сообщения, база не читается 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — ошибки (§3) > F14: границы допустимого — 5 шагов, шаг 0, max_chars 100 и 20000, id из 100 символов 0ms
+     → Cannot read properties of undefined (reading 'isError')
+   × 9.73 report_aoi_mistake — ошибки (§3) > F15: сессия не найдена, шага нет, чтение упало, формат чужой, чтение не подключено 0ms
+     → Cannot read properties of undefined (reading 'isError')
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F2: без сессии — черновик целиком, указание целиком, база не читается
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ src/analysis/mcpFeedback973.test.ts:171:16
+    169|       makeDeps({ sessionReader: throwingReader }),
+    170|     );
+    171|     expect(res.isError).toBe(false);
+       |                ^
+    172|     expect(res.content).toEqual([
+    173|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F3: заголовок по виду ошибки
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:220:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F4: коммит не известен — «коммит не определён»; коммит из deps — как есть
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:226:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F5: имя файла — время UTC с нулями и первые 8 символов id
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ src/analysis/mcpFeedback973.test.ts:235:16
+    233|   it('F5: имя файла — время UTC с нулями и первые 8 символов id', asyn…
+    234|     const res = await call({ ...BASE, kind: 'broken', id: 'abcdefgh123…
+    235|     expect(res.isError).toBe(false);
+       |                ^
+    236|     expect(res.content[0].text).toContain(' aoi-feedback/20260102-0304…
+    237|     expect(res.content[1].text).toContain('\n- Сессия: abcdefgh12345\n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F6: id без steps — сессия читается (папка проекта для замены), шагов нет
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:244:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F7: шаг сессии — пути заменены во всех написаниях, ключ скрыт, чужие пути и не-строки как есть
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:254:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F8: шаги в порядке из steps; длинные строки обрезаются до max_chars (по умолчанию 1000)
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:275:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F9: aoi_said и actual — ключ скрыт, пути заменены
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:291:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F10: проект внутри домашней папки — сначала <PROJECT>, остальное <HOME>
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:306:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F11: корень диска или «/» не заменяется; без homeDir и без workspace_uri — пути как есть
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:311:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — черновик (§2) > F12: dir из аргумента; конечный слеш убирается
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:326:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — ошибки (§3) > F13: неверные аргументы — точные сообщения, база не читается
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ errorOf src/analysis/mcpFeedback973.test.ts:115:14
+    113| async function errorOf(args: unknown, deps?: McpDeps): Promise<string>…
+    114|   const res = await call(args, deps);
+    115|   expect(res.isError).toBe(true);
+       |              ^
+    116|   expect(res.content).toHaveLength(1);
+    117|   return res.content[0].text;
+ ❯ src/analysis/mcpFeedback973.test.ts:363:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — ошибки (§3) > F14: границы допустимого — 5 шагов, шаг 0, max_chars 100 и 20000, id из 100 символов
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ draftOf src/analysis/mcpFeedback973.test.ts:107:14
+    105| async function draftOf(args: unknown, deps?: McpDeps): Promise<string>…
+    106|   const res = await call(args, deps);
+    107|   expect(res.isError).toBe(false);
+       |              ^
+    108|   expect(res.content).toHaveLength(2);
+    109|   expect(res.content.every((c) => c.type === 'text')).toBe(true);
+ ❯ src/analysis/mcpFeedback973.test.ts:374:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  src/analysis/mcpFeedback973.test.ts > 9.73 report_aoi_mistake — ошибки (§3) > F15: сессия не найдена, шага нет, чтение упало, формат чужой, чтение не подключено
+TypeError: Cannot read properties of undefined (reading 'isError')
+ ❯ errorOf src/analysis/mcpFeedback973.test.ts:115:14
+    113| async function errorOf(args: unknown, deps?: McpDeps): Promise<string>…
+    114|   const res = await call(args, deps);
+    115|   expect(res.isError).toBe(true);
+       |              ^
+    116|   expect(res.content).toHaveLength(1);
+    117|   return res.content[0].text;
+ ❯ src/analysis/mcpFeedback973.test.ts:383:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 1 passed (15)
+   Start at  20:08:26
+   Duration  605ms (transform 237ms, setup 0ms, collect 318ms, tests 10ms, environment 0ms, prepare 88ms)
+
