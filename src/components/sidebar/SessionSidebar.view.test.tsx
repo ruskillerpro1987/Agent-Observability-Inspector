@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import '../../../tests/_guard.mjs';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { listOf, sess, sub } from '../../../tests/_sidebar_helpers';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { SessionSummary } from '../../types/sessions';
 import { SessionSidebar } from './SessionSidebar';
 
-let loadSessions: ReturnType<typeof vi.fn>;
-let selectSession: ReturnType<typeof vi.fn>;
+let loadSessions: Mock<(...args: any[]) => any>;
+let selectSession: Mock<(...args: any[]) => any>;
 
 function mkSess(
   id: string,

@@ -3,7 +3,7 @@
 // Написаны верификатором; агент не имеет права их менять. Диалог и действия стора подменены.
 import '../../../tests/_guard.mjs';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { chain, MID } from '../../../tests/_sidebar_helpers';
 import type { SessionDetails } from '../../types/sessions';
 
@@ -17,10 +17,10 @@ import { useSessionStore } from '../../store/useSessionStore';
 import { SessionSidebar } from './SessionSidebar';
 
 const pickMock = vi.mocked(pickSessionDbPath);
-let loadSessions: ReturnType<typeof vi.fn>;
-let selectSession: ReturnType<typeof vi.fn>;
-let openDbFile: ReturnType<typeof vi.fn>;
-let clearSelection: ReturnType<typeof vi.fn>;
+let loadSessions: Mock<(...args: any[]) => any>;
+let selectSession: Mock<(...args: any[]) => any>;
+let openDbFile: Mock<(...args: any[]) => any>;
+let clearSelection: Mock<(...args: any[]) => any>;
 
 type Seed = Partial<ReturnType<typeof useSessionStore.getState>>;
 

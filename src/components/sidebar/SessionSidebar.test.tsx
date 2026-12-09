@@ -3,14 +3,14 @@
 // Панель подключена к реальному zustand-стору; действия стора подменяются шпионами, сеть/Tauri не трогаются.
 import '../../../tests/_guard.mjs';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { chain, LEAF_B, MID, OTHER, listOf, sess, TOP } from '../../../tests/_sidebar_helpers';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { SessionDetails, SessionList } from '../../types/sessions';
 import { SessionSidebar } from './SessionSidebar';
 
-let loadSessions: ReturnType<typeof vi.fn>;
-let selectSession: ReturnType<typeof vi.fn>;
+let loadSessions: Mock<(...args: any[]) => any>;
+let selectSession: Mock<(...args: any[]) => any>;
 
 type Seed = Partial<ReturnType<typeof useSessionStore.getState>>;
 
