@@ -171,6 +171,7 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
       'check_subagent',
       'check_all_subagents',
       'get_steps',
+      'report_aoi_mistake',
     ]);
 
     const listResult = responses[2].result as {

@@ -75,6 +75,7 @@ describe('MCP: константы и схемы инструментов (п.1, 
       'check_subagent',
       'check_all_subagents',
       'get_steps',
+      'report_aoi_mistake',
     ]);
     for (const tool of MCP_TOOLS) {
       expect(tool.annotations).toEqual({ readOnlyHint: true });
