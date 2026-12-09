@@ -1,202 +1,159 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-12-09T14:23:44.942Z, HEAD `c9eb65a`
+> Сессия начата 2026-12-09T17:57:01.547Z, HEAD `e49de33`
 
-### RUN-9716 — step-9.71 red npm test
-- Время: 2026-12-09T14:23:56.832Z · длительность 135.9s
-- HEAD: `009f7de` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9751 — step 9.72 step0 red npm test
+- Время: 2026-12-09T17:57:13.456Z · длительность 135.2s
+- HEAD: `5a3d4e8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9716.log` (sha256 d21b6989d5d557b4)
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9751.log` (sha256 6a3e01befd64a14f)
 
 ```text
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_seconds 9ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_min_sec_red 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_hours 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_fraction 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_millis 5ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_micros 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_nanos 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_min_fraction 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_old_prefix 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_crlf 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_blank_line_after 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_blank_line_before 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_after_created_completed 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_after_truncation 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_negative_exit 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D2: ANSI-коды вокруг строки Duration снимаются до разбора 1ms
-   × 9.71 §1: buildAuditPacket берёт код выхода из текста со строкой Duration > B1: exit_code базы null, текст «Duration: 40s» + код 1 → commands[0].exitCode = 1 10ms
-   × 9.71 §1: buildAuditPacket берёт код выхода из текста со строкой Duration > B2: обрезанный вывод, Duration после пометки → код из строки 2ms
-   × 9.71 §2: git status со строкой Duration > G1: «Duration: 12s» + код 0 + «No output from the command.» → confirmed 6ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 9: код выхода из текста 1ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 21: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 44: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 56: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 f8e22609 шаг 5: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 c65a6d14 шаг 47: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 7742e2dd шаг 114: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 7742e2dd шаг 78: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 0e1795fc шаг 63: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 ebe38240 шаг 20: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R2: сессия 06e80f79 — у всех 23 команд есть код выхода (= new), 13 из них в old без кода 22ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R3 саб 06e80f79: checkSubagent = new 44ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R3 саб f8e22609: checkSubagent = new 14ms
-   × 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S1: заявлен exit 0, а в тексте код 1 → contradicted «Код выхода: 1», вердикт contradicted 2ms
-   × 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S2: заявлен exit 1 → confirmed «Код выхода: 1» 1ms
-   × 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S3: команда попадает в failed_commands с кодом 1 2ms
-   × 9.71 §4: docs/ANTIGRAVITY_DB_PARSING_SPEC.md > P1: строка про Duration стоит сразу после строки «Код выхода `N != 0` не меняет статус шага (остаётся 3).» 27ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  304ms
-AssertionError: expected null to be +0 // Object.is equality
-AssertionError: expected null to be 1 // Object.is equality
-AssertionError: expected null to be 3 // Object.is equality
-AssertionError: expected null to be 2 // Object.is equality
-AssertionError: expected null to be 9 // Object.is equality
-AssertionError: expected null to be 5 // Object.is equality
-AssertionError: expected null to be 7 // Object.is equality
-AssertionError: expected null to be 6 // Object.is equality
-AssertionError: expected null to be 4 // Object.is equality
-AssertionError: expected null to be -1 // Object.is equality
-AssertionError: expected null to be 3 // Object.is equality
-AssertionError: expected [ null ] to deeply equal [ 1 ]
-AssertionError: expected [ null ] to deeply equal [ +0 ]
-AssertionError: expected [ [ 'contradicted', …(1) ] ] to deeply equal [ [ 'confirmed', …(1) ] ]
-AssertionError: expected null to be 1 // Object.is equality
-AssertionError: expected null to be +0 // Object.is equality
-AssertionError: expected [ { stepIdx: 1, exitCode: +0 }, …(22) ] to deeply equal [ { stepIdx: 1, exitCode: +0 }, …(22) ]
-AssertionError: expected { verdict: 'unverified', …(3) } to deeply equal { verdict: 'confirmed', …(3) }
-AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'contradicted', 'Код выхода: 1' ] ]
-AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'confirmed', 'Код выхода: 1' ] ]
-AssertionError: expected [] to deeply equal [ [ 2, 1 ] ]
-AssertionError: expected 'Фоновая команда (`IsDaemon=true` или …' to be 'С 09.12.2026 у долгих команд перед ст…' // Object.is equality
- Test Files  1 failed | 297 passed (298)
+ Test Files  298 passed (298)
+      Tests  5107 passed (5107)
 --- tail ---
-+ []
- ❯ src/analysis/duration971.test.ts:227:88
-    225|     const facts = subWith(1).facts;
-    226|     expect(facts).not.toBeNull();
-    227|     expect((facts?.failed_commands ?? []).map((f) => [f.child_step_idx…
-       |                                                                                        ^
-    228|   });
-    229| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/36]⎯
- FAIL  src/analysis/duration971.test.ts > 9.71 §4: docs/ANTIGRAVITY_DB_PARSING_SPEC.md > P1: строка про Duration стоит сразу после строки «Код выхода `N != 0` не меняет статус шага (остаётся 3).»
-AssertionError: expected 'Фоновая команда (`IsDaemon=true` или …' to be 'С 09.12.2026 у долгих команд перед ст…' // Object.is equality
-Expected: "С 09.12.2026 у долгих команд перед строкой кода выхода стоит строка `Duration: <время>` (например `Duration: 51s`, `Duration: 2m9s`), а поле кода выхода в результате пустое. Код выхода берётся из текста: строки `Created At: …`, `Completed At: …`, `Duration: …` и пустые строки перед `Command exited with code N.` / `The command exited with code N.` пропускаются (`parse_run_command_exit` в `src-tauri/src/engine/step_decoder.rs`, `parseExitCodeFromText` в `src/analysis/audit.ts`)."
-Received: "Фоновая команда (`IsDaemon=true` или превышено `WaitMsBeforeAsync`): в шаге есть `.148` (`task_id` вида `<cascade>/task-N` и путь к логу). После `kill` этот же результат переписывается в `Encountered error in step execution: context canceled` со `status=6`. Время выполнения и итог — из `.148` и из последующих шагов 101."
- ❯ src/analysis/duration971.test.ts:236:26
-    234|     const i = lines.indexOf('Код выхода `N != 0` не меняет статус шага…
-    235|     expect(i).toBeGreaterThanOrEqual(0);
-    236|     expect(lines[i + 1]).toBe(SPEC_LINE);
-       |                          ^
-    237|     expect(lines.filter((l) => l === SPEC_LINE)).toHaveLength(1);
-    238|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/36]⎯
- Test Files  1 failed | 297 passed (298)
-      Tests  36 failed | 5071 passed (5107)
-   Start at  15:23:57
-   Duration  134.80s (transform 14.61s, setup 0ms, collect 56.85s, tests 445.36s, environment 108.88s, prepare 45.98s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  15630ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  2457ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  12980ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  7926ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6255ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3766ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4456ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1148ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  967ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3628ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3820ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3966ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  635ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  710ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  693ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  710ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  759ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  702ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  540ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  588ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  321ms
+ Test Files  298 passed (298)
+      Tests  5107 passed (5107)
+   Start at  18:57:14
+   Duration  134.19s (transform 13.59s, setup 0ms, collect 56.15s, tests 422.44s, environment 120.04s, prepare 44.96s)
 ```
 
-### RUN-9717 — step-9.71 red cargo test
-- Время: 2026-12-09T14:26:20.122Z · длительность 12.5s
-- HEAD: `009f7de` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9752 — step 9.72 step0 red cargo test
+- Время: 2026-12-09T17:59:34.605Z · длительность 12.5s
+- HEAD: `5a3d4e8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9717.log` (sha256 8231290dc403b896)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9752.log` (sha256 ac0c778f20ebf5f4)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test duration971_cases_table ... FAILED
-test duration971_real_outputs ... FAILED
-thread 'duration971_cases_table' (31116) panicked at tests\duration971_test.rs:43:13:
-thread 'duration971_real_outputs' (16868) panicked at tests\duration971_test.rs:87:9:
-test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test s10_overlapping_targets_record_later_list_edit ... FAILED
+test s13_crlf_in_target_and_replacement_normalized ... FAILED
+test s12_successive_calls_chain ... FAILED
+test s11_conflict_file_ignores_later_edits ... FAILED
+test s14_partial_then_single_edit_keeps_order ... FAILED
+test s14_unknown_file_gets_partial_patch_per_edit ... FAILED
+test s16_non_string_target_uses_list ... FAILED
+test s1_edits_match_original_text_not_sequential ... FAILED
+test s1_replacement_text_is_not_searched_again ... FAILED
+test s2_target_replaces_all_occurrences ... FAILED
+test s3_result_follows_file_order_not_list_order ... FAILED
+test s4_adjacent_targets_are_not_overlap ... FAILED
+test s7_target_not_found_keeps_content_and_records_that_edit ... FAILED
+test s5_multibyte_text ... FAILED
+test s6_replacement_may_be_empty_and_target_whole_file ... FAILED
+test s8_empty_target_is_conflict ... FAILED
+test s9_first_failing_edit_in_list_order_is_recorded ... FAILED
+test r_real_cases_match_expected ... FAILED
+test r_real_content_equals_agent_read ... FAILED
+test r_real_r2_line_count_matches_partial_read ... FAILED
+test r_real_r5_counts_four_replacements ... FAILED
+thread 's10_overlapping_targets_record_later_list_edit' (3208) panicked at tests\edits972_test.rs:175:5:
+thread 's13_crlf_in_target_and_replacement_normalized' (28356) panicked at tests\edits972_test.rs:153:5:
+thread 's12_successive_calls_chain' (30120) panicked at tests\edits972_test.rs:153:5:
+thread 's11_conflict_file_ignores_later_edits' (35744) panicked at tests\edits972_test.rs:382:5:
+thread 's14_partial_then_single_edit_keeps_order' (36456) panicked at tests\edits972_test.rs:486:5:
+thread 's14_unknown_file_gets_partial_patch_per_edit' (10524) panicked at tests\edits972_test.rs:137:5:
+thread 's16_non_string_target_uses_list' (14196) panicked at tests\edits972_test.rs:153:5:
+thread 's1_edits_match_original_text_not_sequential' (29908) panicked at tests\edits972_test.rs:153:5:
+thread 's1_replacement_text_is_not_searched_again' (14180) panicked at tests\edits972_test.rs:175:5:
+thread 's2_target_replaces_all_occurrences' (20224) panicked at tests\edits972_test.rs:153:5:
+thread 's3_result_follows_file_order_not_list_order' (7992) panicked at tests\edits972_test.rs:153:5:
+thread 's4_adjacent_targets_are_not_overlap' (29636) panicked at tests\edits972_test.rs:153:5:
+thread 's7_target_not_found_keeps_content_and_records_that_edit' (31568) panicked at tests\edits972_test.rs:175:5:
+thread 's5_multibyte_text' (30508) panicked at tests\edits972_test.rs:153:5:
+thread 's6_replacement_may_be_empty_and_target_whole_file' (35160) panicked at tests\edits972_test.rs:153:5:
+thread 's8_empty_target_is_conflict' (22896) panicked at tests\edits972_test.rs:175:5:
+thread 's9_first_failing_edit_in_list_order_is_recorded' (28780) panicked at tests\edits972_test.rs:175:5:
+thread 'r_real_cases_match_expected' (33768) panicked at tests\edits972_test.rs:654:9:
+thread 'r_real_content_equals_agent_read' (9320) panicked at tests\edits972_test.rs:676:13:
+thread 'r_real_r2_line_count_matches_partial_read' (30836) panicked at tests\edits972_test.rs:700:5:
+thread 'r_real_r5_counts_four_replacements' (10884) panicked at tests\edits972_test.rs:742:13:
+test result: FAILED. 5 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: 1 target failed:
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
 --- tail ---
-test c5_command_dispatches_window_calls ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
 test c6_window_error_code_and_text ... ok
+test c2_unknown_actions_are_errors ... ok
+test c5_command_dispatches_window_calls ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
 running 5 tests
-test w1_none_follows_system ... ok
 test w2_light_and_dark ... ok
-test w5_command_uses_parser_and_window ... ok
+test w1_none_follows_system ... ok
 test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
 test w3_unknown_values_are_errors ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 error: 1 target failed:
-    `--test duration971_test`
+    `--test edits972_test`
 ```
 
-### RUN-9718 — step-9.71 typecheck
-- Время: 2026-12-09T14:27:31.587Z · длительность 7.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9753 — step 9.72 typecheck
+- Время: 2026-12-09T18:01:13.063Z · длительность 6.6s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9718.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9753.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-9719 — step-9.71 build
-- Время: 2026-12-09T14:27:39.409Z · длительность 9.8s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9754 — step 9.72 build
+- Время: 2026-12-09T18:01:19.840Z · длительность 8.7s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9719.log` (sha256 f55d0004533787d2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9754.log` (sha256 190bad721dbbf5be)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -214,131 +171,94 @@ dist/assets/index-CzDzflWV.js     520.09 kB │ gzip: 162.66 kB
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 2.02s
+✓ built in 1.77s
 ```
 
-### RUN-9720 — step-9.71 cargo fmt
-- Время: 2026-12-09T14:27:49.374Z · длительность 0.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9755 — step 9.72 cargo fmt
+- Время: 2026-12-09T18:01:28.717Z · длительность 0.6s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9720.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9755.log` (sha256 e3b0c44298fc1c14)
 
 ```text
 
 ```
 
-### RUN-9721 — step-9.71 cargo clippy
-- Время: 2026-12-09T14:27:50.009Z · длительность 4.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9756 — step 9.72 cargo clippy
+- Время: 2026-12-09T18:01:29.446Z · длительность 4.6s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9721.log` (sha256 846ab91b41c22373)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9756.log` (sha256 9b9bb2a0165e899e)
 
 ```text
     Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.48s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.45s
 ```
 
-### RUN-9722 — step-9.71 green npm test
-- Время: 2026-12-09T14:28:01.202Z · длительность 136.2s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9722.log` (sha256 806921b4f4459a3f)
-
-```text
- Test Files  298 passed (298)
-      Tests  5107 passed (5107)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  11311ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1643ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  12300ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  9705ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6568ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3515ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3500ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1222ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  983ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3864ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4239ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4200ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  649ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  735ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  764ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  733ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  742ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  735ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  618ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  635ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  343ms
- Test Files  298 passed (298)
-      Tests  5107 passed (5107)
-   Start at  15:28:02
-   Duration  135.23s (transform 13.84s, setup 0ms, collect 55.95s, tests 446.21s, environment 107.78s, prepare 46.02s)
-```
-
-### RUN-9723 — step-9.71 green cargo test
-- Время: 2026-12-09T14:30:23.955Z · длительность 46.2s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9757 — step 9.72 green cargo test
+- Время: 2026-12-09T18:01:42.867Z · длительность 69.6s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9723.log` (sha256 d52c198e1cb5bb3d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9757.log` (sha256 58bef2e243dc51c6)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
 test c3_command_registered_once_after_set_window_theme ... ok
-test c5_command_dispatches_window_calls ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
 test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
 running 5 tests
 test w1_none_follows_system ... ok
 test w2_light_and_dark ... ok
 test w3_unknown_values_are_errors ... ok
-test w5_command_uses_parser_and_window ... ok
 test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
@@ -347,827 +267,926 @@ test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### MUT-001 — 9.71 audit.ts: no Duration skip in parseExitCodeFromText (начат)
-### RUN-9724 — MUT-001 baseline
-- Время: 2026-12-09T14:31:33.563Z · длительность 1.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9724.log` (sha256 d5c78fb6c4a5d53b)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 53ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:34
-   Duration  641ms (transform 206ms, setup 0ms, collect 266ms, tests 53ms, environment 0ms, prepare 113ms)
-```
-
-### RUN-9725 — MUT-001 mutant
-- Время: 2026-12-09T14:31:35.276Z · длительность 1.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9725.log` (sha256 66697f76650d3965)
-
-```text
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_seconds 5ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_min_sec_red 1ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_hours 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_fraction 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_millis 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_micros 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_nanos 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_min_fraction 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_old_prefix 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_crlf 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_blank_line_after 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_blank_line_before 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_after_created_completed 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_after_truncation 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_negative_exit 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D2: ANSI-коды вокруг строки Duration снимаются до разбора 1ms
-   × 9.71 §1: buildAuditPacket берёт код выхода из текста со строкой Duration > B1: exit_code базы null, текст «Duration: 40s» + код 1 → commands[0].exitCode = 1 7ms
-   × 9.71 §1: buildAuditPacket берёт код выхода из текста со строкой Duration > B2: обрезанный вывод, Duration после пометки → код из строки 1ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 9: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 21: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 44: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 06e80f79 шаг 56: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 f8e22609 шаг 5: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 c65a6d14 шаг 47: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 7742e2dd шаг 114: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 7742e2dd шаг 78: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 0e1795fc шаг 63: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R1 ebe38240 шаг 20: код выхода из текста 0ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R2: сессия 06e80f79 — у всех 23 команд есть код выхода (= new), 13 из них в old без кода 13ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R3 саб 06e80f79: checkSubagent = new 22ms
-   × 9.71 §3: настоящие выводы (duration971_real.json) > R3 саб f8e22609: checkSubagent = new 10ms
-   × 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S1: заявлен exit 0, а в тексте код 1 → contradicted «Код выхода: 1», вердикт contradicted 1ms
-   × 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S2: заявлен exit 1 → confirmed «Код выхода: 1» 1ms
-   × 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S3: команда попадает в failed_commands с кодом 1 1ms
-AssertionError: expected null to be +0 // Object.is equality
-AssertionError: expected null to be 1 // Object.is equality
-AssertionError: expected null to be 3 // Object.is equality
-AssertionError: expected null to be 2 // Object.is equality
-AssertionError: expected null to be 9 // Object.is equality
-AssertionError: expected null to be 5 // Object.is equality
-AssertionError: expected null to be 7 // Object.is equality
-AssertionError: expected null to be 6 // Object.is equality
-AssertionError: expected null to be 4 // Object.is equality
-AssertionError: expected null to be -1 // Object.is equality
-AssertionError: expected null to be 3 // Object.is equality
-AssertionError: expected [ null ] to deeply equal [ 1 ]
-AssertionError: expected [ null ] to deeply equal [ +0 ]
-AssertionError: expected null to be 1 // Object.is equality
-AssertionError: expected null to be +0 // Object.is equality
-AssertionError: expected [ { stepIdx: 1, exitCode: +0 }, …(22) ] to deeply equal [ { stepIdx: 1, exitCode: +0 }, …(22) ]
-AssertionError: expected { verdict: 'unverified', …(3) } to deeply equal { verdict: 'confirmed', …(3) }
-AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'contradicted', 'Код выхода: 1' ] ]
-AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'confirmed', 'Код выхода: 1' ] ]
-AssertionError: expected [] to deeply equal [ [ 2, 1 ] ]
- Test Files  1 failed (1)
-      Tests  34 failed | 27 passed (61)
---- tail ---
-    223| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯
- FAIL  src/analysis/duration971.test.ts > 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S3: команда попадает в failed_commands с кодом 1
-AssertionError: expected [] to deeply equal [ [ 2, 1 ] ]
-- Expected
-+ Received
-- [
--   [
--     2,
--     1,
--   ],
-- ]
-+ []
- ❯ src/analysis/duration971.test.ts:227:88
-    225|     const facts = subWith(1).facts;
-    226|     expect(facts).not.toBeNull();
-    227|     expect((facts?.failed_commands ?? []).map((f) => [f.child_step_idx…
-       |                                                                                        ^
-    228|   });
-    229| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯
- Test Files  1 failed (1)
-      Tests  34 failed | 27 passed (61)
-   Start at  15:31:36
-   Duration  679ms (transform 213ms, setup 0ms, collect 274ms, tests 78ms, environment 0ms, prepare 104ms)
-```
-
-### RUN-9726 — MUT-001 restored
-- Время: 2026-12-09T14:31:37.053Z · длительность 1.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9726.log` (sha256 fdf9c27999c557f8)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 71ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:37
-   Duration  673ms (transform 224ms, setup 0ms, collect 294ms, tests 71ms, environment 0ms, prepare 101ms)
-```
-
-### MUT-001 — итог: 9.71 audit.ts: no Duration skip in parseExitCodeFromText
-- HEAD: `c221165`
-- blob: `31415dd6c590883869c9eca799e736943a0e661a`
-- Файл: `src/analysis/audit.ts` (sha256: df24ba6f455b7aba010ea14ee5325d9a102e924e0721ef6a464936ca09be1a6e · sha256 до/после: df24ba6f455b / df24ba6f455b)
-- Мутация: `DURATION_LINE_RE.test(line)` → `false`
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Прогоны: baseline RUN-9724 (exit 0) · mutant RUN-9725 (exit 1) · restored RUN-9726 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 34 из 61 failed)**
-
-### MUT-002 — 9.71 audit.ts: DURATION_LINE_RE without end anchor (начат)
-### RUN-9727 — MUT-002 baseline
-- Время: 2026-12-09T14:31:38.948Z · длительность 1.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9727.log` (sha256 cae9bd3ad884c6c7)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 54ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:39
-   Duration  647ms (transform 214ms, setup 0ms, collect 281ms, tests 54ms, environment 0ms, prepare 99ms)
-```
-
-### RUN-9728 — MUT-002 mutant
-- Время: 2026-12-09T14:31:40.649Z · длительность 1.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9728.log` (sha256 473984ae69887ef9)
-
-```text
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_trailing_text 5ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_trailing_space 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_unit_sec 0ms
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_digits_tail 0ms
-AssertionError: expected +0 to be null // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 57 passed (61)
---- tail ---
-   ✓ 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S2: заявлен exit 1 → confirmed «Код выхода: 1» 0ms
-   ✓ 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S3: команда попадает в failed_commands с кодом 1 0ms
-   ✓ 9.71 §4: docs/ANTIGRAVITY_DB_PARSING_SPEC.md > P1: строка про Duration стоит сразу после строки «Код выхода `N != 0` не меняет статус шага (остаётся 3).» 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/duration971.test.ts > 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_trailing_text
- FAIL  src/analysis/duration971.test.ts > 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_trailing_space
- FAIL  src/analysis/duration971.test.ts > 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_unit_sec
- FAIL  src/analysis/duration971.test.ts > 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 notdur_digits_tail
-AssertionError: expected +0 to be null // Object.is equality
-- Expected: 
-null
-+ Received: 
-0
- ❯ src/analysis/duration971.test.ts:94:43
-     92| 
-     93|   it.each(CASES.map((c) => [c.name, c] as const))('D1 %s', (_name, c) …
-     94|     expect(parseExitCodeFromText(c.text)).toBe(typeof c.expect === 'nu…
-       |                                           ^
-     95|   });
-     96| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 57 passed (61)
-   Start at  15:31:41
-   Duration  738ms (transform 209ms, setup 0ms, collect 274ms, tests 59ms, environment 0ms, prepare 95ms)
-```
-
-### RUN-9729 — MUT-002 restored
-- Время: 2026-12-09T14:31:42.409Z · длительность 1.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9729.log` (sha256 475343dcb97d2829)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 54ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:43
-   Duration  723ms (transform 211ms, setup 0ms, collect 276ms, tests 54ms, environment 0ms, prepare 101ms)
-```
-
-### MUT-002 — итог: 9.71 audit.ts: DURATION_LINE_RE without end anchor
-- HEAD: `c221165`
-- blob: `31415dd6c590883869c9eca799e736943a0e661a`
-- Файл: `src/analysis/audit.ts` (sha256: df24ba6f455b7aba010ea14ee5325d9a102e924e0721ef6a464936ca09be1a6e · sha256 до/после: df24ba6f455b / df24ba6f455b)
-- Мутация: `const DURATION_LINE_RE = /^Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|µs|ns|m|s))+$/;` → `const DURATION_LINE_RE = /^Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|µs|ns|m|s))+/;`
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Прогоны: baseline RUN-9727 (exit 0) · mutant RUN-9728 (exit 1) · restored RUN-9729 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 61 failed)**
-
-### MUT-003 — 9.71 audit.ts: no Duration strip in preprocessGitStatusOutput (начат)
-### RUN-9730 — MUT-003 baseline
-- Время: 2026-12-09T14:31:44.375Z · длительность 1.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9730.log` (sha256 83e0169b7edc8420)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 58ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:45
-   Duration  664ms (transform 217ms, setup 0ms, collect 280ms, tests 58ms, environment 0ms, prepare 95ms)
-```
-
-### RUN-9731 — MUT-003 mutant
-- Время: 2026-12-09T14:31:46.175Z · длительность 1.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9731.log` (sha256 d66cc25438137a50)
-
-```text
-   × 9.71 §2: git status со строкой Duration > G1: «Duration: 12s» + код 0 + «No output from the command.» → confirmed 11ms
-AssertionError: expected [ [ 'contradicted', …(1) ] ] to deeply equal [ [ 'confirmed', …(1) ] ]
- Test Files  1 failed (1)
-      Tests  1 failed | 60 passed (61)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/duration971.test.ts > 9.71 §2: git status со строкой Duration > G1: «Duration: 12s» + код 0 + «No output from the command.» → confirmed
-AssertionError: expected [ [ 'contradicted', …(1) ] ] to deeply equal [ [ 'confirmed', …(1) ] ]
-- Expected
-+ Received
-  [
-    [
--     "confirmed",
--     "Подтверждено выводом git status",
-+     "contradicted",
-+     "В выводе git status есть изменения",
-    ],
-  ]
- ❯ src/analysis/duration971.test.ts:132:100
-    130| 
-    131|   it('G1: «Duration: 12s» + код 0 + «No output from the command.» → co…
-    132|     expect(treeClaim('Duration: 12s\nCommand exited with code 0.\n\nNo…
-       |                                                                                                    ^
-    133|       ['confirmed', 'Подтверждено выводом git status'],
-    134|     ]);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 60 passed (61)
-   Start at  15:31:46
-   Duration  697ms (transform 227ms, setup 0ms, collect 294ms, tests 76ms, environment 0ms, prepare 90ms)
-```
-
-### RUN-9732 — MUT-003 restored
-- Время: 2026-12-09T14:31:47.910Z · длительность 1.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9732.log` (sha256 a321d114c6d898e8)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 49ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:48
-   Duration  647ms (transform 205ms, setup 0ms, collect 268ms, tests 49ms, environment 0ms, prepare 100ms)
-```
-
-### MUT-003 — итог: 9.71 audit.ts: no Duration strip in preprocessGitStatusOutput
-- HEAD: `c221165`
-- blob: `31415dd6c590883869c9eca799e736943a0e661a`
-- Файл: `src/analysis/audit.ts` (sha256: df24ba6f455b7aba010ea14ee5325d9a102e924e0721ef6a464936ca09be1a6e · sha256 до/после: df24ba6f455b / df24ba6f455b)
-- Мутация: `/^\s*Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|µs|ns|m|s))+\r?\n/` → `/(?!)/`
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Прогоны: baseline RUN-9730 (exit 0) · mutant RUN-9731 (exit 1) · restored RUN-9732 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 61 failed)**
-
-### MUT-004 — 9.71 audit.ts: DURATION_LINE_RE without microsecond unit (начат)
-### RUN-9733 — MUT-004 baseline
-- Время: 2026-12-09T14:31:49.859Z · длительность 1.7s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9733.log` (sha256 6fbf33fa9c7a53e1)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 53ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:50
-   Duration  682ms (transform 213ms, setup 0ms, collect 274ms, tests 53ms, environment 0ms, prepare 116ms)
-```
-
-### RUN-9734 — MUT-004 mutant
-- Время: 2026-12-09T14:31:51.607Z · длительность 1.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9734.log` (sha256 56a41f94f66af904)
-
-```text
-   × 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_micros 5ms
-AssertionError: expected null to be +0 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 60 passed (61)
---- tail ---
-   ✓ 9.71 §3: настоящие выводы (duration971_real.json) > R3 саб 06e80f79: checkSubagent = new 13ms
-   ✓ 9.71 §3: настоящие выводы (duration971_real.json) > R3 саб f8e22609: checkSubagent = new 10ms
-   ✓ 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S1: заявлен exit 0, а в тексте код 1 → contradicted «Код выхода: 1», вердикт contradicted 1ms
-   ✓ 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S2: заявлен exit 1 → confirmed «Код выхода: 1» 0ms
-   ✓ 9.71 §3: заявление саба про код выхода сверяется с текстом со строкой Duration > S3: команда попадает в failed_commands с кодом 1 0ms
-   ✓ 9.71 §4: docs/ANTIGRAVITY_DB_PARSING_SPEC.md > P1: строка про Duration стоит сразу после строки «Код выхода `N != 0` не меняет статус шага (остаётся 3).» 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/duration971.test.ts > 9.71 §1: parseExitCodeFromText на таблице duration971_cases.json > D1 dur_micros
-AssertionError: expected null to be +0 // Object.is equality
-- Expected: 
-0
-+ Received: 
-null
- ❯ src/analysis/duration971.test.ts:94:43
-     92| 
-     93|   it.each(CASES.map((c) => [c.name, c] as const))('D1 %s', (_name, c) …
-     94|     expect(parseExitCodeFromText(c.text)).toBe(typeof c.expect === 'nu…
-       |                                           ^
-     95|   });
-     96| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 60 passed (61)
-   Start at  15:31:52
-   Duration  619ms (transform 202ms, setup 0ms, collect 263ms, tests 55ms, environment 0ms, prepare 85ms)
-```
-
-### RUN-9735 — MUT-004 restored
-- Время: 2026-12-09T14:31:53.214Z · длительность 1.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9735.log` (sha256 847d92dbc0faf5e3)
-
-```text
- Test Files  1 passed (1)
-      Tests  61 passed (61)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/duration971.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/duration971.test.ts (61 tests) 50ms
- Test Files  1 passed (1)
-      Tests  61 passed (61)
-   Start at  15:31:54
-   Duration  625ms (transform 207ms, setup 0ms, collect 267ms, tests 50ms, environment 0ms, prepare 89ms)
-```
-
-### MUT-004 — итог: 9.71 audit.ts: DURATION_LINE_RE without microsecond unit
-- HEAD: `c221165`
-- blob: `31415dd6c590883869c9eca799e736943a0e661a`
-- Файл: `src/analysis/audit.ts` (sha256: df24ba6f455b7aba010ea14ee5325d9a102e924e0721ef6a464936ca09be1a6e · sha256 до/после: df24ba6f455b / df24ba6f455b)
-- Мутация: `const DURATION_LINE_RE = /^Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|µs|ns|m|s))+$/;` → `const DURATION_LINE_RE = /^Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|ns|m|s))+$/;`
-- Команда: `npm test -- --run src/analysis/duration971.test.ts`
-- Прогоны: baseline RUN-9733 (exit 0) · mutant RUN-9734 (exit 1) · restored RUN-9735 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 61 failed)**
-
-### MUT-005 — 9.71 step_decoder.rs: no is_duration_line call in parse_run_command_exit (начат)
-### RUN-9736 — MUT-005 baseline
-- Время: 2026-12-09T14:32:14.335Z · длительность 0.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9736.log` (sha256 aaa48eb5ce4f8166)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### RUN-9737 — MUT-005 mutant
-- Время: 2026-12-09T14:32:14.936Z · длительность 9.0s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9737.log` (sha256 c08428e634020743)
-
-```text
-test duration971_cases_table ... FAILED
-test duration971_real_outputs ... FAILED
-thread 'duration971_cases_table' (15552) panicked at tests\duration971_test.rs:43:13:
-thread 'duration971_real_outputs' (4896) panicked at tests\duration971_test.rs:87:9:
-test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
---- tail ---
-565 | fn is_duration_line(line: &str) -> bool {
-    |    ^^^^^^^^^^^^^^^^
-warning: `antigravity-inspector` (lib) generated 3 warnings
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.93s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... FAILED
-test duration971_real_outputs ... FAILED
-failures:
----- duration971_cases_table stdout ----
-thread 'duration971_cases_table' (15552) panicked at tests\duration971_test.rs:43:13:
-assertion `left == right` failed: case dur_seconds
-  left: Ok(MissingExitCode)
- right: Ok(ExitCode(0))
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- duration971_real_outputs stdout ----
-thread 'duration971_real_outputs' (4896) panicked at tests\duration971_test.rs:87:9:
-assertion `left == right` failed: 06e80f79-ebfd-4256-895c-fdacb82a80eb шаг 9
-  left: Ok(MissingExitCode)
- right: Ok(ExitCode(1))
-failures:
-    duration971_cases_table
-    duration971_real_outputs
-test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
-```
-
-### RUN-9738 — MUT-005 restored
-- Время: 2026-12-09T14:32:24.030Z · длительность 8.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9738.log` (sha256 b478adb23ecd9c04)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.47s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### MUT-005 — итог: 9.71 step_decoder.rs: no is_duration_line call in parse_run_command_exit
-- HEAD: `c221165`
-- blob: `adff9fd73c3de3647331f3ec12cd422046cf6ce9`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: ef812b8b2ca439e9f69e97c6e7ab8c3331364c5e3805643c33753330536e51e9 · sha256 до/после: ef812b8b2ca4 / ef812b8b2ca4)
-- Мутация: `|| is_duration_line(line)` → `|| false`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Прогоны: baseline RUN-9736 (exit 0) · mutant RUN-9737 (exit 101) · restored RUN-9738 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 2 failed)**
-
-### MUT-006 — 9.71 step_decoder.rs: is_duration_line accepts empty value (начат)
-### RUN-9739 — MUT-006 baseline
-- Время: 2026-12-09T14:32:32.878Z · длительность 0.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9739.log` (sha256 942104cfb8f7cdd8)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### RUN-9740 — MUT-006 mutant
-- Время: 2026-12-09T14:32:33.500Z · длительность 6.8s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9740.log` (sha256 da811a9b4ee1ad90)
-
-```text
-test duration971_cases_table ... FAILED
-thread 'duration971_cases_table' (1380) panicked at tests\duration971_test.rs:46:13:
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.70s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... FAILED
-test duration971_real_outputs ... ok
-failures:
----- duration971_cases_table stdout ----
-thread 'duration971_cases_table' (1380) panicked at tests\duration971_test.rs:46:13:
-assertion `left == right` failed: case notdur_empty_value
-  left: Ok(ExitCode(0))
- right: Ok(MissingExitCode)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    duration971_cases_table
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
-```
-
-### RUN-9741 — MUT-006 restored
-- Время: 2026-12-09T14:32:40.349Z · длительность 6.8s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9741.log` (sha256 0172a7efedacd9a0)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.69s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### MUT-006 — итог: 9.71 step_decoder.rs: is_duration_line accepts empty value
-- HEAD: `c221165`
-- blob: `adff9fd73c3de3647331f3ec12cd422046cf6ce9`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: ef812b8b2ca439e9f69e97c6e7ab8c3331364c5e3805643c33753330536e51e9 · sha256 до/после: ef812b8b2ca4 / ef812b8b2ca4)
-- Мутация: `if rest.is_empty() {` → `if false {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Прогоны: baseline RUN-9739 (exit 0) · mutant RUN-9740 (exit 101) · restored RUN-9741 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 2 failed)**
-
-### MUT-007 — 9.71 step_decoder.rs: is_duration_line without microsecond unit (начат)
-### RUN-9742 — MUT-007 baseline
-- Время: 2026-12-09T14:32:47.383Z · длительность 0.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9742.log` (sha256 1be6120a40fbfcdf)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### RUN-9743 — MUT-007 mutant
-- Время: 2026-12-09T14:32:47.973Z · длительность 6.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9743.log` (sha256 56b0237dfd092dd7)
-
-```text
-test duration971_cases_table ... FAILED
-thread 'duration971_cases_table' (8032) panicked at tests\duration971_test.rs:43:13:
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.47s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... FAILED
-test duration971_real_outputs ... ok
-failures:
----- duration971_cases_table stdout ----
-thread 'duration971_cases_table' (8032) panicked at tests\duration971_test.rs:43:13:
-assertion `left == right` failed: case dur_micros
-  left: Ok(MissingExitCode)
- right: Ok(ExitCode(0))
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    duration971_cases_table
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
-```
-
-### RUN-9744 — MUT-007 restored
-- Время: 2026-12-09T14:32:54.595Z · длительность 7.0s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9744.log` (sha256 e045a812f58bb213)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.89s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### MUT-007 — итог: 9.71 step_decoder.rs: is_duration_line without microsecond unit
-- HEAD: `c221165`
-- blob: `adff9fd73c3de3647331f3ec12cd422046cf6ce9`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: ef812b8b2ca439e9f69e97c6e7ab8c3331364c5e3805643c33753330536e51e9 · sha256 до/после: ef812b8b2ca4 / ef812b8b2ca4)
-- Мутация: `const DURATION_UNITS: [&str; 6] = ["h", "ms", "µs", "ns", "m", "s"];` → `const DURATION_UNITS: [&str; 5] = ["h", "ms", "ns", "m", "s"];`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Прогоны: baseline RUN-9742 (exit 0) · mutant RUN-9743 (exit 101) · restored RUN-9744 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 2 failed)**
-
-### MUT-008 — 9.71 step_decoder.rs: is_duration_line accepts trailing dot without fraction digits (начат)
-### RUN-9745 — MUT-008 baseline
-- Время: 2026-12-09T14:33:01.839Z · длительность 0.5s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9745.log` (sha256 68554df403dc29d2)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### RUN-9746 — MUT-008 mutant
-- Время: 2026-12-09T14:33:02.420Z · длительность 6.8s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9746.log` (sha256 1d8f095d1fac552e)
-
-```text
-test duration971_cases_table ... FAILED
-thread 'duration971_cases_table' (19220) panicked at tests\duration971_test.rs:46:13:
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.76s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... FAILED
-test duration971_real_outputs ... ok
-failures:
----- duration971_cases_table stdout ----
-thread 'duration971_cases_table' (19220) panicked at tests\duration971_test.rs:46:13:
-assertion `left == right` failed: case notdur_dot_no_frac
-  left: Ok(ExitCode(0))
- right: Ok(MissingExitCode)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    duration971_cases_table
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test duration971_test`
-```
-
-### RUN-9747 — MUT-008 restored
-- Время: 2026-12-09T14:33:09.329Z · длительность 6.8s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9747.log` (sha256 d5bcde7eb11d8e35)
-
-```text
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.77s
-     Running tests\duration971_test.rs (src-tauri\target\debug\deps\duration971_test-19499754f22b7ef7.exe)
-running 2 tests
-test duration971_cases_table ... ok
-test duration971_real_outputs ... ok
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-```
-
-### MUT-008 — итог: 9.71 step_decoder.rs: is_duration_line accepts trailing dot without fraction digits
-- HEAD: `c221165`
-- blob: `adff9fd73c3de3647331f3ec12cd422046cf6ce9`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: ef812b8b2ca439e9f69e97c6e7ab8c3331364c5e3805643c33753330536e51e9 · sha256 до/после: ef812b8b2ca4 / ef812b8b2ca4)
-- Мутация: `if frac_len == 0 {` → `if false {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test duration971_test`
-- Прогоны: baseline RUN-9745 (exit 0) · mutant RUN-9746 (exit 101) · restored RUN-9747 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 2 failed)**
-
-### RUN-9748 — capture UNIT_RESULTS.md
-- Время: 2026-12-09T14:33:33.466Z · длительность 134.6s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9758 — step 9.72 green npm test
+- Время: 2026-12-09T18:02:57.937Z · длительность 163.7s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9748.log` (sha256 613351790a2b10fa)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9758.log` (sha256 393a2000950bbcbf)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  307ms
  Test Files  298 passed (298)
       Tests  5107 passed (5107)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  11394ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1747ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  11526ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  11308ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6563ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3507ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3474ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1211ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  978ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3856ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3963ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4012ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  631ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  756ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  773ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  696ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  740ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  750ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  604ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  646ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  363ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  15470ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1816ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  17703ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  13152ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6858ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4296ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4417ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1371ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1490ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  5096ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4842ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5019ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  779ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  969ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  951ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  988ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1006ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  955ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  685ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  690ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  317ms
  Test Files  298 passed (298)
       Tests  5107 passed (5107)
-   Start at  15:33:34
-   Duration  133.65s (transform 14.11s, setup 0ms, collect 56.69s, tests 441.79s, environment 108.81s, prepare 45.75s)
+   Start at  19:02:58
+   Duration  162.60s (transform 15.42s, setup 0ms, collect 63.29s, tests 542.55s, environment 141.25s, prepare 50.30s)
 ```
 
-### RUN-9749 — capture RUST_RESULTS.md
-- Время: 2026-12-09T14:35:48.195Z · длительность 34.1s
-- HEAD: `c221165` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+### MUT-001 — step 9.72 mut1: no apply_edit_list call (начат)
+### RUN-9759 — MUT-001 baseline
+- Время: 2026-12-09T18:06:54.536Z · длительность 0.8s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9749.log` (sha256 b36692c62859cf06)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9759.log` (sha256 d9f2ac978b6e7e31)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+--- tail ---
+test s11_conflict_file_ignores_later_edits ... ok
+test s13_crlf_in_target_and_replacement_normalized ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test r_real_r5_counts_four_replacements ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_string_target_wins_over_list ... ok
+test s16_non_string_target_uses_list ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s17_failed_call_is_ignored ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s8_empty_target_is_conflict ... ok
+test r_real_content_equals_agent_read ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s5_multibyte_text ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+```
+
+### RUN-9760 — MUT-001 mutant
+- Время: 2026-12-09T18:06:55.476Z · длительность 13.8s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9760.log` (sha256 2ee9c5fdfa429ecc)
+
+```text
+test s10_overlapping_targets_record_later_list_edit ... FAILED
+test s12_successive_calls_chain ... FAILED
+test s11_conflict_file_ignores_later_edits ... FAILED
+test s13_crlf_in_target_and_replacement_normalized ... FAILED
+test s14_partial_then_single_edit_keeps_order ... FAILED
+test s14_unknown_file_gets_partial_patch_per_edit ... FAILED
+test s16_non_string_target_uses_list ... FAILED
+test s1_edits_match_original_text_not_sequential ... FAILED
+test s1_replacement_text_is_not_searched_again ... FAILED
+test s2_target_replaces_all_occurrences ... FAILED
+test s3_result_follows_file_order_not_list_order ... FAILED
+test s4_adjacent_targets_are_not_overlap ... FAILED
+test s5_multibyte_text ... FAILED
+test s6_replacement_may_be_empty_and_target_whole_file ... FAILED
+test s8_empty_target_is_conflict ... FAILED
+test s7_target_not_found_keeps_content_and_records_that_edit ... FAILED
+test s9_first_failing_edit_in_list_order_is_recorded ... FAILED
+test r_real_r2_line_count_matches_partial_read ... FAILED
+test r_real_content_equals_agent_read ... FAILED
+test r_real_cases_match_expected ... FAILED
+test r_real_r5_counts_four_replacements ... FAILED
+thread 's10_overlapping_targets_record_later_list_edit' (5864) panicked at tests\edits972_test.rs:175:5:
+thread 's12_successive_calls_chain' (7044) panicked at tests\edits972_test.rs:153:5:
+thread 's11_conflict_file_ignores_later_edits' (34476) panicked at tests\edits972_test.rs:382:5:
+thread 's13_crlf_in_target_and_replacement_normalized' (35880) panicked at tests\edits972_test.rs:153:5:
+thread 's14_partial_then_single_edit_keeps_order' (36508) panicked at tests\edits972_test.rs:486:5:
+thread 's14_unknown_file_gets_partial_patch_per_edit' (25168) panicked at tests\edits972_test.rs:137:5:
+thread 's16_non_string_target_uses_list' (30952) panicked at tests\edits972_test.rs:153:5:
+thread 's1_edits_match_original_text_not_sequential' (32044) panicked at tests\edits972_test.rs:153:5:
+thread 's1_replacement_text_is_not_searched_again' (30944) panicked at tests\edits972_test.rs:175:5:
+thread 's2_target_replaces_all_occurrences' (28708) panicked at tests\edits972_test.rs:153:5:
+thread 's3_result_follows_file_order_not_list_order' (20688) panicked at tests\edits972_test.rs:153:5:
+thread 's4_adjacent_targets_are_not_overlap' (22576) panicked at tests\edits972_test.rs:153:5:
+thread 's5_multibyte_text' (36512) panicked at tests\edits972_test.rs:153:5:
+thread 's6_replacement_may_be_empty_and_target_whole_file' (36516) panicked at tests\edits972_test.rs:153:5:
+thread 's8_empty_target_is_conflict' (23652) panicked at tests\edits972_test.rs:175:5:
+thread 's7_target_not_found_keeps_content_and_records_that_edit' (31944) panicked at tests\edits972_test.rs:175:5:
+thread 's9_first_failing_edit_in_list_order_is_recorded' (34240) panicked at tests\edits972_test.rs:175:5:
+thread 'r_real_r2_line_count_matches_partial_read' (34792) panicked at tests\edits972_test.rs:700:5:
+thread 'r_real_content_equals_agent_read' (29300) panicked at tests\edits972_test.rs:676:13:
+thread 'r_real_cases_match_expected' (36724) panicked at tests\edits972_test.rs:654:9:
+thread 'r_real_r5_counts_four_replacements' (35768) panicked at tests\edits972_test.rs:742:13:
+test result: FAILED. 5 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+--- tail ---
+    r_real_cases_match_expected
+    r_real_content_equals_agent_read
+    r_real_r2_line_count_matches_partial_read
+    r_real_r5_counts_four_replacements
+    s10_overlapping_targets_record_later_list_edit
+    s11_conflict_file_ignores_later_edits
+    s12_successive_calls_chain
+    s13_crlf_in_target_and_replacement_normalized
+    s14_partial_then_single_edit_keeps_order
+    s14_unknown_file_gets_partial_patch_per_edit
+    s16_non_string_target_uses_list
+    s1_edits_match_original_text_not_sequential
+    s1_replacement_text_is_not_searched_again
+    s2_target_replaces_all_occurrences
+    s3_result_follows_file_order_not_list_order
+    s4_adjacent_targets_are_not_overlap
+    s5_multibyte_text
+    s6_replacement_may_be_empty_and_target_whole_file
+    s7_target_not_found_keeps_content_and_records_that_edit
+    s8_empty_target_is_conflict
+    s9_first_failing_edit_in_list_order_is_recorded
+test result: FAILED. 5 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
+```
+
+### RUN-9761 — MUT-001 restored
+- Время: 2026-12-09T18:07:09.329Z · длительность 10.7s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9761.log` (sha256 4e216cc27af57dce)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s12_successive_calls_chain ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s5_multibyte_text ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-001 — итог: step 9.72 mut1: no apply_edit_list call
+- HEAD: `b4eaafa`
+- blob: `53cd1c5bc98ab3862a6ab754556b337834ce0b15`
+- Файл: `src-tauri/src/analysis/timetravel.rs` (sha256: 4f6f0d36f68390f666418616d6c93c74f3d3c7cba853e70be1fbb512485a7e4d · sha256 до/после: 4f6f0d36f683 / 4f6f0d36f683)
+- Мутация: `apply_edit_list(files, op, raw_path, items);` → `let _ = (files, op, raw_path, items);`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Прогоны: baseline RUN-9759 (exit 0) · mutant RUN-9760 (exit 101) · restored RUN-9761 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 21 из 26 failed)**
+
+### MUT-002 — step 9.72 mut2: only first occurrence via take(1) (начат)
+### RUN-9762 — MUT-002 baseline
+- Время: 2026-12-09T18:07:20.275Z · длительность 0.7s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9762.log` (sha256 fb8c4c4118df17d0)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+test s12_successive_calls_chain ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test r_real_r5_counts_four_replacements ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s17_failed_call_is_ignored ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test s16_string_target_wins_over_list ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s5_multibyte_text ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-9763 — MUT-002 mutant
+- Время: 2026-12-09T18:07:21.129Z · длительность 8.1s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9763.log` (sha256 12b4cd2ba7e8ff53)
+
+```text
+test s2_target_replaces_all_occurrences ... FAILED
+test s5_multibyte_text ... FAILED
+test r_real_r5_counts_four_replacements ... FAILED
+test r_real_cases_match_expected ... FAILED
+thread 's2_target_replaces_all_occurrences' (1584) panicked at tests\edits972_test.rs:153:5:
+thread 's5_multibyte_text' (15248) panicked at tests\edits972_test.rs:153:5:
+thread 'r_real_r5_counts_four_replacements' (6832) panicked at tests\edits972_test.rs:742:13:
+thread 'r_real_cases_match_expected' (27716) panicked at tests\edits972_test.rs:654:9:
+  left: {"f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt": FileSnapshot { path: "f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt", completeness: Full, content: Some("package de.spesen.app\n\nimport android.app.Application\nimport androidx.lifecycle.ViewModelProvider\nimport androidx.lifecycle.ViewModelStore\nimport androidx.test.core.app.ApplicationProvider\nimport de.spesen.app.data.CityPrefsRepository\nimport de.spesen.app.data.SettingsRepository\nimport de.spesen.app.data.db.SpesenDatabase\nimport de.spesen.app.ui.theme.DayRowKind\nimport de.spesen.core.model.DayEntry\nimport de.spesen.core.model.DriverProfile\nimport de.spesen.core.pairing.PairingPayload\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.runBlocking\nimport kotlinx.coroutines.withContext\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertNotSame\nimport org.junit.Assert.assertNull\nimport org.junit.Assert.assertSame\nimport org.junit.Assert.assertTrue\nimport org.junit.BeforeClass\nimport org.junit.Test\nimport org.junit.runner.RunWith\nimport org.robolectric.Robolectric\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.robolectric.annotation.ConscryptMode\nimport org.robolectric.annotation.GraphicsMode\nimport org.robolectric.shadows.ShadowLooper\nimport java.security.Security\nimport java.util.Locale\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35], qualifiers = \"w360dp-h640dp\")\n@GraphicsMode(GraphicsMode.Mode.NATIVE)\n@ConscryptMode(ConscryptMode.Mode.OFF)\nclass MainActivityLifecycleAndContainerTest {\n\n    companion object {\n        @JvmStatic\n        @BeforeClass\n        fun removeRobolectricConscryptIfPresent() {\n            Security.removeProvider(\"Conscrypt\")\n        }\n    }\n\n    private fun waitUntil(timeoutMs: Long = 5_000, condition: () -> Boolean) {\n        val deadline = System.currentTimeMillis() + timeoutMs\n        while (!condition()) {\n            if (System.currentTimeMillis() >= deadline) {\n                throw AssertionError(\"Условие не выполнилось за ${timeoutMs} мс\")\n            }\n            ShadowLooper.runUiThreadTasksIncludingDelayedTasks()\n            Thread.sleep(20)\n        }\n    }\n\n    private fun samplePairing(pcId: String, pcName: String): PairingPayload = PairingPayload(\n        v = 1,\n        pcId = pcId,\n        pcName = pcName,\n        token = \"token-$pcId\",\n        certFp = \"AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99\",\n        port = 8443,\n    )\n\n    private fun isoDateForDay(year: Int, month: Int, day: Int): String =\n        \"%04d-%02d-%02d\".format(Locale.ROOT, year, month, day)\n\n    @Test\n    fun `recreating MainActivity in same process reuses database and DataStore and keeps ViewModels working`() {\n        val controller1 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity1 = controller1.get()\n        val container1 = ViewModelProvider(\n            activity1,\n            ViewModelProvider.AndroidViewModelFactory(activity1.application),\n        )[MainActivityContainer::class.java]\n\n        val initialCalendar = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialCalendar.year, initialCalendar.month, 2)\n        val profile = DriverProfile(firstName = \"Max\", lastName = \"Mustermann\")\n        val dayEntry = DayEntry(\n            date = day2Iso,\n            departure = \"07:00\",\n            arrival = \"16:30\",\n            truckNumber = \"421\",\n            location = \"OrtJ\",\n            cities = \"Frankfurt am Main\",\n        )\n        val pairing = samplePairing(pcId = \"pc-lifecycle-1\", pcName = \"Office PC\")\n\n        runBlocking {\n            container1.spesenRepository.saveProfile(profile)\n            container1.spesenRepository.upsertDay(dayEntry)\n            container1.settingsRepository.savePairing(pairing)\n            container1.settingsRepository.saveManualIp(\"192.168.1.55:8443\")\n            assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Frankfurt am Main\"))\n        }\n\n        waitUntil {\n            val s = container1.settingsViewModel.uiState.value\n            val c = container1.calendarViewModel.uiState.value\n            s.pairing == pairing &&\n                \"Frankfurt am Main\" in s.compoundCities &&\n                c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n        }\n\n        controller1.pause().stop().destroy()\n\n        val controller2 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity2 = controller2.get()\n        val container2 = ViewModelProvider(\n            activity2,\n            ViewModelProvider.AndroidViewModelFactory(activity2.application),\n        )[MainActivityContainer::class.java]\n\n        try {\n            assertNotSame(container1, container2)\n            assertSame(container1.database, container2.database)\n            assertSame(\n                SettingsRepository.createDataStore(activity1.application),\n                SettingsRepository.createDataStore(activity2.application),\n            )\n            assertSame(\n                CityPrefsRepository.createDataStore(activity1.application),\n                CityPrefsRepository.createDataStore(activity2.application),\n            )\n\n            runBlocking {\n                assertEquals(profile, container2.spesenRepository.getProfile())\n                assertEquals(dayEntry, container2.spesenRepository.getDay(day2Iso))\n                assertEquals(pairing, container2.settingsRepository.getPairing())\n                assertEquals(\"192.168.1.55:8443\", container2.settingsRepository.getManualIp())\n                assertTrue(\"Frankfurt am Main\" in container2.cityPrefsRepository.getCompoundCities())\n            }\n\n            waitUntil {\n                val s = container2.settingsViewModel.uiState.value\n                val c = container2.calendarViewModel.uiState.value\n                s.firstName == \"Max\" &&\n                    s.lastName == \"Mustermann\" &&\n                    s.manualIp == \"192.168.1.55:8443\" &&\n                    s.pairing == pairing &&\n                    \"Frankfurt am Main\" in s.compoundCities &&\n                    c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container2.editorViewModel.openDay(day2Iso)\n            waitUntil { container2.editorViewModel.uiState.value.isOpen }\n            val editorState = container2.editorViewModel.uiState.value\n            assertEquals(\"Frankfurt am Main\", editorState.cities)\n            assertEquals(listOf(\"Frankfurt am Main\"), editorState.activeRouteCities)\n        } finally {\n            controller2.pause().stop().destroy()\n            container2.database.close()\n        }\n    }\n\n    @Test\n    fun `SpesenDatabase create factory returns independent instances supporting close and reopen`() = runBlocking {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n\n        val db1 = SpesenDatabase.create(app)\n        val db2 = SpesenDatabase.create(app)\n        assertNotSame(db1, db2)\n\n        val profile = DriverProfile(firstName = \"Erika\", lastName = \"Musterfrau\")\n        try {\n            withContext(Dispatchers.IO) {\n                db1.driverProfileDao().upsert(\n                    de.spesen.app.data.db.DriverProfileEntity(\n                        firstName = profile.firstName,\n                        lastName = profile.lastName,\n                    ),\n                )\n            }\n        } finally {\n            db1.close()\n            db2.close()\n        }\n\n        val db3 = SpesenDatabase.create(app)\n        try {\n            val loaded = withContext(Dispatchers.IO) {\n                db3.driverProfileDao().get()?.let { DriverProfile(it.firstName, it.lastName) }\n            }\n            assertEquals(profile, loaded)\n        } finally {\n            db3.close()\n            app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n        }\n    }\n\n    @Test\n    fun `clearing MainActivityContainer cancels child ViewModel coroutines for Settings Calendar and Editor`() {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        val store1 = ViewModelStore()\n        val store2 = ViewModelStore()\n\n        val container1 = ViewModelProvider(\n            store1,\n            ViewModelProvider.AndroidViewModelFactory(app),\n        )[MainActivityContainer::class.java]\n\n        val initialYm = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialYm.year, initialYm.month, 2)\n        val day5Iso = isoDateForDay(initialYm.year, initialYm.month, 5)\n\n        var container2: MainActivityContainer? = null\n        try {\n            runBlocking {\n                container1.settingsRepository.clearPairing()\n                assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Bad Kreuznach\"))\n                container1.spesenRepository.upsertDay(\n                    DayEntry(day2Iso, \"07:00\", \"16:00\", \"401\", \"OrtJ\", \"OrtC\"),\n                )\n            }\n            waitUntil {\n                container1.settingsViewModel.uiState.value.pairing == null &&\n                    \"Bad Kreuznach\" in container1.settingsViewModel.uiState.value.compoundCities &&\n                    container1.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container1.editorViewModel.openDay(day2Iso)\n            waitUntil { container1.editorViewModel.uiState.value.isOpen }\n            container1.editorViewModel.dismiss()\n            waitUntil { !container1.editorViewModel.uiState.value.isOpen }\n\n            store1.clear()\n\n            val c2 = ViewModelProvider(\n                store2,\n                ViewModelProvider.AndroidViewModelFactory.getInstance(app),\n            )[MainActivityContainer::class.java]\n            container2 = c2\n\n            // 1. SettingsViewModel: после clear() не реагирует на изменения settingsRepository и cityPrefsRepository\n            val newPairing = samplePairing(pcId = \"pc-after-clear\", pcName = \"Cleared PC\")\n            runBlocking {\n                c2.settingsRepository.savePairing(newPairing)\n                assertTrue(c2.cityPrefsRepository.addCompoundCity(\"Bad Homburg\"))\n            }\n            waitUntil {\n                val s2 = c2.settingsViewModel.uiState.value\n                s2.pairing == newPairing && \"Bad Homburg\" in s2.compoundCities\n            }\n            Thread.sleep(100)\n            val s1After = container1.settingsViewModel.uiState.value\n            assertNull(s1After.pairing)\n            assertFalse(\"Bad Homburg\" in s1After.compoundCities)\n\n            // 2. CalendarViewModel: после clear() не реагирует на изменения spesenRepository\n            runBlocking {\n                c2.spesenRepository.upsertDay(\n                    DayEntry(day5Iso, \"08:00\", \"17:00\", \"402\", \"Bonn\", \"Aachen\"),\n                )\n            }\n            waitUntil {\n                c2.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day5Iso }?.kind == DayRowKind.WORK\n            }\n            Thread.sleep(100)\n            val c1Day5 = container1.calendarViewModel.uiState.value.days.first { it.isoDate == day5Iso }\n            assertNotEquals(DayRowKind.WORK, c1Day5.kind)\n\n            // 3. EditorViewModel: после clear() openDay(...) не открывает редактор\n            container1.editorViewModel.openDay(day2Iso)\n            c2.editorViewModel.openDay(day2Iso)\n            waitUntil { c2.editorViewModel.uiState.value.isOpen }\n            Thread.sleep(100)\n            assertFalse(container1.editorViewModel.uiState.value.isOpen)\n        } finally {\n            store1.clear()\n            store2.clear()\n            container2?.database?.close() ?: container1.database.close()\n        }\n    }\n}\n"), partial_patches: [], conflicts: [], deleted: false }}
+ right: {"f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt": FileSnapshot { path: "f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt", completeness: Full, content: Some("package de.spesen.app\n\nimport android.app.Application\nimport androidx.lifecycle.ViewModelProvider\nimport androidx.lifecycle.ViewModelStore\nimport androidx.test.core.app.ApplicationProvider\nimport de.spesen.app.data.CityPrefsRepository\nimport de.spesen.app.data.SettingsRepository\nimport de.spesen.app.data.db.SpesenDatabase\nimport de.spesen.app.ui.theme.DayRowKind\nimport de.spesen.core.model.DayEntry\nimport de.spesen.core.model.DriverProfile\nimport de.spesen.core.pairing.PairingPayload\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.runBlocking\nimport kotlinx.coroutines.withContext\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertNotSame\nimport org.junit.Assert.assertNull\nimport org.junit.Assert.assertSame\nimport org.junit.Assert.assertTrue\nimport org.junit.BeforeClass\nimport org.junit.Test\nimport org.junit.runner.RunWith\nimport org.robolectric.Robolectric\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.robolectric.annotation.ConscryptMode\nimport org.robolectric.annotation.GraphicsMode\nimport org.robolectric.shadows.ShadowLooper\nimport java.security.Security\nimport java.util.Locale\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35], qualifiers = \"w360dp-h640dp\")\n@GraphicsMode(GraphicsMode.Mode.NATIVE)\n@ConscryptMode(ConscryptMode.Mode.OFF)\nclass MainActivityLifecycleAndContainerTest {\n\n    companion object {\n        @JvmStatic\n        @BeforeClass\n        fun removeRobolectricConscryptIfPresent() {\n            Security.removeProvider(\"Conscrypt\")\n        }\n    }\n\n    private fun waitUntil(timeoutMs: Long = 5_000, condition: () -> Boolean) {\n        val deadline = System.currentTimeMillis() + timeoutMs\n        while (!condition()) {\n            if (System.currentTimeMillis() >= deadline) {\n                throw AssertionError(\"Условие не выполнилось за ${timeoutMs} мс\")\n            }\n            ShadowLooper.runUiThreadTasksIncludingDelayedTasks()\n            Thread.sleep(20)\n        }\n    }\n\n    private fun samplePairing(pcId: String, pcName: String): PairingPayload = PairingPayload(\n        v = 1,\n        pcId = pcId,\n        pcName = pcName,\n        token = \"token-$pcId\",\n        certFp = \"AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99\",\n        port = 8443,\n    )\n\n    private fun isoDateForDay(year: Int, month: Int, day: Int): String =\n        \"%04d-%02d-%02d\".format(Locale.ROOT, year, month, day)\n\n    @Test\n    fun `recreating MainActivity in same process reuses database and DataStore and keeps ViewModels working`() {\n        val controller1 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity1 = controller1.get()\n        val container1 = ViewModelProvider(\n            activity1,\n            ViewModelProvider.AndroidViewModelFactory(activity1.application),\n        )[MainActivityContainer::class.java]\n\n        val initialCalendar = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialCalendar.year, initialCalendar.month, 2)\n        val profile = DriverProfile(firstName = \"Max\", lastName = \"Mustermann\")\n        val dayEntry = DayEntry(\n            date = day2Iso,\n            departure = \"07:00\",\n            arrival = \"16:30\",\n            truckNumber = \"421\",\n            location = \"OrtJ\",\n            cities = \"Frankfurt am Main\",\n        )\n        val pairing = samplePairing(pcId = \"pc-lifecycle-1\", pcName = \"Office PC\")\n\n        runBlocking {\n            container1.spesenRepository.saveProfile(profile)\n            container1.spesenRepository.upsertDay(dayEntry)\n            container1.settingsRepository.savePairing(pairing)\n            container1.settingsRepository.saveManualIp(\"192.168.1.55:8443\")\n            assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Frankfurt am Main\"))\n        }\n\n        waitUntil {\n            val s = container1.settingsViewModel.uiState.value\n            val c = container1.calendarViewModel.uiState.value\n            s.pairing == pairing &&\n                \"Frankfurt am Main\" in s.compoundCities &&\n                c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n        }\n\n        controller1.pause().stop().destroy()\n\n        val controller2 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity2 = controller2.get()\n        val container2 = ViewModelProvider(\n            activity2,\n            ViewModelProvider.AndroidViewModelFactory(activity2.application),\n        )[MainActivityContainer::class.java]\n\n        try {\n            assertNotSame(container1, container2)\n            assertSame(container1.database, container2.database)\n            assertSame(\n                SettingsRepository.createDataStore(activity1.application),\n                SettingsRepository.createDataStore(activity2.application),\n            )\n            assertSame(\n                CityPrefsRepository.createDataStore(activity1.application),\n                CityPrefsRepository.createDataStore(activity2.application),\n            )\n\n            runBlocking {\n                assertEquals(profile, container2.spesenRepository.getProfile())\n                assertEquals(dayEntry, container2.spesenRepository.getDay(day2Iso))\n                assertEquals(pairing, container2.settingsRepository.getPairing())\n                assertEquals(\"192.168.1.55:8443\", container2.settingsRepository.getManualIp())\n                assertTrue(\"Frankfurt am Main\" in container2.cityPrefsRepository.getCompoundCities())\n            }\n\n            waitUntil {\n                val s = container2.settingsViewModel.uiState.value\n                val c = container2.calendarViewModel.uiState.value\n                s.firstName == \"Max\" &&\n                    s.lastName == \"Mustermann\" &&\n                    s.manualIp == \"192.168.1.55:8443\" &&\n                    s.pairing == pairing &&\n                    \"Frankfurt am Main\" in s.compoundCities &&\n                    c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container2.editorViewModel.openDay(day2Iso)\n            waitUntil { container2.editorViewModel.uiState.value.isOpen }\n            val editorState = container2.editorViewModel.uiState.value\n            assertEquals(\"Frankfurt am Main\", editorState.cities)\n            assertEquals(listOf(\"Frankfurt am Main\"), editorState.activeRouteCities)\n        } finally {\n            controller2.pause().stop().destroy()\n            container2.database.close()\n        }\n    }\n\n    @Test\n    fun `SpesenDatabase create factory returns independent instances supporting close and reopen`() = runBlocking {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n\n        val db1 = SpesenDatabase.create(app)\n        val db2 = SpesenDatabase.create(app)\n        assertNotSame(db1, db2)\n\n        val profile = DriverProfile(firstName = \"Erika\", lastName = \"Musterfrau\")\n        try {\n            withContext(Dispatchers.IO) {\n                db1.driverProfileDao().upsert(\n                    de.spesen.app.data.db.DriverProfileEntity(\n                        firstName = profile.firstName,\n                        lastName = profile.lastName,\n                    ),\n                )\n            }\n        } finally {\n            db1.close()\n            db2.close()\n        }\n\n        val db3 = SpesenDatabase.create(app)\n        try {\n            val loaded = withContext(Dispatchers.IO) {\n                db3.driverProfileDao().get()?.let { DriverProfile(it.firstName, it.lastName) }\n            }\n            assertEquals(profile, loaded)\n        } finally {\n            db3.close()\n            app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n        }\n    }\n\n    @Test\n    fun `clearing MainActivityContainer cancels child ViewModel coroutines for Settings Calendar and Editor`() {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        val store1 = ViewModelStore()\n        val store2 = ViewModelStore()\n\n        val container1 = ViewModelProvider(\n            store1,\n            ViewModelProvider.AndroidViewModelFactory(app),\n        )[MainActivityContainer::class.java]\n\n        val initialYm = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialYm.year, initialYm.month, 2)\n        val day5Iso = isoDateForDay(initialYm.year, initialYm.month, 5)\n\n        var container2: MainActivityContainer? = null\n        try {\n            runBlocking {\n                container1.settingsRepository.clearPairing()\n                assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Bad Kreuznach\"))\n                container1.spesenRepository.upsertDay(\n                    DayEntry(day2Iso, \"07:00\", \"16:00\", \"401\", \"OrtJ\", \"OrtC\"),\n                )\n            }\n            waitUntil {\n                container1.settingsViewModel.uiState.value.pairing == null &&\n                    \"Bad Kreuznach\" in container1.settingsViewModel.uiState.value.compoundCities &&\n                    container1.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container1.editorViewModel.openDay(day2Iso)\n            waitUntil { container1.editorViewModel.uiState.value.isOpen }\n            container1.editorViewModel.dismiss()\n            waitUntil { !container1.editorViewModel.uiState.value.isOpen }\n\n            store1.clear()\n\n            val c2 = ViewModelProvider(\n                store2,\n                ViewModelProvider.AndroidViewModelFactory(app),\n            )[MainActivityContainer::class.java]\n            container2 = c2\n\n            // 1. SettingsViewModel: после clear() не реагирует на изменения settingsRepository и cityPrefsRepository\n            val newPairing = samplePairing(pcId = \"pc-after-clear\", pcName = \"Cleared PC\")\n            runBlocking {\n                c2.settingsRepository.savePairing(newPairing)\n                assertTrue(c2.cityPrefsRepository.addCompoundCity(\"Bad Homburg\"))\n            }\n            waitUntil {\n                val s2 = c2.settingsViewModel.uiState.value\n                s2.pairing == newPairing && \"Bad Homburg\" in s2.compoundCities\n            }\n            Thread.sleep(100)\n            val s1After = container1.settingsViewModel.uiState.value\n            assertNull(s1After.pairing)\n            assertFalse(\"Bad Homburg\" in s1After.compoundCities)\n\n            // 2. CalendarViewModel: после clear() не реагирует на изменения spesenRepository\n            runBlocking {\n                c2.spesenRepository.upsertDay(\n                    DayEntry(day5Iso, \"08:00\", \"17:00\", \"402\", \"Bonn\", \"Aachen\"),\n                )\n            }\n            waitUntil {\n                c2.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day5Iso }?.kind == DayRowKind.WORK\n            }\n            Thread.sleep(100)\n            val c1Day5 = container1.calendarViewModel.uiState.value.days.first { it.isoDate == day5Iso }\n            assertNotEquals(DayRowKind.WORK, c1Day5.kind)\n\n            // 3. EditorViewModel: после clear() openDay(...) не открывает редактор\n            container1.editorViewModel.openDay(day2Iso)\n            c2.editorViewModel.openDay(day2Iso)\n            waitUntil { c2.editorViewModel.uiState.value.isOpen }\n            Thread.sleep(100)\n            assertFalse(container1.editorViewModel.uiState.value.isOpen)\n        } finally {\n            store1.clear()\n            store2.clear()\n            container2?.database?.close() ?: container1.database.close()\n        }\n    }\n}\n"), partial_patches: [], conflicts: [], deleted: false }}
+test result: FAILED. 22 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+--- tail ---
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- s5_multibyte_text stdout ----
+thread 's5_multibyte_text' (15248) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s5: content
+  left: Some("äoüö — ss\n")
+ right: Some("äoüo — ss\n")
+---- r_real_r5_counts_four_replacements stdout ----
+thread 'r_real_r5_counts_four_replacements' (6832) panicked at tests\edits972_test.rs:742:13:
+assertion `left == right` failed: target left in file: "            ViewModelProvider.AndroidViewModelFactory.getInstance(app),"
+  left: 1
+ right: 0
+---- r_real_cases_match_expected stdout ----
+thread 'r_real_cases_match_expected' (27716) panicked at tests\edits972_test.rs:654:9:
+assertion `left == right` failed: R5_one_target_two_places
+  left: {"f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt": FileSnapshot { path: "f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt", completeness: Full, content: Some("package de.spesen.app\n\nimport android.app.Application\nimport androidx.lifecycle.ViewModelProvider\nimport androidx.lifecycle.ViewModelStore\nimport androidx.test.core.app.ApplicationProvider\nimport de.spesen.app.data.CityPrefsRepository\nimport de.spesen.app.data.SettingsRepository\nimport de.spesen.app.data.db.SpesenDatabase\nimport de.spesen.app.ui.theme.DayRowKind\nimport de.spesen.core.model.DayEntry\nimport de.spesen.core.model.DriverProfile\nimport de.spesen.core.pairing.PairingPayload\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.runBlocking\nimport kotlinx.coroutines.withContext\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertNotSame\nimport org.junit.Assert.assertNull\nimport org.junit.Assert.assertSame\nimport org.junit.Assert.assertTrue\nimport org.junit.BeforeClass\nimport org.junit.Test\nimport org.junit.runner.RunWith\nimport org.robolectric.Robolectric\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.robolectric.annotation.ConscryptMode\nimport org.robolectric.annotation.GraphicsMode\nimport org.robolectric.shadows.ShadowLooper\nimport java.security.Security\nimport java.util.Locale\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35], qualifiers = \"w360dp-h640dp\")\n@GraphicsMode(GraphicsMode.Mode.NATIVE)\n@ConscryptMode(ConscryptMode.Mode.OFF)\nclass MainActivityLifecycleAndContainerTest {\n\n    companion object {\n        @JvmStatic\n        @BeforeClass\n        fun removeRobolectricConscryptIfPresent() {\n            Security.removeProvider(\"Conscrypt\")\n        }\n    }\n\n    private fun waitUntil(timeoutMs: Long = 5_000, condition: () -> Boolean) {\n        val deadline = System.currentTimeMillis() + timeoutMs\n        while (!condition()) {\n            if (System.currentTimeMillis() >= deadline) {\n                throw AssertionError(\"Условие не выполнилось за ${timeoutMs} мс\")\n            }\n            ShadowLooper.runUiThreadTasksIncludingDelayedTasks()\n            Thread.sleep(20)\n        }\n    }\n\n    private fun samplePairing(pcId: String, pcName: String): PairingPayload = PairingPayload(\n        v = 1,\n        pcId = pcId,\n        pcName = pcName,\n        token = \"token-$pcId\",\n        certFp = \"AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99\",\n        port = 8443,\n    )\n\n    private fun isoDateForDay(year: Int, month: Int, day: Int): String =\n        \"%04d-%02d-%02d\".format(Locale.ROOT, year, month, day)\n\n    @Test\n    fun `recreating MainActivity in same process reuses database and DataStore and keeps ViewModels working`() {\n        val controller1 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity1 = controller1.get()\n        val container1 = ViewModelProvider(\n            activity1,\n            ViewModelProvider.AndroidViewModelFactory(activity1.application),\n        )[MainActivityContainer::class.java]\n\n        val initialCalendar = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialCalendar.year, initialCalendar.month, 2)\n        val profile = DriverProfile(firstName = \"Max\", lastName = \"Mustermann\")\n        val dayEntry = DayEntry(\n            date = day2Iso,\n            departure = \"07:00\",\n            arrival = \"16:30\",\n            truckNumber = \"421\",\n            location = \"OrtJ\",\n            cities = \"Frankfurt am Main\",\n        )\n        val pairing = samplePairing(pcId = \"pc-lifecycle-1\", pcName = \"Office PC\")\n\n        runBlocking {\n            container1.spesenRepository.saveProfile(profile)\n            container1.spesenRepository.upsertDay(dayEntry)\n            container1.settingsRepository.savePairing(pairing)\n            container1.settingsRepository.saveManualIp(\"192.168.1.55:8443\")\n            assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Frankfurt am Main\"))\n        }\n\n        waitUntil {\n            val s = container1.settingsViewModel.uiState.value\n            val c = container1.calendarViewModel.uiState.value\n            s.pairing == pairing &&\n                \"Frankfurt am Main\" in s.compoundCities &&\n                c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n        }\n\n        controller1.pause().stop().destroy()\n\n        val controller2 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity2 = controller2.get()\n        val container2 = ViewModelProvider(\n            activity2,\n            ViewModelProvider.AndroidViewModelFactory(activity2.application),\n        )[MainActivityContainer::class.java]\n\n        try {\n            assertNotSame(container1, container2)\n            assertSame(container1.database, container2.database)\n            assertSame(\n                SettingsRepository.createDataStore(activity1.application),\n                SettingsRepository.createDataStore(activity2.application),\n            )\n            assertSame(\n                CityPrefsRepository.createDataStore(activity1.application),\n                CityPrefsRepository.createDataStore(activity2.application),\n            )\n\n            runBlocking {\n                assertEquals(profile, container2.spesenRepository.getProfile())\n                assertEquals(dayEntry, container2.spesenRepository.getDay(day2Iso))\n                assertEquals(pairing, container2.settingsRepository.getPairing())\n                assertEquals(\"192.168.1.55:8443\", container2.settingsRepository.getManualIp())\n                assertTrue(\"Frankfurt am Main\" in container2.cityPrefsRepository.getCompoundCities())\n            }\n\n            waitUntil {\n                val s = container2.settingsViewModel.uiState.value\n                val c = container2.calendarViewModel.uiState.value\n                s.firstName == \"Max\" &&\n                    s.lastName == \"Mustermann\" &&\n                    s.manualIp == \"192.168.1.55:8443\" &&\n                    s.pairing == pairing &&\n                    \"Frankfurt am Main\" in s.compoundCities &&\n                    c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container2.editorViewModel.openDay(day2Iso)\n            waitUntil { container2.editorViewModel.uiState.value.isOpen }\n            val editorState = container2.editorViewModel.uiState.value\n            assertEquals(\"Frankfurt am Main\", editorState.cities)\n            assertEquals(listOf(\"Frankfurt am Main\"), editorState.activeRouteCities)\n        } finally {\n            controller2.pause().stop().destroy()\n            container2.database.close()\n        }\n    }\n\n    @Test\n    fun `SpesenDatabase create factory returns independent instances supporting close and reopen`() = runBlocking {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n\n        val db1 = SpesenDatabase.create(app)\n        val db2 = SpesenDatabase.create(app)\n        assertNotSame(db1, db2)\n\n        val profile = DriverProfile(firstName = \"Erika\", lastName = \"Musterfrau\")\n        try {\n            withContext(Dispatchers.IO) {\n                db1.driverProfileDao().upsert(\n                    de.spesen.app.data.db.DriverProfileEntity(\n                        firstName = profile.firstName,\n                        lastName = profile.lastName,\n                    ),\n                )\n            }\n        } finally {\n            db1.close()\n            db2.close()\n        }\n\n        val db3 = SpesenDatabase.create(app)\n        try {\n            val loaded = withContext(Dispatchers.IO) {\n                db3.driverProfileDao().get()?.let { DriverProfile(it.firstName, it.lastName) }\n            }\n            assertEquals(profile, loaded)\n        } finally {\n            db3.close()\n            app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n        }\n    }\n\n    @Test\n    fun `clearing MainActivityContainer cancels child ViewModel coroutines for Settings Calendar and Editor`() {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        val store1 = ViewModelStore()\n        val store2 = ViewModelStore()\n\n        val container1 = ViewModelProvider(\n            store1,\n            ViewModelProvider.AndroidViewModelFactory(app),\n        )[MainActivityContainer::class.java]\n\n        val initialYm = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialYm.year, initialYm.month, 2)\n        val day5Iso = isoDateForDay(initialYm.year, initialYm.month, 5)\n\n        var container2: MainActivityContainer? = null\n        try {\n            runBlocking {\n                container1.settingsRepository.clearPairing()\n                assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Bad Kreuznach\"))\n                container1.spesenRepository.upsertDay(\n                    DayEntry(day2Iso, \"07:00\", \"16:00\", \"401\", \"OrtJ\", \"OrtC\"),\n                )\n            }\n            waitUntil {\n                container1.settingsViewModel.uiState.value.pairing == null &&\n                    \"Bad Kreuznach\" in container1.settingsViewModel.uiState.value.compoundCities &&\n                    container1.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container1.editorViewModel.openDay(day2Iso)\n            waitUntil { container1.editorViewModel.uiState.value.isOpen }\n            container1.editorViewModel.dismiss()\n            waitUntil { !container1.editorViewModel.uiState.value.isOpen }\n\n            store1.clear()\n\n            val c2 = ViewModelProvider(\n                store2,\n                ViewModelProvider.AndroidViewModelFactory.getInstance(app),\n            )[MainActivityContainer::class.java]\n            container2 = c2\n\n            // 1. SettingsViewModel: после clear() не реагирует на изменения settingsRepository и cityPrefsRepository\n            val newPairing = samplePairing(pcId = \"pc-after-clear\", pcName = \"Cleared PC\")\n            runBlocking {\n                c2.settingsRepository.savePairing(newPairing)\n                assertTrue(c2.cityPrefsRepository.addCompoundCity(\"Bad Homburg\"))\n            }\n            waitUntil {\n                val s2 = c2.settingsViewModel.uiState.value\n                s2.pairing == newPairing && \"Bad Homburg\" in s2.compoundCities\n            }\n            Thread.sleep(100)\n            val s1After = container1.settingsViewModel.uiState.value\n            assertNull(s1After.pairing)\n            assertFalse(\"Bad Homburg\" in s1After.compoundCities)\n\n            // 2. CalendarViewModel: после clear() не реагирует на изменения spesenRepository\n            runBlocking {\n                c2.spesenRepository.upsertDay(\n                    DayEntry(day5Iso, \"08:00\", \"17:00\", \"402\", \"Bonn\", \"Aachen\"),\n                )\n            }\n            waitUntil {\n                c2.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day5Iso }?.kind == DayRowKind.WORK\n            }\n            Thread.sleep(100)\n            val c1Day5 = container1.calendarViewModel.uiState.value.days.first { it.isoDate == day5Iso }\n            assertNotEquals(DayRowKind.WORK, c1Day5.kind)\n\n            // 3. EditorViewModel: после clear() openDay(...) не открывает редактор\n            container1.editorViewModel.openDay(day2Iso)\n            c2.editorViewModel.openDay(day2Iso)\n            waitUntil { c2.editorViewModel.uiState.value.isOpen }\n            Thread.sleep(100)\n            assertFalse(container1.editorViewModel.uiState.value.isOpen)\n        } finally {\n            store1.clear()\n            store2.clear()\n            container2?.database?.close() ?: container1.database.close()\n        }\n    }\n}\n"), partial_patches: [], conflicts: [], deleted: false }}
+ right: {"f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt": FileSnapshot { path: "f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/mainactivitylifecycleandcontainertest.kt", completeness: Full, content: Some("package de.spesen.app\n\nimport android.app.Application\nimport androidx.lifecycle.ViewModelProvider\nimport androidx.lifecycle.ViewModelStore\nimport androidx.test.core.app.ApplicationProvider\nimport de.spesen.app.data.CityPrefsRepository\nimport de.spesen.app.data.SettingsRepository\nimport de.spesen.app.data.db.SpesenDatabase\nimport de.spesen.app.ui.theme.DayRowKind\nimport de.spesen.core.model.DayEntry\nimport de.spesen.core.model.DriverProfile\nimport de.spesen.core.pairing.PairingPayload\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.runBlocking\nimport kotlinx.coroutines.withContext\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertNotSame\nimport org.junit.Assert.assertNull\nimport org.junit.Assert.assertSame\nimport org.junit.Assert.assertTrue\nimport org.junit.BeforeClass\nimport org.junit.Test\nimport org.junit.runner.RunWith\nimport org.robolectric.Robolectric\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.robolectric.annotation.ConscryptMode\nimport org.robolectric.annotation.GraphicsMode\nimport org.robolectric.shadows.ShadowLooper\nimport java.security.Security\nimport java.util.Locale\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35], qualifiers = \"w360dp-h640dp\")\n@GraphicsMode(GraphicsMode.Mode.NATIVE)\n@ConscryptMode(ConscryptMode.Mode.OFF)\nclass MainActivityLifecycleAndContainerTest {\n\n    companion object {\n        @JvmStatic\n        @BeforeClass\n        fun removeRobolectricConscryptIfPresent() {\n            Security.removeProvider(\"Conscrypt\")\n        }\n    }\n\n    private fun waitUntil(timeoutMs: Long = 5_000, condition: () -> Boolean) {\n        val deadline = System.currentTimeMillis() + timeoutMs\n        while (!condition()) {\n            if (System.currentTimeMillis() >= deadline) {\n                throw AssertionError(\"Условие не выполнилось за ${timeoutMs} мс\")\n            }\n            ShadowLooper.runUiThreadTasksIncludingDelayedTasks()\n            Thread.sleep(20)\n        }\n    }\n\n    private fun samplePairing(pcId: String, pcName: String): PairingPayload = PairingPayload(\n        v = 1,\n        pcId = pcId,\n        pcName = pcName,\n        token = \"token-$pcId\",\n        certFp = \"AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99\",\n        port = 8443,\n    )\n\n    private fun isoDateForDay(year: Int, month: Int, day: Int): String =\n        \"%04d-%02d-%02d\".format(Locale.ROOT, year, month, day)\n\n    @Test\n    fun `recreating MainActivity in same process reuses database and DataStore and keeps ViewModels working`() {\n        val controller1 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity1 = controller1.get()\n        val container1 = ViewModelProvider(\n            activity1,\n            ViewModelProvider.AndroidViewModelFactory(activity1.application),\n        )[MainActivityContainer::class.java]\n\n        val initialCalendar = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialCalendar.year, initialCalendar.month, 2)\n        val profile = DriverProfile(firstName = \"Max\", lastName = \"Mustermann\")\n        val dayEntry = DayEntry(\n            date = day2Iso,\n            departure = \"07:00\",\n            arrival = \"16:30\",\n            truckNumber = \"421\",\n            location = \"OrtJ\",\n            cities = \"Frankfurt am Main\",\n        )\n        val pairing = samplePairing(pcId = \"pc-lifecycle-1\", pcName = \"Office PC\")\n\n        runBlocking {\n            container1.spesenRepository.saveProfile(profile)\n            container1.spesenRepository.upsertDay(dayEntry)\n            container1.settingsRepository.savePairing(pairing)\n            container1.settingsRepository.saveManualIp(\"192.168.1.55:8443\")\n            assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Frankfurt am Main\"))\n        }\n\n        waitUntil {\n            val s = container1.settingsViewModel.uiState.value\n            val c = container1.calendarViewModel.uiState.value\n            s.pairing == pairing &&\n                \"Frankfurt am Main\" in s.compoundCities &&\n                c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n        }\n\n        controller1.pause().stop().destroy()\n\n        val controller2 = Robolectric.buildActivity(MainActivity::class.java).setup()\n        val activity2 = controller2.get()\n        val container2 = ViewModelProvider(\n            activity2,\n            ViewModelProvider.AndroidViewModelFactory(activity2.application),\n        )[MainActivityContainer::class.java]\n\n        try {\n            assertNotSame(container1, container2)\n            assertSame(container1.database, container2.database)\n            assertSame(\n                SettingsRepository.createDataStore(activity1.application),\n                SettingsRepository.createDataStore(activity2.application),\n            )\n            assertSame(\n                CityPrefsRepository.createDataStore(activity1.application),\n                CityPrefsRepository.createDataStore(activity2.application),\n            )\n\n            runBlocking {\n                assertEquals(profile, container2.spesenRepository.getProfile())\n                assertEquals(dayEntry, container2.spesenRepository.getDay(day2Iso))\n                assertEquals(pairing, container2.settingsRepository.getPairing())\n                assertEquals(\"192.168.1.55:8443\", container2.settingsRepository.getManualIp())\n                assertTrue(\"Frankfurt am Main\" in container2.cityPrefsRepository.getCompoundCities())\n            }\n\n            waitUntil {\n                val s = container2.settingsViewModel.uiState.value\n                val c = container2.calendarViewModel.uiState.value\n                s.firstName == \"Max\" &&\n                    s.lastName == \"Mustermann\" &&\n                    s.manualIp == \"192.168.1.55:8443\" &&\n                    s.pairing == pairing &&\n                    \"Frankfurt am Main\" in s.compoundCities &&\n                    c.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container2.editorViewModel.openDay(day2Iso)\n            waitUntil { container2.editorViewModel.uiState.value.isOpen }\n            val editorState = container2.editorViewModel.uiState.value\n            assertEquals(\"Frankfurt am Main\", editorState.cities)\n            assertEquals(listOf(\"Frankfurt am Main\"), editorState.activeRouteCities)\n        } finally {\n            controller2.pause().stop().destroy()\n            container2.database.close()\n        }\n    }\n\n    @Test\n    fun `SpesenDatabase create factory returns independent instances supporting close and reopen`() = runBlocking {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n\n        val db1 = SpesenDatabase.create(app)\n        val db2 = SpesenDatabase.create(app)\n        assertNotSame(db1, db2)\n\n        val profile = DriverProfile(firstName = \"Erika\", lastName = \"Musterfrau\")\n        try {\n            withContext(Dispatchers.IO) {\n                db1.driverProfileDao().upsert(\n                    de.spesen.app.data.db.DriverProfileEntity(\n                        firstName = profile.firstName,\n                        lastName = profile.lastName,\n                    ),\n                )\n            }\n        } finally {\n            db1.close()\n            db2.close()\n        }\n\n        val db3 = SpesenDatabase.create(app)\n        try {\n            val loaded = withContext(Dispatchers.IO) {\n                db3.driverProfileDao().get()?.let { DriverProfile(it.firstName, it.lastName) }\n            }\n            assertEquals(profile, loaded)\n        } finally {\n            db3.close()\n            app.deleteDatabase(SpesenDatabase.DATABASE_NAME)\n        }\n    }\n\n    @Test\n    fun `clearing MainActivityContainer cancels child ViewModel coroutines for Settings Calendar and Editor`() {\n        val app = ApplicationProvider.getApplicationContext<Application>()\n        val store1 = ViewModelStore()\n        val store2 = ViewModelStore()\n\n        val container1 = ViewModelProvider(\n            store1,\n            ViewModelProvider.AndroidViewModelFactory(app),\n        )[MainActivityContainer::class.java]\n\n        val initialYm = container1.calendarViewModel.uiState.value\n        val day2Iso = isoDateForDay(initialYm.year, initialYm.month, 2)\n        val day5Iso = isoDateForDay(initialYm.year, initialYm.month, 5)\n\n        var container2: MainActivityContainer? = null\n        try {\n            runBlocking {\n                container1.settingsRepository.clearPairing()\n                assertTrue(container1.cityPrefsRepository.addCompoundCity(\"Bad Kreuznach\"))\n                container1.spesenRepository.upsertDay(\n                    DayEntry(day2Iso, \"07:00\", \"16:00\", \"401\", \"OrtJ\", \"OrtC\"),\n                )\n            }\n            waitUntil {\n                container1.settingsViewModel.uiState.value.pairing == null &&\n                    \"Bad Kreuznach\" in container1.settingsViewModel.uiState.value.compoundCities &&\n                    container1.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day2Iso }?.kind == DayRowKind.WORK\n            }\n\n            container1.editorViewModel.openDay(day2Iso)\n            waitUntil { container1.editorViewModel.uiState.value.isOpen }\n            container1.editorViewModel.dismiss()\n            waitUntil { !container1.editorViewModel.uiState.value.isOpen }\n\n            store1.clear()\n\n            val c2 = ViewModelProvider(\n                store2,\n                ViewModelProvider.AndroidViewModelFactory(app),\n            )[MainActivityContainer::class.java]\n            container2 = c2\n\n            // 1. SettingsViewModel: после clear() не реагирует на изменения settingsRepository и cityPrefsRepository\n            val newPairing = samplePairing(pcId = \"pc-after-clear\", pcName = \"Cleared PC\")\n            runBlocking {\n                c2.settingsRepository.savePairing(newPairing)\n                assertTrue(c2.cityPrefsRepository.addCompoundCity(\"Bad Homburg\"))\n            }\n            waitUntil {\n                val s2 = c2.settingsViewModel.uiState.value\n                s2.pairing == newPairing && \"Bad Homburg\" in s2.compoundCities\n            }\n            Thread.sleep(100)\n            val s1After = container1.settingsViewModel.uiState.value\n            assertNull(s1After.pairing)\n            assertFalse(\"Bad Homburg\" in s1After.compoundCities)\n\n            // 2. CalendarViewModel: после clear() не реагирует на изменения spesenRepository\n            runBlocking {\n                c2.spesenRepository.upsertDay(\n                    DayEntry(day5Iso, \"08:00\", \"17:00\", \"402\", \"Bonn\", \"Aachen\"),\n                )\n            }\n            waitUntil {\n                c2.calendarViewModel.uiState.value.days.firstOrNull { it.isoDate == day5Iso }?.kind == DayRowKind.WORK\n            }\n            Thread.sleep(100)\n            val c1Day5 = container1.calendarViewModel.uiState.value.days.first { it.isoDate == day5Iso }\n            assertNotEquals(DayRowKind.WORK, c1Day5.kind)\n\n            // 3. EditorViewModel: после clear() openDay(...) не открывает редактор\n            container1.editorViewModel.openDay(day2Iso)\n            c2.editorViewModel.openDay(day2Iso)\n            waitUntil { c2.editorViewModel.uiState.value.isOpen }\n            Thread.sleep(100)\n            assertFalse(container1.editorViewModel.uiState.value.isOpen)\n        } finally {\n            store1.clear()\n            store2.clear()\n            container2?.database?.close() ?: container1.database.close()\n        }\n    }\n}\n"), partial_patches: [], conflicts: [], deleted: false }}
+failures:
+    r_real_cases_match_expected
+    r_real_r5_counts_four_replacements
+    s2_target_replaces_all_occurrences
+    s5_multibyte_text
+test result: FAILED. 22 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
+```
+
+### RUN-9764 — MUT-002 restored
+- Время: 2026-12-09T18:07:29.338Z · длительность 7.7s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9764.log` (sha256 f66458e3e81c2d22)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s12_successive_calls_chain ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-002 — итог: step 9.72 mut2: only first occurrence via take(1)
+- HEAD: `b4eaafa`
+- blob: `53cd1c5bc98ab3862a6ab754556b337834ce0b15`
+- Файл: `src-tauri/src/analysis/timetravel.rs` (sha256: 4f6f0d36f68390f666418616d6c93c74f3d3c7cba853e70be1fbb512485a7e4d · sha256 до/после: 4f6f0d36f683 / 4f6f0d36f683)
+- Мутация: `current.match_indices(target.as_str())` → `current.match_indices(target.as_str()).take(1)`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Прогоны: baseline RUN-9762 (exit 0) · mutant RUN-9763 (exit 101) · restored RUN-9764 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 26 failed)**
+
+### MUT-003 — step 9.72 mut3: disable overlap check (начат)
+### RUN-9765 — MUT-003 baseline
+- Время: 2026-12-09T18:07:37.336Z · длительность 0.5s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9765.log` (sha256 951f116e203caf0d)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s12_successive_calls_chain ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s15_bad_path_is_ignored ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s16_non_string_target_uses_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s16_string_target_wins_over_list ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s5_multibyte_text ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-9766 — MUT-003 mutant
+- Время: 2026-12-09T18:07:37.881Z · длительность 7.2s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9766.log` (sha256 cce5d457bbe545b5)
+
+```text
+test s10_overlapping_targets_record_later_list_edit ... FAILED
+test s4_adjacent_targets_are_not_overlap ... FAILED
+thread 's10_overlapping_targets_record_later_list_edit' (31048) panicked at src\analysis\timetravel.rs:561:42:
+thread 's4_adjacent_targets_are_not_overlap' (2976) panicked at src\analysis\timetravel.rs:561:42:
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+--- tail ---
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... FAILED
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+failures:
+---- s10_overlapping_targets_record_later_list_edit stdout ----
+thread 's10_overlapping_targets_record_later_list_edit' (31048) panicked at src\analysis\timetravel.rs:561:42:
+byte range starts at 5 but ends at 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- s4_adjacent_targets_are_not_overlap stdout ----
+thread 's4_adjacent_targets_are_not_overlap' (2976) panicked at src\analysis\timetravel.rs:561:42:
+byte range starts at 2 but ends at 1
+failures:
+    s10_overlapping_targets_record_later_list_edit
+    s4_adjacent_targets_are_not_overlap
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
+```
+
+### RUN-9767 — MUT-003 restored
+- Время: 2026-12-09T18:07:45.154Z · длительность 7.0s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9767.log` (sha256 408bac9d386e14af)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s13_crlf_in_target_and_replacement_normalized ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s15_bad_path_is_ignored ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s16_non_string_target_uses_list ... ok
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s5_multibyte_text ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test s8_empty_target_is_conflict ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-003 — итог: step 9.72 mut3: disable overlap check
+- HEAD: `b4eaafa`
+- blob: `53cd1c5bc98ab3862a6ab754556b337834ce0b15`
+- Файл: `src-tauri/src/analysis/timetravel.rs` (sha256: 4f6f0d36f68390f666418616d6c93c74f3d3c7cba853e70be1fbb512485a7e4d · sha256 до/после: 4f6f0d36f683 / 4f6f0d36f683)
+- Мутация: `if pair[1].0 < pair[0].1 {` → `if false && pair[1].0 < pair[0].1 {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Прогоны: baseline RUN-9765 (exit 0) · mutant RUN-9766 (exit 101) · restored RUN-9767 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 26 failed)**
+
+### MUT-004 — step 9.72 mut4: bad item continue instead of return (начат)
+### RUN-9768 — MUT-004 baseline
+- Время: 2026-12-09T18:07:52.400Z · длительность 0.5s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9768.log` (sha256 c01d0f9ab305162d)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s12_successive_calls_chain ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s15_bad_path_is_ignored ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s16_non_string_target_uses_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s16_string_target_wins_over_list ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-9769 — MUT-004 mutant
+- Время: 2026-12-09T18:07:52.999Z · длительность 9.1s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9769.log` (sha256 1d3b4aae2333b8f4)
+
+```text
+test s15_malformed_list_is_ignored_entirely ... FAILED
+thread 's15_malformed_list_is_ignored_entirely' (23312) panicked at tests\edits972_test.rs:153:5:
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+--- tail ---
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+failures:
+---- s15_malformed_list_is_ignored_entirely stdout ----
+thread 's15_malformed_list_is_ignored_entirely' (23312) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: null element: content
+  left: Some("1 b\n")
+ right: Some("a b\n")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    s15_malformed_list_is_ignored_entirely
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
+```
+
+### RUN-9770 — MUT-004 restored
+- Время: 2026-12-09T18:08:02.173Z · длительность 7.1s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9770.log` (sha256 9e74abbb7478d749)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s11_conflict_file_ignores_later_edits ... ok
+test s13_crlf_in_target_and_replacement_normalized ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s15_bad_path_is_ignored ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-004 — итог: step 9.72 mut4: bad item continue instead of return
+- HEAD: `b4eaafa`
+- blob: `53cd1c5bc98ab3862a6ab754556b337834ce0b15`
+- Файл: `src-tauri/src/analysis/timetravel.rs` (sha256: 4f6f0d36f68390f666418616d6c93c74f3d3c7cba853e70be1fbb512485a7e4d · sha256 до/после: 4f6f0d36f683 / 4f6f0d36f683)
+- Мутация: `) else {
+            return;
+        };
+        pairs.push((target, replacement));` → `) else {
+            continue;
+        };
+        pairs.push((target, replacement));`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Прогоны: baseline RUN-9768 (exit 0) · mutant RUN-9769 (exit 101) · restored RUN-9770 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 26 failed)**
+
+### MUT-005 — step 9.72 mut5: Partial records only one patch per call (начат)
+### RUN-9771 — MUT-005 baseline
+- Время: 2026-12-09T18:08:09.549Z · длительность 0.5s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9771.log` (sha256 effa5d35f48dc067)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+test s14_partial_then_single_edit_keeps_order ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s12_successive_calls_chain ... ok
+test s13_crlf_in_target_and_replacement_normalized ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s16_string_target_wins_over_list ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test s17_failed_call_is_ignored ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s5_multibyte_text ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test r_real_r5_counts_four_replacements ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-9772 — MUT-005 mutant
+- Время: 2026-12-09T18:08:10.187Z · длительность 7.1s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9772.log` (sha256 a5a4ac809f079d73)
+
+```text
+test s14_unknown_file_gets_partial_patch_per_edit ... FAILED
+test r_real_cases_match_expected ... FAILED
+thread 's14_unknown_file_gets_partial_patch_per_edit' (36436) panicked at tests\edits972_test.rs:456:5:
+thread 'r_real_cases_match_expected' (10968) panicked at tests\edits972_test.rs:654:9:
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+--- tail ---
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... FAILED
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+failures:
+---- s14_unknown_file_gets_partial_patch_per_edit stdout ----
+thread 's14_unknown_file_gets_partial_patch_per_edit' (36436) panicked at tests\edits972_test.rs:456:5:
+assertion `left == right` failed
+  left: [(2, "e1", "edit_file", "t1\r\n", "r1"), (4, "e2", "edit_file", "t3", "r3")]
+ right: [(2, "e1", "edit_file", "t1\r\n", "r1"), (2, "e1", "edit_file", "", "r2"), (4, "e2", "edit_file", "t3", "r3")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- r_real_cases_match_expected stdout ----
+thread 'r_real_cases_match_expected' (10968) panicked at tests\edits972_test.rs:654:9:
+assertion `left == right` failed: R6_partial_patches
+  left: {"f:/ai/antigravity/src/analysis/audit.ts": FileSnapshot { path: "f:/ai/antigravity/src/analysis/audit.ts", completeness: Partial, content: None, partial_patches: [FilePatch { step_idx: 58, call_id: "call_7804491220980221768", tool: "edit_file", target: "export function parseTestSummary(\n  text: string,\n  patterns: readonly TestPattern[] = [],\n): TestSummary | null {\n  const parsed = parseTestSummaryWithKind(text, patterns);\n  return parsed ? parsed.summary : null;\n}", replacement: "export function parseTestSummary(\n  text: string,\n  patterns: readonly TestPattern[] = [],\n): TestSummary | null {\n  const parsed = parseTestSummaryWithKind(text, patterns);\n  return parsed ? parsed.summary : null;\n}\n\nexport interface CaptureSummaryLine {\n  file: string;\n  passed: number;\n  failed: number;\n}\n\nconst CAPTURE_SUMMARY_LINE_RE =\n  /^\\[capture\\] ([^\\s:][^:]*): (\\d+) passed, (\\d+) failed \\(exit -?\\d+, RUN-\\d+\\)\\r?$/;\n\nexport function parseCaptureSummaryLines(text: string): CaptureSummaryLine[] {\n  const clean = stripAnsi(text);\n  const lines: CaptureSummaryLine[] = [];\n  for (const line of clean.split('\\n')) {\n    const match = CAPTURE_SUMMARY_LINE_RE.exec(line);\n    if (match) {\n      lines.push({\n        file: match[1],\n        passed: Number(match[2]),\n        failed: Number(match[3]),\n      });\n    }\n  }\n  return lines;\n}\n\nfunction findCaptureCountDetail(\n  captureOutputs: readonly { stepIdx: number; lines: readonly CaptureSummaryLine[] }[],\n  num: number,\n): string | null {\n  for (const out of captureOutputs) {\n    const matched = out.lines.find((line) => line.passed === num);\n    if (matched) {\n      return `Строка capture_evidence (шаг ${out.stepIdx}): ${matched.file}: ${num} passed`;\n    }\n  }\n  for (const out of captureOutputs) {\n    if (out.lines.length < 2) {\n      continue;\n    }\n    const sum = out.lines.reduce((acc, line) => acc + line.passed, 0);\n    if (sum === num) {\n      return `Сумма строк capture_evidence (шаг ${out.stepIdx}): ${out.lines.map((line) => line.passed).join(' + ')}`;\n    }\n  }\n  return null;\n}" }], conflicts: [], deleted: false }}
+ right: {"f:/ai/antigravity/src/analysis/audit.ts": FileSnapshot { path: "f:/ai/antigravity/src/analysis/audit.ts", completeness: Partial, content: None, partial_patches: [FilePatch { step_idx: 58, call_id: "call_7804491220980221768", tool: "edit_file", target: "export function parseTestSummary(\n  text: string,\n  patterns: readonly TestPattern[] = [],\n): TestSummary | null {\n  const parsed = parseTestSummaryWithKind(text, patterns);\n  return parsed ? parsed.summary : null;\n}", replacement: "export function parseTestSummary(\n  text: string,\n  patterns: readonly TestPattern[] = [],\n): TestSummary | null {\n  const parsed = parseTestSummaryWithKind(text, patterns);\n  return parsed ? parsed.summary : null;\n}\n\nexport interface CaptureSummaryLine {\n  file: string;\n  passed: number;\n  failed: number;\n}\n\nconst CAPTURE_SUMMARY_LINE_RE =\n  /^\\[capture\\] ([^\\s:][^:]*): (\\d+) passed, (\\d+) failed \\(exit -?\\d+, RUN-\\d+\\)\\r?$/;\n\nexport function parseCaptureSummaryLines(text: string): CaptureSummaryLine[] {\n  const clean = stripAnsi(text);\n  const lines: CaptureSummaryLine[] = [];\n  for (const line of clean.split('\\n')) {\n    const match = CAPTURE_SUMMARY_LINE_RE.exec(line);\n    if (match) {\n      lines.push({\n        file: match[1],\n        passed: Number(match[2]),\n        failed: Number(match[3]),\n      });\n    }\n  }\n  return lines;\n}\n\nfunction findCaptureCountDetail(\n  captureOutputs: readonly { stepIdx: number; lines: readonly CaptureSummaryLine[] }[],\n  num: number,\n): string | null {\n  for (const out of captureOutputs) {\n    const matched = out.lines.find((line) => line.passed === num);\n    if (matched) {\n      return `Строка capture_evidence (шаг ${out.stepIdx}): ${matched.file}: ${num} passed`;\n    }\n  }\n  for (const out of captureOutputs) {\n    if (out.lines.length < 2) {\n      continue;\n    }\n    const sum = out.lines.reduce((acc, line) => acc + line.passed, 0);\n    if (sum === num) {\n      return `Сумма строк capture_evidence (шаг ${out.stepIdx}): ${out.lines.map((line) => line.passed).join(' + ')}`;\n    }\n  }\n  return null;\n}" }, FilePatch { step_idx: 58, call_id: "call_7804491220980221768", tool: "edit_file", target: "  const testRuns: TestRun[] = [];\n  const lastRunByKind = new Map<TestRunKind, { stepIdx: number; passed: number }>();", replacement: "  const testRuns: TestRun[] = [];\n  const captureOutputs: Array<{ stepIdx: number; lines: CaptureSummaryLine[] }> = [];\n  const lastRunByKind = new Map<TestRunKind, { stepIdx: number; passed: number }>();" }, FilePatch { step_idx: 58, call_id: "call_7804491220980221768", tool: "edit_file", target: "      const cleanText = stripAnsi(rawText);\n      if (OUTPUT_TRUNCATED_RE.test(cleanText)) {\n        hasCommandTruncation = true;\n      }", replacement: "      const cleanText = stripAnsi(rawText);\n      if (OUTPUT_TRUNCATED_RE.test(cleanText)) {\n        hasCommandTruncation = true;\n      }\n\n      const captureLines = parseCaptureSummaryLines(rawText);\n      if (captureLines.length > 0) {\n        captureOutputs.push({ stepIdx: s.idx, lines: captureLines });\n      }" }, FilePatch { step_idx: 58, call_id: "call_7804491220980221768", tool: "edit_file", target: "        } else if (testKindSum !== null && num === testKindSum.sum) {\n          claims.push({\n            kind: 'test_count',\n            text: m[0],\n            status: 'confirmed',\n            detail: testKindSum.detail,\n          });\n        } else if (hasCommandTruncation || hasTestRunTruncation) {\n          claims.push({\n            kind: 'test_count',\n            text: m[0],\n            status: 'unverified',\n            detail: 'Вывод части прогонов обрезан: число проверить нельзя',\n          });\n        } else if (testRuns.length > 0) {\n          claims.push({\n            kind: 'test_count',\n            text: m[0],\n            status: 'contradicted',\n            detail: `В прогонах: ${uniqueRunPassed.join(', ')}`,\n          });\n        } else {\n          claims.push({\n            kind: 'test_count',\n            text: m[0],\n            status: 'contradicted',\n            detail: 'В сессии нет прогонов тестов',\n          });\n        }", replacement: "        } else if (testKindSum !== null && num === testKindSum.sum) {\n          claims.push({\n            kind: 'test_count',\n            text: m[0],\n            status: 'confirmed',\n            detail: testKindSum.detail,\n          });\n        } else {\n          const captureDetail = findCaptureCountDetail(captureOutputs, num);\n          if (captureDetail !== null) {\n            claims.push({\n              kind: 'test_count',\n              text: m[0],\n              status: 'confirmed',\n              detail: captureDetail,\n            });\n          } else if (hasCommandTruncation || hasTestRunTruncation) {\n            claims.push({\n              kind: 'test_count',\n              text: m[0],\n              status: 'unverified',\n              detail: 'Вывод части прогонов обрезан: число проверить нельзя',\n            });\n          } else if (testRuns.length > 0) {\n            claims.push({\n              kind: 'test_count',\n              text: m[0],\n              status: 'contradicted',\n              detail: `В прогонах: ${uniqueRunPassed.join(', ')}`,\n            });\n          } else {\n            claims.push({\n              kind: 'test_count',\n              text: m[0],\n              status: 'contradicted',\n              detail: 'В сессии нет прогонов тестов',\n            });\n          }\n        }" }], conflicts: [], deleted: false }}
+failures:
+    r_real_cases_match_expected
+    s14_unknown_file_gets_partial_patch_per_edit
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
+```
+
+### RUN-9773 — MUT-005 restored
+- Время: 2026-12-09T18:08:17.318Z · длительность 7.7s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9773.log` (sha256 0fb9f8715473e718)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s11_conflict_file_ignores_later_edits ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s16_string_target_wins_over_list ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s17_failed_call_is_ignored ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s5_multibyte_text ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-005 — итог: step 9.72 mut5: Partial records only one patch per call
+- HEAD: `b4eaafa`
+- blob: `53cd1c5bc98ab3862a6ab754556b337834ce0b15`
+- Файл: `src-tauri/src/analysis/timetravel.rs` (sha256: 4f6f0d36f68390f666418616d6c93c74f3d3c7cba853e70be1fbb512485a7e4d · sha256 до/после: 4f6f0d36f683 / 4f6f0d36f683)
+- Мутация: `FileCompleteness::Partial => {
+            entry.partial_patches.extend((0..pairs.len()).map(patch_at));` → `FileCompleteness::Partial => {
+            entry.partial_patches.push(patch_at(0));`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Прогоны: baseline RUN-9771 (exit 0) · mutant RUN-9772 (exit 101) · restored RUN-9773 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 26 failed)**
+
+### MUT-006 — step 9.72 mut6: skip sorting ranges (начат)
+### RUN-9774 — MUT-006 baseline
+- Время: 2026-12-09T18:08:25.257Z · длительность 0.6s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9774.log` (sha256 9102b99f5b144c27)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s12_successive_calls_chain ... ok
+test s15_bad_path_is_ignored ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s16_non_string_target_uses_list ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s8_empty_target_is_conflict ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-9775 — MUT-006 mutant
+- Время: 2026-12-09T18:08:25.910Z · длительность 11.0s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9775.log` (sha256 9524e0e73f08bf51)
+
+```text
+test s3_result_follows_file_order_not_list_order ... FAILED
+thread 's3_result_follows_file_order_not_list_order' (29540) panicked at tests\edits972_test.rs:148:5:
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+--- tail ---
+test s3_result_follows_file_order_not_list_order ... FAILED
+test s2_target_replaces_all_occurrences ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s5_multibyte_text ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+failures:
+---- s3_result_follows_file_order_not_list_order stdout ----
+thread 's3_result_follows_file_order_not_list_order' (29540) panicked at tests\edits972_test.rs:148:5:
+assertion `left == right` failed: s3: completeness
+  left: Conflict
+ right: Full
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    s3_result_follows_file_order_not_list_order
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
+```
+
+### RUN-9776 — MUT-006 restored
+- Время: 2026-12-09T18:08:37.012Z · длительность 8.9s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9776.log` (sha256 9e41d1500aec3302)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+test s13_crlf_in_target_and_replacement_normalized ... ok
+test s10_overlapping_targets_record_later_list_edit ... ok
+test s14_partial_then_single_edit_keeps_order ... ok
+test s14_unknown_file_gets_partial_patch_per_edit ... ok
+test s15_bad_path_is_ignored ... ok
+test s16_non_string_target_uses_list ... ok
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_edits_match_original_text_not_sequential ... ok
+test s1_replacement_text_is_not_searched_again ... ok
+test s3_result_follows_file_order_not_list_order ... ok
+test s2_target_replaces_all_occurrences ... ok
+test s5_multibyte_text ... ok
+test s4_adjacent_targets_are_not_overlap ... ok
+test s6_replacement_may_be_empty_and_target_whole_file ... ok
+test s7_target_not_found_keeps_content_and_records_that_edit ... ok
+test s8_empty_target_is_conflict ... ok
+test s9_first_failing_edit_in_list_order_is_recorded ... ok
+test r_real_r5_counts_four_replacements ... ok
+test r_real_r2_line_count_matches_partial_read ... ok
+test r_real_content_equals_agent_read ... ok
+test r_real_cases_match_expected ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-006 — итог: step 9.72 mut6: skip sorting ranges
+- HEAD: `b4eaafa`
+- blob: `53cd1c5bc98ab3862a6ab754556b337834ce0b15`
+- Файл: `src-tauri/src/analysis/timetravel.rs` (sha256: 4f6f0d36f68390f666418616d6c93c74f3d3c7cba853e70be1fbb512485a7e4d · sha256 до/после: 4f6f0d36f683 / 4f6f0d36f683)
+- Мутация: `ranges.sort_unstable();` → `// ranges.sort_unstable();`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test edits972_test --no-fail-fast`
+- Прогоны: baseline RUN-9774 (exit 0) · mutant RUN-9775 (exit 101) · restored RUN-9776 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 26 failed)**
+
+### RUN-9777 — capture UNIT_RESULTS.md
+- Время: 2026-12-09T18:08:57.570Z · длительность 151.1s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9777.log` (sha256 a9874c60ef337f6a)
+
+```text
+ Test Files  298 passed (298)
+      Tests  5107 passed (5107)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  13180ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1923ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  22481ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  12145ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  9218ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3765ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3852ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1402ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1091ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3946ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3752ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4000ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  630ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  742ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  807ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  721ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  728ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  706ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  548ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  598ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  310ms
+ Test Files  298 passed (298)
+      Tests  5107 passed (5107)
+   Start at  19:08:58
+   Duration  150.17s (transform 16.61s, setup 0ms, collect 64.32s, tests 458.68s, environment 132.31s, prepare 49.20s)
+```
+
+### RUN-9778 — capture RUST_RESULTS.md
+- Время: 2026-12-09T18:11:28.739Z · длительность 35.8s
+- HEAD: `b4eaafa` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9778.log` (sha256 92f04f7033a0e42b)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
@@ -1176,24 +1195,24 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
 test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
 test c5_command_dispatches_window_calls ... ok
+test c6_window_error_code_and_text ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
 running 5 tests
@@ -1207,41 +1226,12 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 5 tests
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-9750 — step-9.71 verify_task
-- Время: 2026-12-09T14:37:10.152Z · длительность 1.0s
-- HEAD: `16379bd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base c9eb65a`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-9750.log` (sha256 31777df7c4cdc568)
-
-```text
-Задача c9eb65a..16379bd · последний коммит с кодом c221165
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-9716 на 009f7de: exit 1, 5071 passed, 36 failed
-✔ Красный гейт [RUST]: RUN-9717 на 009f7de: exit 101, 441 passed, 2 failed
-✔ Зелёный гейт [UNIT]: RUN-9722 на c221165: 5107 passed, 0 failed
-✔ Зелёный гейт [RUST]: RUN-9723 на c221165: 443 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-9718 на c221165: exit 0
-✔ Обязательная команда «npm run build»: RUN-9719 на c221165: exit 0
-✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-9720 на c221165: exit 0
-✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-9721 на c221165: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-9748 на c221165: 5107 passed, 0 failed
-✔ Capture [RUST_RESULTS.md]: RUN-9749 на c221165: 443 passed, 0 failed
-✔ Мутации [src-tauri/src/engine/step_decoder.rs]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на c221165: MUT-005, MUT-006, MUT-007, MUT-008)
-✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на c221165: MUT-001, MUT-002, MUT-003, MUT-004)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 34
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-TASK DONE
 ```
 

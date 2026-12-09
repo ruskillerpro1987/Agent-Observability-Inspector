@@ -1,0 +1,220 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: function `apply_edit_list` is never used
+   --> src\analysis\timetravel.rs:465:4
+    |
+465 | fn apply_edit_list(
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.68s
+     Running tests\edits972_test.rs (src-tauri\target\debug\deps\edits972_test-6c87e22200cedd7d.exe)
+
+running 26 tests
+test s10_overlapping_targets_record_later_list_edit ... FAILED
+test s12_successive_calls_chain ... FAILED
+test s11_conflict_file_ignores_later_edits ... FAILED
+test s13_crlf_in_target_and_replacement_normalized ... FAILED
+test s15_bad_path_is_ignored ... ok
+test s14_partial_then_single_edit_keeps_order ... FAILED
+test s14_unknown_file_gets_partial_patch_per_edit ... FAILED
+test s16_string_target_wins_over_list ... ok
+test s17_failed_call_is_ignored ... ok
+test s16_non_string_target_uses_list ... FAILED
+test s18_single_edit_file_behaviour_unchanged ... ok
+test s1_edits_match_original_text_not_sequential ... FAILED
+test s15_malformed_list_is_ignored_entirely ... ok
+test s1_replacement_text_is_not_searched_again ... FAILED
+test s2_target_replaces_all_occurrences ... FAILED
+test s3_result_follows_file_order_not_list_order ... FAILED
+test s4_adjacent_targets_are_not_overlap ... FAILED
+test s5_multibyte_text ... FAILED
+test s6_replacement_may_be_empty_and_target_whole_file ... FAILED
+test s8_empty_target_is_conflict ... FAILED
+test s7_target_not_found_keeps_content_and_records_that_edit ... FAILED
+test s9_first_failing_edit_in_list_order_is_recorded ... FAILED
+test r_real_r2_line_count_matches_partial_read ... FAILED
+test r_real_content_equals_agent_read ... FAILED
+test r_real_cases_match_expected ... FAILED
+test r_real_r5_counts_four_replacements ... FAILED
+
+failures:
+
+---- s10_overlapping_targets_record_later_list_edit stdout ----
+
+thread 's10_overlapping_targets_record_later_list_edit' (5864) panicked at tests\edits972_test.rs:175:5:
+assertion `left == right` failed: s10a: completeness
+  left: Full
+ right: Conflict
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- s12_successive_calls_chain stdout ----
+
+thread 's12_successive_calls_chain' (7044) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s12: content
+  left: Some("v = 1\n")
+ right: Some("v = 3;\n")
+
+---- s11_conflict_file_ignores_later_edits stdout ----
+
+thread 's11_conflict_file_ignores_later_edits' (34476) panicked at tests\edits972_test.rs:382:5:
+assertion `left == right` failed
+  left: Full
+ right: Conflict
+
+---- s13_crlf_in_target_and_replacement_normalized stdout ----
+
+thread 's13_crlf_in_target_and_replacement_normalized' (35880) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s13: content
+  left: Some("a\nb\n")
+ right: Some("c\nd\n")
+
+---- s14_partial_then_single_edit_keeps_order stdout ----
+
+thread 's14_partial_then_single_edit_keeps_order' (36508) panicked at tests\edits972_test.rs:486:5:
+assertion `left == right` failed
+  left: ["s1"]
+ right: ["e1", "s1"]
+
+---- s14_unknown_file_gets_partial_patch_per_edit stdout ----
+
+thread 's14_unknown_file_gets_partial_patch_per_edit' (25168) panicked at tests\edits972_test.rs:137:5:
+assertion `left == right` failed: expected exactly one file, got {}
+  left: 0
+ right: 1
+
+---- s16_non_string_target_uses_list stdout ----
+
+thread 's16_non_string_target_uses_list' (30952) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s16b: content
+  left: Some("a b\n")
+ right: Some("a 2\n")
+
+---- s1_edits_match_original_text_not_sequential stdout ----
+
+thread 's1_edits_match_original_text_not_sequential' (32044) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s1: content
+  left: Some("alpha beta\n")
+ right: Some("beta gamma\n")
+
+---- s1_replacement_text_is_not_searched_again stdout ----
+
+thread 's1_replacement_text_is_not_searched_again' (30944) panicked at tests\edits972_test.rs:175:5:
+assertion `left == right` failed: s1b: completeness
+  left: Full
+ right: Conflict
+
+---- s2_target_replaces_all_occurrences stdout ----
+
+thread 's2_target_replaces_all_occurrences' (28708) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s2: content
+  left: Some("x1 + x1 + x1\n")
+ right: Some("y + y + y\n")
+
+---- s3_result_follows_file_order_not_list_order stdout ----
+
+thread 's3_result_follows_file_order_not_list_order' (20688) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s3: content
+  left: Some("A-B-C\n")
+ right: Some("1-2-3\n")
+
+---- s4_adjacent_targets_are_not_overlap stdout ----
+
+thread 's4_adjacent_targets_are_not_overlap' (22576) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s4: content
+  left: Some("ab")
+ right: Some("12")
+
+---- s5_multibyte_text stdout ----
+
+thread 's5_multibyte_text' (36512) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s5: content
+  left: Some("äöüö — ß\n")
+ right: Some("äoüo — ss\n")
+
+---- s6_replacement_may_be_empty_and_target_whole_file stdout ----
+
+thread 's6_replacement_may_be_empty_and_target_whole_file' (36516) panicked at tests\edits972_test.rs:153:5:
+assertion `left == right` failed: s6: content
+  left: Some("keep\ndrop\n")
+ right: Some("keep\n")
+
+---- s8_empty_target_is_conflict stdout ----
+
+thread 's8_empty_target_is_conflict' (23652) panicked at tests\edits972_test.rs:175:5:
+assertion `left == right` failed: s8: completeness
+  left: Full
+ right: Conflict
+
+---- s7_target_not_found_keeps_content_and_records_that_edit stdout ----
+
+thread 's7_target_not_found_keeps_content_and_records_that_edit' (31944) panicked at tests\edits972_test.rs:175:5:
+assertion `left == right` failed: s7: completeness
+  left: Full
+ right: Conflict
+
+---- s9_first_failing_edit_in_list_order_is_recorded stdout ----
+
+thread 's9_first_failing_edit_in_list_order_is_recorded' (34240) panicked at tests\edits972_test.rs:175:5:
+assertion `left == right` failed: s9a: completeness
+  left: Full
+ right: Conflict
+
+---- r_real_r2_line_count_matches_partial_read stdout ----
+
+thread 'r_real_r2_line_count_matches_partial_read' (34792) panicked at tests\edits972_test.rs:700:5:
+assertion `left == right` failed
+  left: 480
+ right: 539
+
+---- r_real_content_equals_agent_read stdout ----
+
+thread 'r_real_content_equals_agent_read' (29300) panicked at tests\edits972_test.rs:676:13:
+assertion `left == right` failed: R1_read_after_edits: content before read != read
+  left: Some("package de.spesen.app.data\n\nimport android.content.Context\nimport androidx.datastore.core.DataStore\nimport androidx.datastore.preferences.core.Preferences\nimport androidx.test.core.app.ApplicationProvider\nimport kotlinx.coroutines.CoroutineScope\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.SupervisorJob\nimport kotlinx.coroutines.cancelAndJoin\nimport kotlinx.coroutines.flow.first\nimport kotlinx.coroutines.runBlocking\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertTrue\nimport org.junit.Rule\nimport org.junit.Test\nimport org.junit.rules.TemporaryFolder\nimport org.junit.runner.RunWith\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.w3c.dom.Element\nimport java.io.File\nimport javax.xml.parsers.DocumentBuilderFactory\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35])\nclass CityPrefsRepositoryTest {\n\n    @get:Rule\n    val tempFolder = TemporaryFolder()\n\n    private fun newStoreFile(): File =\n        File(tempFolder.newFolder(), CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n\n    private suspend fun <T> withDataStore(\n        file: File,\n        block: suspend (DataStore<Preferences>, CityPrefsRepository) -> T,\n    ): T {\n        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n        return try {\n            val dataStore = CityPrefsRepository.createDataStore(file, scope)\n            val repository = CityPrefsRepository(dataStore)\n            block(dataStore, repository)\n        } finally {\n            scope.coroutineContext[Job]?.cancelAndJoin()\n        }\n    }\n\n    @Test\n    fun `constants are distinct from pairing exclusion path and backup rules do not exclude city prefs`() {\n        assertEquals(\"city_prefs\", CityPrefsRepository.CITY_PREFS_DATASTORE_NAME)\n        assertEquals(\"city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n        assertEquals(\"datastore/city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        assertNotEquals(\n            SettingsRepository.PAIRING_BACKUP_EXCLUDE_PATH,\n            CityPrefsRepository.CITY_PREFS_BACKUP_PATH,\n        )\n\n        val appMainDir = File(\n            System.getProperty(\"spesen.appMainDir\")\n                ?: error(\"Не задано systemProperty spesen.appMainDir\"),\n        )\n        val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }\n\n        val backupRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/backup_rules.xml\"))\n        val backupExcludes = backupRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until backupExcludes.length) {\n            val path = (backupExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n\n        val extractionRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/data_extraction_rules.xml\"))\n        val extractionExcludes = extractionRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until extractionExcludes.length) {\n            val path = (extractionExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n    }\n\n    @Test\n    fun `empty store returns empty set from getCompoundCities and observeCompoundCities`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { _, repo ->\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertEquals(emptySet<String>(), repo.observeCompoundCities().first())\n        }\n    }\n\n    @Test\n    fun `addCompoundCity normalizes filters invalid entries deduplicates case-insensitively and persists across reopen`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { dataStore, repo ->\n            assertFalse(repo.addCompoundCity(\"\"))\n            assertFalse(repo.addCompoundCity(\"   \"))\n            assertFalse(repo.addCompoundCity(\", ,\"))\n            assertFalse(repo.addCompoundCity(\"Bonn\"))\n            assertFalse(repo.addCompoundCity(\"  Mainz  \"))\n            assertFalse(repo.addCompoundCity(\"Urlaub\"))\n            assertFalse(repo.addCompoundCity(\"Krank\"))\n            assertFalse(repo.addCompoundCity(\"Feiertag\"))\n            assertFalse(repo.addCompoundCity(\" Urlaub, \"))\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertTrue(dataStore.data.first().asMap().isEmpty())\n\n            assertTrue(repo.addCompoundCity(\"  frankfurt,  am   main  \"))\n            assertTrue(repo.addCompoundCity(\"Bad Kreuznach\"))\n            assertEquals(setOf(\"frankfurt am main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n\n            assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.observeCompoundCities().first())\n\n            val storedKey = dataStore.data.first().asMap().keys.single().name\n            assertEquals(\"compound_cities\", storedKey)\n        }\n\n        assertTrue(file.exists())\n\n        withDataStore(file) { _, reopened ->\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), reopened.getCompoundCities())\n        }\n    }\n\n    @Test\n    fun `createDataStore(context) writes city prefs to filesDir datastore path`() = runBlocking {\n        val context = ApplicationProvider.getApplicationContext<Context>()\n        val expectedFile = File(context.filesDir, CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        if (expectedFile.exists()) {\n            expectedFile.delete()\n        }\n\n        val repo = CityPrefsRepository(CityPrefsRepository.createDataStore(context))\n        assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n\n        assertEquals(setOf(\"Frankfurt am Main\"), repo.getCompoundCities())\n        assertTrue(\"Файл составных городов не найден: $expectedFile\", expectedFile.isFile)\n        assertTrue(expectedFile.length() > 0)\n    }\n}\n")
+ right: Some("package de.spesen.app.data\n\nimport android.content.Context\nimport androidx.datastore.core.DataStore\nimport androidx.datastore.preferences.core.Preferences\nimport androidx.test.core.app.ApplicationProvider\nimport kotlinx.coroutines.CoroutineScope\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.SupervisorJob\nimport kotlinx.coroutines.cancelAndJoin\nimport kotlinx.coroutines.flow.first\nimport kotlinx.coroutines.runBlocking\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertTrue\nimport org.junit.Rule\nimport org.junit.Test\nimport org.junit.rules.TemporaryFolder\nimport org.junit.runner.RunWith\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.w3c.dom.Element\nimport java.io.File\nimport javax.xml.parsers.DocumentBuilderFactory\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35])\nclass CityPrefsRepositoryTest {\n\n    @get:Rule\n    val tempFolder = TemporaryFolder()\n\n    private fun newStoreFile(): File =\n        File(tempFolder.newFolder(), CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n\n    private suspend fun <T> withDataStore(\n        file: File,\n        block: suspend (DataStore<Preferences>, CityPrefsRepository) -> T,\n    ): T {\n        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n        return try {\n            val dataStore = CityPrefsRepository.createDataStore(file, scope)\n            val repository = CityPrefsRepository(dataStore)\n            block(dataStore, repository)\n        } finally {\n            scope.coroutineContext[Job]?.cancelAndJoin()\n        }\n    }\n\n    @Test\n    fun `empty store returns empty set from getCompoundCities and observeCompoundCities`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { _, repo ->\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertEquals(emptySet<String>(), repo.observeCompoundCities().first())\n        }\n    }\n\n    @Test\n    fun `addCompoundCity normalizes filters invalid entries deduplicates case-insensitively and persists across reopen`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { dataStore, repo ->\n            assertFalse(repo.addCompoundCity(\"\"))\n            assertFalse(repo.addCompoundCity(\"   \"))\n            assertFalse(repo.addCompoundCity(\", ,\"))\n            assertFalse(repo.addCompoundCity(\"Bonn\"))\n            assertFalse(repo.addCompoundCity(\"  Mainz  \"))\n            assertFalse(repo.addCompoundCity(\"Urlaub\"))\n            assertFalse(repo.addCompoundCity(\"Krank\"))\n            assertFalse(repo.addCompoundCity(\"Feiertag\"))\n            assertFalse(repo.addCompoundCity(\" Urlaub, \"))\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertTrue(dataStore.data.first().asMap().isEmpty())\n\n            assertTrue(repo.addCompoundCity(\"  frankfurt,  am   main  \"))\n            assertTrue(repo.addCompoundCity(\"Bad Kreuznach\"))\n            assertEquals(setOf(\"frankfurt am main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n\n            assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.observeCompoundCities().first())\n\n            val storedKey = dataStore.data.first().asMap().keys.single().name\n            assertEquals(\"compound_cities\", storedKey)\n        }\n\n        assertTrue(file.exists())\n\n        withDataStore(file) { _, reopened ->\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), reopened.getCompoundCities())\n        }\n    }\n\n    @Test\n    fun `createDataStore(context) writes city prefs to filesDir datastore path and is not excluded by backup rules`() = runBlocking {\n        assertEquals(\"city_prefs\", CityPrefsRepository.CITY_PREFS_DATASTORE_NAME)\n        assertEquals(\"city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n        assertEquals(\"datastore/city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        assertNotEquals(\n            SettingsRepository.PAIRING_BACKUP_EXCLUDE_PATH,\n            CityPrefsRepository.CITY_PREFS_BACKUP_PATH,\n        )\n\n        val context = ApplicationProvider.getApplicationContext<Context>()\n        val expectedFile = File(context.filesDir, CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        if (expectedFile.exists()) {\n            expectedFile.delete()\n        }\n\n        val repo = CityPrefsRepository(CityPrefsRepository.createDataStore(context))\n        assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n\n        assertEquals(setOf(\"Frankfurt am Main\"), repo.getCompoundCities())\n        assertTrue(\"Файл составных городов не найден: $expectedFile\", expectedFile.isFile)\n        assertTrue(expectedFile.length() > 0)\n\n        val actualRelativePath = expectedFile.relativeTo(context.filesDir).invariantSeparatorsPath\n        assertEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, actualRelativePath)\n        assertNotEquals(SettingsRepository.PAIRING_BACKUP_EXCLUDE_PATH, actualRelativePath)\n\n        val appMainDir = File(\n            System.getProperty(\"spesen.appMainDir\")\n                ?: error(\"Не задано systemProperty spesen.appMainDir\"),\n        )\n        val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }\n\n        val backupRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/backup_rules.xml\"))\n        val backupExcludes = backupRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until backupExcludes.length) {\n            val path = (backupExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(actualRelativePath, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(expectedFile.name, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n\n        val extractionRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/data_extraction_rules.xml\"))\n        val extractionExcludes = extractionRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until extractionExcludes.length) {\n            val path = (extractionExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(actualRelativePath, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(expectedFile.name, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n    }\n}\n")
+
+---- r_real_cases_match_expected stdout ----
+
+thread 'r_real_cases_match_expected' (36724) panicked at tests\edits972_test.rs:654:9:
+assertion `left == right` failed: R1_read_after_edits
+  left: {"f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/data/cityprefsrepositorytest.kt": FileSnapshot { path: "f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/data/cityprefsrepositorytest.kt", completeness: Full, content: Some("package de.spesen.app.data\n\nimport android.content.Context\nimport androidx.datastore.core.DataStore\nimport androidx.datastore.preferences.core.Preferences\nimport androidx.test.core.app.ApplicationProvider\nimport kotlinx.coroutines.CoroutineScope\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.SupervisorJob\nimport kotlinx.coroutines.cancelAndJoin\nimport kotlinx.coroutines.flow.first\nimport kotlinx.coroutines.runBlocking\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertTrue\nimport org.junit.Rule\nimport org.junit.Test\nimport org.junit.rules.TemporaryFolder\nimport org.junit.runner.RunWith\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.w3c.dom.Element\nimport java.io.File\nimport javax.xml.parsers.DocumentBuilderFactory\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35])\nclass CityPrefsRepositoryTest {\n\n    @get:Rule\n    val tempFolder = TemporaryFolder()\n\n    private fun newStoreFile(): File =\n        File(tempFolder.newFolder(), CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n\n    private suspend fun <T> withDataStore(\n        file: File,\n        block: suspend (DataStore<Preferences>, CityPrefsRepository) -> T,\n    ): T {\n        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n        return try {\n            val dataStore = CityPrefsRepository.createDataStore(file, scope)\n            val repository = CityPrefsRepository(dataStore)\n            block(dataStore, repository)\n        } finally {\n            scope.coroutineContext[Job]?.cancelAndJoin()\n        }\n    }\n\n    @Test\n    fun `constants are distinct from pairing exclusion path and backup rules do not exclude city prefs`() {\n        assertEquals(\"city_prefs\", CityPrefsRepository.CITY_PREFS_DATASTORE_NAME)\n        assertEquals(\"city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n        assertEquals(\"datastore/city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        assertNotEquals(\n            SettingsRepository.PAIRING_BACKUP_EXCLUDE_PATH,\n            CityPrefsRepository.CITY_PREFS_BACKUP_PATH,\n        )\n\n        val appMainDir = File(\n            System.getProperty(\"spesen.appMainDir\")\n                ?: error(\"Не задано systemProperty spesen.appMainDir\"),\n        )\n        val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }\n\n        val backupRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/backup_rules.xml\"))\n        val backupExcludes = backupRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until backupExcludes.length) {\n            val path = (backupExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n\n        val extractionRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/data_extraction_rules.xml\"))\n        val extractionExcludes = extractionRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until extractionExcludes.length) {\n            val path = (extractionExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n    }\n\n    @Test\n    fun `empty store returns empty set from getCompoundCities and observeCompoundCities`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { _, repo ->\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertEquals(emptySet<String>(), repo.observeCompoundCities().first())\n        }\n    }\n\n    @Test\n    fun `addCompoundCity normalizes filters invalid entries deduplicates case-insensitively and persists across reopen`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { dataStore, repo ->\n            assertFalse(repo.addCompoundCity(\"\"))\n            assertFalse(repo.addCompoundCity(\"   \"))\n            assertFalse(repo.addCompoundCity(\", ,\"))\n            assertFalse(repo.addCompoundCity(\"Bonn\"))\n            assertFalse(repo.addCompoundCity(\"  Mainz  \"))\n            assertFalse(repo.addCompoundCity(\"Urlaub\"))\n            assertFalse(repo.addCompoundCity(\"Krank\"))\n            assertFalse(repo.addCompoundCity(\"Feiertag\"))\n            assertFalse(repo.addCompoundCity(\" Urlaub, \"))\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertTrue(dataStore.data.first().asMap().isEmpty())\n\n            assertTrue(repo.addCompoundCity(\"  frankfurt,  am   main  \"))\n            assertTrue(repo.addCompoundCity(\"Bad Kreuznach\"))\n            assertEquals(setOf(\"frankfurt am main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n\n            assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.observeCompoundCities().first())\n\n            val storedKey = dataStore.data.first().asMap().keys.single().name\n            assertEquals(\"compound_cities\", storedKey)\n        }\n\n        assertTrue(file.exists())\n\n        withDataStore(file) { _, reopened ->\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), reopened.getCompoundCities())\n        }\n    }\n\n    @Test\n    fun `createDataStore(context) writes city prefs to filesDir datastore path`() = runBlocking {\n        val context = ApplicationProvider.getApplicationContext<Context>()\n        val expectedFile = File(context.filesDir, CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        if (expectedFile.exists()) {\n            expectedFile.delete()\n        }\n\n        val repo = CityPrefsRepository(CityPrefsRepository.createDataStore(context))\n        assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n\n        assertEquals(setOf(\"Frankfurt am Main\"), repo.getCompoundCities())\n        assertTrue(\"Файл составных городов не найден: $expectedFile\", expectedFile.isFile)\n        assertTrue(expectedFile.length() > 0)\n    }\n}\n"), partial_patches: [], conflicts: [], deleted: false }}
+ right: {"f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/data/cityprefsrepositorytest.kt": FileSnapshot { path: "f:/ai/spesen/android/app/src/test/kotlin/de/spesen/app/data/cityprefsrepositorytest.kt", completeness: Full, content: Some("package de.spesen.app.data\n\nimport android.content.Context\nimport androidx.datastore.core.DataStore\nimport androidx.datastore.preferences.core.Preferences\nimport androidx.test.core.app.ApplicationProvider\nimport kotlinx.coroutines.CoroutineScope\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.SupervisorJob\nimport kotlinx.coroutines.cancelAndJoin\nimport kotlinx.coroutines.flow.first\nimport kotlinx.coroutines.runBlocking\nimport org.junit.Assert.assertEquals\nimport org.junit.Assert.assertFalse\nimport org.junit.Assert.assertNotEquals\nimport org.junit.Assert.assertTrue\nimport org.junit.Rule\nimport org.junit.Test\nimport org.junit.rules.TemporaryFolder\nimport org.junit.runner.RunWith\nimport org.robolectric.RobolectricTestRunner\nimport org.robolectric.annotation.Config\nimport org.w3c.dom.Element\nimport java.io.File\nimport javax.xml.parsers.DocumentBuilderFactory\n\n@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [35])\nclass CityPrefsRepositoryTest {\n\n    @get:Rule\n    val tempFolder = TemporaryFolder()\n\n    private fun newStoreFile(): File =\n        File(tempFolder.newFolder(), CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n\n    private suspend fun <T> withDataStore(\n        file: File,\n        block: suspend (DataStore<Preferences>, CityPrefsRepository) -> T,\n    ): T {\n        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n        return try {\n            val dataStore = CityPrefsRepository.createDataStore(file, scope)\n            val repository = CityPrefsRepository(dataStore)\n            block(dataStore, repository)\n        } finally {\n            scope.coroutineContext[Job]?.cancelAndJoin()\n        }\n    }\n\n    @Test\n    fun `empty store returns empty set from getCompoundCities and observeCompoundCities`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { _, repo ->\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertEquals(emptySet<String>(), repo.observeCompoundCities().first())\n        }\n    }\n\n    @Test\n    fun `addCompoundCity normalizes filters invalid entries deduplicates case-insensitively and persists across reopen`() = runBlocking {\n        val file = newStoreFile()\n        withDataStore(file) { dataStore, repo ->\n            assertFalse(repo.addCompoundCity(\"\"))\n            assertFalse(repo.addCompoundCity(\"   \"))\n            assertFalse(repo.addCompoundCity(\", ,\"))\n            assertFalse(repo.addCompoundCity(\"Bonn\"))\n            assertFalse(repo.addCompoundCity(\"  Mainz  \"))\n            assertFalse(repo.addCompoundCity(\"Urlaub\"))\n            assertFalse(repo.addCompoundCity(\"Krank\"))\n            assertFalse(repo.addCompoundCity(\"Feiertag\"))\n            assertFalse(repo.addCompoundCity(\" Urlaub, \"))\n            assertEquals(emptySet<String>(), repo.getCompoundCities())\n            assertTrue(dataStore.data.first().asMap().isEmpty())\n\n            assertTrue(repo.addCompoundCity(\"  frankfurt,  am   main  \"))\n            assertTrue(repo.addCompoundCity(\"Bad Kreuznach\"))\n            assertEquals(setOf(\"frankfurt am main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n\n            assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.getCompoundCities())\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), repo.observeCompoundCities().first())\n\n            val storedKey = dataStore.data.first().asMap().keys.single().name\n            assertEquals(\"compound_cities\", storedKey)\n        }\n\n        assertTrue(file.exists())\n\n        withDataStore(file) { _, reopened ->\n            assertEquals(setOf(\"Frankfurt am Main\", \"Bad Kreuznach\"), reopened.getCompoundCities())\n        }\n    }\n\n    @Test\n    fun `createDataStore(context) writes city prefs to filesDir datastore path and is not excluded by backup rules`() = runBlocking {\n        assertEquals(\"city_prefs\", CityPrefsRepository.CITY_PREFS_DATASTORE_NAME)\n        assertEquals(\"city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME)\n        assertEquals(\"datastore/city_prefs.preferences_pb\", CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        assertNotEquals(\n            SettingsRepository.PAIRING_BACKUP_EXCLUDE_PATH,\n            CityPrefsRepository.CITY_PREFS_BACKUP_PATH,\n        )\n\n        val context = ApplicationProvider.getApplicationContext<Context>()\n        val expectedFile = File(context.filesDir, CityPrefsRepository.CITY_PREFS_BACKUP_PATH)\n        if (expectedFile.exists()) {\n            expectedFile.delete()\n        }\n\n        val repo = CityPrefsRepository(CityPrefsRepository.createDataStore(context))\n        assertTrue(repo.addCompoundCity(\"Frankfurt am Main\"))\n\n        assertEquals(setOf(\"Frankfurt am Main\"), repo.getCompoundCities())\n        assertTrue(\"Файл составных городов не найден: $expectedFile\", expectedFile.isFile)\n        assertTrue(expectedFile.length() > 0)\n\n        val actualRelativePath = expectedFile.relativeTo(context.filesDir).invariantSeparatorsPath\n        assertEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, actualRelativePath)\n        assertNotEquals(SettingsRepository.PAIRING_BACKUP_EXCLUDE_PATH, actualRelativePath)\n\n        val appMainDir = File(\n            System.getProperty(\"spesen.appMainDir\")\n                ?: error(\"Не задано systemProperty spesen.appMainDir\"),\n        )\n        val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }\n\n        val backupRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/backup_rules.xml\"))\n        val backupExcludes = backupRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until backupExcludes.length) {\n            val path = (backupExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(actualRelativePath, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(expectedFile.name, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n\n        val extractionRules = factory.newDocumentBuilder().parse(File(appMainDir, \"res/xml/data_extraction_rules.xml\"))\n        val extractionExcludes = extractionRules.getElementsByTagName(\"exclude\")\n        for (i in 0 until extractionExcludes.length) {\n            val path = (extractionExcludes.item(i) as Element).getAttribute(\"path\")\n            assertNotEquals(actualRelativePath, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_BACKUP_PATH, path)\n            assertNotEquals(expectedFile.name, path)\n            assertNotEquals(CityPrefsRepository.CITY_PREFS_DATASTORE_FILE_NAME, path)\n        }\n    }\n}\n"), partial_patches: [], conflicts: [], deleted: false }}
+
+---- r_real_r5_counts_four_replacements stdout ----
+
+thread 'r_real_r5_counts_four_replacements' (35768) panicked at tests\edits972_test.rs:742:13:
+assertion `left == right` failed: target left in file: "            ViewModelProvider.AndroidViewModelFactory.getInstance(activity1.application),"
+  left: 1
+ right: 0
+
+
+failures:
+    r_real_cases_match_expected
+    r_real_content_equals_agent_read
+    r_real_r2_line_count_matches_partial_read
+    r_real_r5_counts_four_replacements
+    s10_overlapping_targets_record_later_list_edit
+    s11_conflict_file_ignores_later_edits
+    s12_successive_calls_chain
+    s13_crlf_in_target_and_replacement_normalized
+    s14_partial_then_single_edit_keeps_order
+    s14_unknown_file_gets_partial_patch_per_edit
+    s16_non_string_target_uses_list
+    s1_edits_match_original_text_not_sequential
+    s1_replacement_text_is_not_searched_again
+    s2_target_replaces_all_occurrences
+    s3_result_follows_file_order_not_list_order
+    s4_adjacent_targets_are_not_overlap
+    s5_multibyte_text
+    s6_replacement_may_be_empty_and_target_whole_file
+    s7_target_not_found_keeps_content_and_records_that_edit
+    s8_empty_target_is_conflict
+    s9_first_failing_edit_in_list_order_is_recorded
+
+test result: FAILED. 5 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test edits972_test`
+error: 1 target failed:
+    `--test edits972_test`
