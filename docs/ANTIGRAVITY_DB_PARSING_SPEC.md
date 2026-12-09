@@ -1,7 +1,15 @@
 # Antigravity session DB — справочник инструментов и правила парсинга
 
-Документ для агента, который пишет/правит адаптер `src-tauri/src/adapters/antigravity`.
-Всё ниже выведено из реальных БД, а не из документации Antigravity. Где что-то не проверено — помечено **[НЕ ПРОВЕРЕНО]**.
+Документ описывает формат баз данных Google Antigravity и то, как их читает код AOI:
+- `src-tauri/src/engine/db_reader.rs` — безопасное чтение файла сессии `.db` через временный снимок (`SQLITE_OPEN_READ_ONLY`, см. [решение 0001](decisions/0001-read-only-session-db.md)): таблицы `trajectory_meta`, `steps`, `gen_metadata`, `executor_metadata` (`read_session_db`) и `trajectory_meta` + `trajectory_metadata_blob` (`read_session_identity`).
+- `src-tauri/src/engine/summaries.rs` — чтение таблицы `conversation_summaries` из отдельной базы `conversation_summaries.db` (подключается в `src-tauri/src/interfaces/session_ipc.rs`).
+- `src-tauri/src/engine/proto_wire.rs`, `src-tauri/src/engine/step_decoder.rs`, `src-tauri/src/engine/extras_decoder.rs` — разбор бинарных Protobuf-полей шагов (`steps.step_payload`).
+- `src-tauri/src/engine/telemetry.rs` — разбор телеметрии моделей из `gen_metadata` и запусков из `executor_metadata`.
+- `src-tauri/src/engine/session_rules.rs` — извлечение блока `<user_rules>` из `gen_metadata`.
+- `src-tauri/src/engine/subagent_links.rs`, `src-tauri/src/engine/discovery.rs`, `src-tauri/src/domain/types.rs` — связка «оркестратор ↔ саб-агенты», сканирование баз и доменные типы.
+- `src/analysis/auditCli.ts` и `src/analysis/audit.ts` — правила аудита, опирающиеся на `trajectory_type`, `session_rules` и статусы результата `6` и `7`.
+
+Всё ниже выведено из реальных БД и проверено по коду, а не взято из документации Antigravity. Где что-то не проверено — помечено **[НЕ ПРОВЕРЕНО]**.
 
 ## 0. Источники (фикстуры)
 
@@ -34,16 +42,60 @@
 
 ## 2. Схема БД
 
+Таблицы файла сессии `<cascade_id>.db` (или `<хеш>-<cascade_id>.db`):
+
 ```
-trajectory_meta(trajectory_id, cascade_id, trajectory_type, source)   -- 1 строка; у всех 7 БД type=4, source=1
+trajectory_meta(trajectory_id, cascade_id, trajectory_type, source)   -- 1 строка; наблюдение по 7 фикстурам: type=4, source=1 (в реальных базах trajectory_type бывает и 22 — ветка btw, см. ниже)
 steps(idx PK, step_type, status, has_subtrajectory, metadata, error_details,
       permissions, task_details, render_info, step_payload, step_format)
-gen_metadata(idx, data, size)             -- по записи на генерацию модели
-executor_metadata(idx, data)
-trajectory_metadata_blob(id='main', data) -- метаданные сессии; для саб-агента содержит тип/описание
-parent_references(idx, data)              -- во ВСЕХ 7 БД пуста (0 строк)
-battle_mode_infos(idx, data)              -- пуста
+gen_metadata(idx, data, size)             -- по записи на генерацию модели (телеметрия и блок <user_rules>)
+executor_metadata(idx, data)              -- по записи на запуск исполнителя (причина завершения, число вызовов)
+trajectory_metadata_blob(id='main', data) -- метаданные сессии (поле .5 — parent_cascade_id, поле .7 — workspace_uri)
+parent_references(idx, data)              -- в 7 фикстурах пуста (0 строк), но заполнена у веток btw и Fork; код AOI её не читает
+battle_mode_infos(idx, data)              -- пуста в фикстурах; код AOI её не читает
 ```
+
+Отдельная база сводок `conversation_summaries.db` (лежит в корне каталога Antigravity, по умолчанию `~/.gemini/antigravity/conversation_summaries.db`, см. ниже):
+
+```
+conversation_summaries(conversation_id, title, preview, step_count, last_modified_time,
+                       workspace_uris, agent_name, parent_conversation_id)
+```
+
+Какие таблицы и какие модули читают SQL-запросами:
+- `trajectory_meta`, `steps`, `gen_metadata`, `executor_metadata` — `read_session_from_snapshot` в `src-tauri/src/engine/db_reader.rs`.
+- `trajectory_meta`, `trajectory_metadata_blob` (`WHERE id = 'main'`) — `read_identity_from_snapshot` в `src-tauri/src/engine/db_reader.rs`.
+- `conversation_summaries` — `read_conversation_summaries` в `src-tauri/src/engine/summaries.rs`.
+
+### Отдельная база `conversation_summaries.db` и таблица `conversation_summaries`
+
+- **Где лежит:** файл `conversation_summaries.db` (`SUMMARIES_FILE_NAME` в `src-tauri/src/engine/summaries.rs`) находится в корне каждого каталога сканирования Antigravity (по умолчанию `~/.gemini/antigravity/conversation_summaries.db`, путь собирается через `root.join(SUMMARIES_FILE_NAME)` в `list_sessions_from_roots` модуля `src-tauri/src/interfaces/session_ipc.rs`).
+- **Как читается:** `read_conversation_summaries` (`src-tauri/src/engine/summaries.rs`) делает временный снимок через `create_snapshot` и открывает его в режиме только чтения (`SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_NO_MUTEX`, [решение 0001](decisions/0001-read-only-session-db.md)). Отсутствие файла не считается ошибкой (`Ok(None)`).
+- **Что код берёт из `conversation_summaries`:** столбцы `conversation_id`, `title`, `preview`, `step_count`, `last_modified_time` (парсится функцией `parse_summary_time` в `last_modified_unix_ms`), `workspace_uris` (JSON-массив строк через `parse_workspace_uris`), `agent_name`, `parent_conversation_id` (пустая строка → `None`). Данные возвращаются в структуре `ConversationInfo` внутри `SessionSummaryDto.info` (`src-tauri/src/interfaces/session_ipc.rs`); битые строки не валят список, а фиксируются в `SummaryRowProblem` (`code: "summary_row"`).
+
+### Типы траекторий (`trajectory_type`) и побочные ветки btw
+
+Наблюдение «у всех 7 БД type=4» относится только к исходным 7 фикстурам §0, а не является общим правилом для всех баз Antigravity. По данным реальных сессий известны два значения `trajectory_type`:
+- `4` — обычная сессия (корневая, саб-агент или Fork-ветка).
+- `22` — побочная ветка btw («by the way», побочный вопрос внутри диалога).
+
+**Значение для аудита (`src/analysis/auditCli.ts`, [решение 0007](decisions/0007-btw-branches-no-db-rules.md)):** ветка btw наследует историю шагов родителя, но блок `<user_rules>` в её `gen_metadata` относится только к ходу btw и не содержит правил папки проекта. Поэтому при `trajectoryType === BTW_TRAJECTORY_TYPE` (`22`) функция `applySessionInputs` в `src/analysis/auditCli.ts` не берёт правила проекта из `session_rules` базы (чтобы не получать ложные `contradicted`), а при наличии `ruleReader` использует резервный сбор правил с диска (`autoLoadedRulePaths`).
+
+### Таблица `gen_metadata`: правила `<user_rules>` и телеметрия
+
+- **Правила `<user_rules>` (`src-tauri/src/engine/session_rules.rs`):** функция `extract_session_rules` ищет первую строку `gen_metadata`, в бинарном поле `data` которой есть полный блок `<user_rules>` … `</user_rules>`, и разбирает его в `parse_user_rules` → `SessionRules`:
+  - `injected` — уникальные имена правил из строк `<RULE[имя]>`;
+  - `excluded` — пункты списка `- ...` после фразы `exceeded the rules token budget` (правила, не влезшие в бюджет токенов);
+  - `conditional` — пункты списка `- ...` (часть до `": "`) после фразы `are conditional rules` (условные правила).
+  - Результат передаётся в `SessionDetailsDto.session_rules` (`src-tauri/src/interfaces/session_ipc.rs`) и используется в `src/analysis/auditCli.ts` (`applySessionInputs`) и `src/analysis/loadedClaims.ts`.
+- **Телеметрия моделей (`src-tauri/src/engine/telemetry.rs`):** `decode_generator_row` разбирает Protobuf-сообщение `CortexStepGeneratorMetadata` в `gen_metadata.data` (`.1` — `ChatModelMetadata`: `.3` `model_enum`, `.4` `ModelUsageStats` со счётчиками токенов `.2` input / `.3` output / `.4` cache_write / `.5` cache_read / `.9` thinking_output / `.10` response_output, `.9.10` `ContextWindowMetadata` с `.1` `estimated_tokens_used` / `.2` `truncation_reason` / `.4` `max_context_tokens`, `.11` `time_to_first_token`, `.12` `streaming_duration`, `.14` `retries`, `.19` `response_model`, `.21` `display_name`; `.2` — `step_indices`; `.5` — `error`). Аналогично `decode_executor_row` разбирает `executor_metadata.data` (`.1` `termination_reason`, `.2` `generator_invocations`, `.3` `last_step_idx`, `.12` `execution_error`). Неразобранные строки сохраняются в `SessionTelemetry.undecoded`.
+
+### Таблица `parent_references` и Fork
+
+В 7 базовых фикстурах §0 таблица `parent_references` пуста (0 строк), однако это не общее правило: в реальных базах Antigravity она заполнена у побочных веток btw и у веток Fork (ответвление разговора).
+
+- **Что делает код сейчас:** `src-tauri/src/engine/db_reader.rs` таблицу `parent_references` не читает; ветка Fork разбирается как обычная сессия (см. [решение 0013](decisions/0013-fork-not-supported.md)).
+- **Что известно о полях `parent_references` для Fork ([решение 0013](decisions/0013-fork-not-supported.md)):** у ветки Fork `trajectory_type = 4` и свой `trajectory_id`, в `trajectory_metadata_blob` нет поля `5` (`parent_cascade_id`), поэтому AOI не считает её саб-агентом; строка в `parent_references` хранит ссылку на родителя — поле `1` (`trajectory_id` родителя), поле `2` (номер последнего шага родителя, точка ответвления), поле `6` (`cascade_id` родителя). Первые шаги Fork-ветки скопированы у родителя байт в байт, поэтому аудит такой ветки сейчас приписывает ей действия родителя.
 
 Наблюдения:
 - `step_format` везде `0`.
@@ -76,6 +128,8 @@ battle_mode_infos(idx, data)              -- пуста
 | 7 | ошибка выполнения | `error_details` заполнен |
 
 В метаданных шага `.26.1` лежит таймлайн переходов статуса — повторяющиеся пары `(код, Timestamp)`. Наблюдались коды 1, 2, 3, 7, 8. Обычный путь `1→2→3`, ошибочный `1→2→7`. Что значат 1, 2 и 8 по отдельности — **[НЕ ПРОВЕРЕНО]**, не завязывать логику на них.
+
+**Влияние статусов 6 и 7 на учёт доступа к файлам ([решение 0008](decisions/0008-failed-file-access-not-counted.md)):** вызовы чтения и записи файлов со статусом результата `6` или `7` не засчитываются ни как чтение, ни как запись — файл на диске не читался и не изменялся (`isFailedToolStatus` в `extractFileAccesses` модуля `src/analysis/audit.ts`, а также пропуск статусов `6` и `7` в `src/analysis/codeLayers.ts` и `src/analysis/behavior.ts`). Для ожидающих/выполняющихся шагов со статусами `1` и `2` декодер `src-tauri/src/engine/step_decoder.rs` допускает пустой текст результата.
 
 ---
 
@@ -172,7 +226,9 @@ else                                → OK
 ## 6. Идентификация сессии и связи родитель → саб-агент
 
 ### 6.1 Корневая или саб-агент
-`trajectory_meta` и `parent_references` **не помогают** (одинаковы). Смотреть **шаг 0**:
+В базовых 7 фикстурах `trajectory_meta` и `parent_references` одинаковы, но для идентификации саб-агента в коде AOI используются два источника:
+- `trajectory_metadata_blob` (`id = 'main'`), поле `.5` — `parent_cascade_id` (`read_identity_from_snapshot` в `src-tauri/src/engine/db_reader.rs`). У саб-агента поле заполнено; у корневой сессии и у Fork-ветки его нет ([решение 0013](decisions/0013-fork-not-supported.md)).
+- Шаг `0` в `steps`:
 
 | | Корневая | Саб-агент |
 |---|---|---|
@@ -181,8 +237,8 @@ else                                → OK
 | отправитель (`.114.4.3`) | — | cascade_id родителя |
 
 ### 6.2 Тип и роль саб-агента
-`trajectory_metadata_blob.data`: `.4.1` — тип (`research`, `self`, `image-generator`, `test-reader`), `.4.8` — описание, `.2.1` — время создания (unix), `.1.1` — workspace URI.
-Роль («Root Directory Auditor») берётся из `Role` в аргументах родительского `invoke_subagent`.
+`trajectory_metadata_blob.data`: в фикстурах наблюдались `.4.1` — тип (`research`, `self`, `image-generator`, `test-reader`), `.4.8` — описание, `.2.1` — время создания (unix), `.1.1` — workspace URI; в рабочем коде `read_identity_from_snapshot` (`src-tauri/src/engine/db_reader.rs`) из этого блоба читаются поле `.5` (`parent_cascade_id`) и поле `.7` (`workspace_uri`).
+Роль («Root Directory Auditor») берётся из `Role` в аргументах родительского `invoke_subagent` (`src-tauri/src/engine/subagent_links.rs`) и из дескрипторов в `brain/` (`src-tauri/src/engine/discovery.rs`).
 
 ### 6.3 Какой ключ использовать
 | Идентификатор | Пример (self) | Использовать |
@@ -298,8 +354,9 @@ R: таймер сработал — `Finished waiting N seconds.` + `.148` + с
 
 ## 10. Что не покрыто **[НЕ ПРОВЕРЕНО]**
 
-- Вложенные саб-агенты (агент запускает агента).
-- Смысл счётчиков токенов в `.5.9` и `gen_metadata`.
+- Вложенные саб-агенты (агент запускает агента) в базовых фикстурах §0 не представлены (проверка делегирования сабов-посредников первого уровня поддержана в `src/analysis/subagentCheck.ts` и `src/analysis/mcpSubagents.ts`).
+- Смысл счётчиков токенов в `.5.9` (`steps.metadata`) по-прежнему не декодируется кодом (счётчики токенов и контекста в `gen_metadata` и `executor_metadata` декодируются в `src-tauri/src/engine/telemetry.rs`).
+- Чтение таблицы `parent_references` и отсечение унаследованных шагов для Fork-веток не реализованы ([решение 0013](decisions/0013-fork-not-supported.md)).
 - Назначение кодов `1`, `2`, `8` в таймлайне статусов и `.5.3`.
 - Инструменты `browser` и `generative_ui`, упомянутые в конфигурации, ни разу не вызывались.
 - Сессия, оборванная посреди работы без штатного завершения (известный случай из BUG-002).
