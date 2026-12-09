@@ -131,13 +131,14 @@ Get-Content -Raw "$HOME\.gemini\config\mcp_config.json" | ConvertFrom-Json | Out
 
 **Как понять, что шаг удался:**
 
-1. Агент видит все **шесть** инструментов сервера `aoi` (список задан в `src/analysis/mcpServer.ts`):
+1. Агент видит все **семь** инструментов сервера `aoi` (список задан в `src/analysis/mcpServer.ts`):
    - `audit_session`
    - `list_sessions`
    - `list_subagents`
    - `check_subagent`
    - `check_all_subagents`
    - `get_steps`
+   - `report_aoi_mistake`
 2. Вызов `list_sessions` вернул JSON с полями `dir`, `total` и списком `sessions` (даже если список пустой, когда сохранённых сессий ещё нет — главное, что нет ошибки).
 
 ---
@@ -231,7 +232,7 @@ cargo build --release --bin aoi_dump --manifest-path src-tauri/Cargo.toml
 
 ### Ошибка `Не удалось прочитать папку «…»: …` или `Сессия <id> не найдена: <путь>`
 
-Источники текста: `src/analysis/mcpServer.ts` (для `list_sessions`), `src/analysis/mcpSubagents.ts` (для `list_subagents`, `check_subagent`, `check_all_subagents`, `get_steps`).
+Источники текста: `src/analysis/mcpServer.ts` (для `list_sessions`), `src/analysis/mcpSubagents.ts` (для `list_subagents`, `check_subagent`, `check_all_subagents`, `get_steps`), `src/analysis/mcpFeedback.ts` (для `report_aoi_mistake`).
 
 **Что это значит:** папка `~/.gemini/antigravity/conversations` (или переданный `dir`) не существует, либо в ней нет файла `<id>.db`.
 

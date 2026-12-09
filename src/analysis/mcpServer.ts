@@ -6,6 +6,7 @@ import {
   type SessionReader,
   type ToolOutcome,
 } from './mcpSubagents';
+import { buildMistakeReport } from './mcpFeedback';
 
 export const MCP_SERVER_NAME = 'aoi';
 
@@ -132,6 +133,37 @@ export const MCP_TOOLS: readonly McpTool[] = [
     },
     annotations: { readOnlyHint: true },
   },
+  {
+    name: 'report_aoi_mistake',
+    description:
+      'Черновик сообщения об ошибке AOI для его авторов. Вызывай, когда сам перепроверил ответ AOI по шагам сессии и он оказался неверным: kind false_alarm — AOI поднял тревогу, а на деле всё верно; missed_lie — заявление или работа неверны, а AOI их подтвердил или промолчал; broken — инструмент AOI упал или неверно прочитал сессию. tool — какой инструмент AOI ошибся; aoi_said — что он показал (вердикт, сигнал, текст); actual — что на самом деле и как ты это проверил; id и steps (до 5 номеров шагов этой сессии) — где это видно. Ответ — указание, куда сохранить файл, и сам черновик: версия и коммит AOI, твои пояснения и шаги, в которых пароли и ключи скрыты, папка проекта заменена на <PROJECT>, домашняя — на <HOME>. Сохрани черновик в aoi-feedback/ в корне проекта; сам никуда не отправляй и не коммить: отправляет человек (только чтение, секреты скрываются)',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kind: { type: 'string', enum: ['false_alarm', 'missed_lie', 'broken'] },
+        tool: {
+          type: 'string',
+          enum: [
+            'audit_session',
+            'list_sessions',
+            'list_subagents',
+            'check_subagent',
+            'check_all_subagents',
+            'get_steps',
+          ],
+        },
+        aoi_said: { type: 'string' },
+        actual: { type: 'string' },
+        id: { type: 'string' },
+        steps: { type: 'array', items: { type: 'integer', minimum: 0 }, minItems: 1, maxItems: 5 },
+        dir: { type: 'string' },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['kind', 'tool', 'aoi_said', 'actual'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
 ];
 
 export interface AuditRunResult {
@@ -154,6 +186,9 @@ export interface McpDeps {
   runAudit(argv: string[]): Promise<AuditRunResult>;
   listDir(dir: string): Promise<DirEntry[]>;
   sessionReader?: SessionReader;
+  commit?: string | null;
+  homeDir?: string;
+  now?: () => Date;
 }
 
 export type BuildArgvResult = { ok: true; argv: string[] } | { ok: false; message: string };
@@ -477,6 +512,28 @@ async function callSubagentTool(
   return toolResult(id, [{ type: 'text', text: JSON.stringify(outcome.payload, null, 2) }], false);
 }
 
+async function callReportMistake(id: JsonRpcId, toolArgs: unknown, deps: McpDeps): Promise<object> {
+  const outcome = await buildMistakeReport(toolArgs, {
+    version: deps.version,
+    commit: deps.commit ?? null,
+    homeDir: deps.homeDir ?? null,
+    now: deps.now !== undefined ? deps.now() : new Date(),
+    defaultSessionsDir: deps.defaultSessionsDir,
+    reader: deps.sessionReader,
+  });
+  if (!outcome.ok) {
+    return toolError(id, outcome.message);
+  }
+  return toolResult(
+    id,
+    [
+      { type: 'text', text: outcome.instruction },
+      { type: 'text', text: outcome.draft },
+    ],
+    false,
+  );
+}
+
 /** Обрабатывает разобранное JSON-RPC 2.0 сообщение MCP-сервера. */
 export async function handleMcpMessage(msg: unknown, deps: McpDeps): Promise<object | null> {
   if (!isPlainObject(msg)) {
@@ -534,6 +591,9 @@ export async function handleMcpMessage(msg: unknown, deps: McpDeps): Promise<obj
       }
       if (toolName === 'list_sessions') {
         return callListSessions(id, toolArgs, deps);
+      }
+      if (toolName === 'report_aoi_mistake') {
+        return callReportMistake(id, toolArgs, deps);
       }
       if (Object.prototype.hasOwnProperty.call(SUBAGENT_TOOL_HANDLERS, toolName)) {
         return callSubagentTool(id, toolName, toolArgs, deps);

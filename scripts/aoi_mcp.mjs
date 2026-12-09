@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
@@ -38,6 +38,19 @@ const { handleMcpLine } = await import(
 );
 
 const pkg = JSON.parse(readFileSync(resolve(ROOT_DIR, 'package.json'), 'utf8'));
+
+function gitCommit() {
+  try {
+    const out = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return /^[0-9a-f]{40}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
 
 function runAudit(argv) {
   return new Promise((resolvePromise, rejectPromise) => {
@@ -217,6 +230,9 @@ async function main() {
     runAudit,
     listDir,
     sessionReader: { fileExists, readSession, readText },
+    commit: gitCommit(),
+    homeDir: homedir(),
+    now: () => new Date(),
   };
 
   process.stdin.setEncoding('utf8');

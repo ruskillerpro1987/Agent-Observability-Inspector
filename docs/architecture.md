@@ -96,7 +96,7 @@ flowchart TD
 - Как и CLI, использует `registerHooks` из `node:module` (Node.js 24+) для прямого импорта `src/analysis/mcpServer.ts`.
 - Поддерживает протокол MCP поверх JSON-RPC 2.0 (`NDJSON` через `stdin`/`stdout`), версии протокола `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` (по умолчанию `2025-11-25`).
 - Папка сессий по умолчанию: `~/.gemini/antigravity/conversations` (`scripts/aoi_mcp.mjs`).
-- Предоставляет 6 read-only инструментов (`audit_session`, `list_sessions`, `list_subagents`, `check_subagent`, `check_all_subagents`, `get_steps`).
+- Предоставляет 7 read-only инструментов (`audit_session`, `list_sessions`, `list_subagents`, `check_subagent`, `check_all_subagents`, `get_steps`, `report_aoi_mistake`).
 - Для `audit_session` запускает дочерний процесс `scripts/aoi_audit.mjs` (таймаут 600 с); для инструментов сабов и шагов вызывает `aoi_dump` через `resolveDumpCommand` (таймаут 120 с, при превышении возвращает ошибку `aoi_dump не ответил за 120 с`). Секреты маскируются всегда, строки длиннее `max_chars` (по умолчанию 2000, предел `100..20000`) обрезаются с пометкой `…[+N]`.
 
 ### 2.6. Окно приложения (React + Tauri) и демо-стенд
@@ -167,6 +167,7 @@ flowchart TD
 - `src/analysis/integrity.ts` — проверка целостности доказательств (правка журналов `RUN_LOG` / `*_RESULTS.md` в обход скриптов, повторное использование номеров мутаций, расхождения описаний и скрытые выжившие мутации) для `src/analysis/audit.ts`.
 - `src/analysis/loadedClaims.ts` — разбор и проверка строк «Загружено: …» в отчёте агента с учётом диапазонов чтения, глобов папок и автоправил для `src/analysis/audit.ts`.
 - `src/analysis/mcpServer.ts` — протокол JSON-RPC 2.0 / MCP (`MCP_TOOLS`, `buildAuditArgv`, `handleMcpMessage`, `handleMcpLine`): описания и маршрутизация всех 6 read-only инструментов сервера для `scripts/aoi_mcp.mjs` (см. раздел 2.5).
+- `src/analysis/mcpFeedback.ts` — обработчик MCP-инструмента `report_aoi_mistake`: черновик сообщения об ошибке AOI (версия и коммит AOI, пояснения агента, до 5 шагов сессии; секреты скрыты, папка проекта и домашняя папка заменены на `<PROJECT>` и `<HOME>`). Файл не пишет: черновик сохраняет агент, отправляет человек.
 - `src/analysis/mcpSubagents.ts` — обработчики MCP-инструментов `list_subagents`, `check_subagent`, `check_all_subagents` и `get_steps`, загрузка баз сабов и их сабов-посредников, маскировка секретов и обрезка длинных строк (`limitStrings`).
 - `src/analysis/orchestratorReview.ts` — сборка сводной проверки оркестратора (`buildOrchestratorReview`, `neededDelegateIds`) по его саб-агентам и хронологии событий для вкладки «Сабы» окна AOI.
 - `src/analysis/paths.ts` — нормализация путей и URI (`normalizePath`, `pathKey`), проверка принадлежности корню (`isInside`, `relativeTo`) и сопоставление масок (`matchesGlob`) для модулей аудита.
