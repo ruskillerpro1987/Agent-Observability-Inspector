@@ -1,0 +1,19 @@
+
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 106 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.41 kB │ gzip:   0.28 kB
+dist/assets/codicon-CMYWzYni.ttf  149.51 kB
+dist/assets/index-CX8cTdlu.css     50.24 kB │ gzip:   9.93 kB
+dist/assets/index-CzDzflWV.js     520.09 kB │ gzip: 162.66 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.84s
