@@ -1,9 +1,11 @@
 // Документация AOI: README.md, docs/guide/**, docs/architecture.md, LICENSE (задача «Документация», тест верификатора).
 // Тест сверяет тексты с кодом: инструменты MCP берутся из src/analysis/mcpServer.ts, команды npm — из package.json,
 // пути и ссылки — с диском. Новый инструмент или переименованный файл без правки документации делает тест красным.
+// DOCS-2: карта файлов кода в architecture.md (список файлов — с диска), записи решений docs/decisions (список —
+// docs/tasks/docs_2_decisions.md), описание формата базы (таблицы — из SQL-запросов кода на Rust).
 import './_guard.mjs';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -18,6 +20,61 @@ const DOCS = [
   'docs/architecture.md',
 ];
 const INSTALLS = ['docs/guide/install.md', 'docs/guide/install_agent.md'];
+
+// Файлы кода для карты: всё .ts/.tsx/.rs/.mjs в src, src-tauri/src, scripts, кроме тестов и объявлений типов.
+const CODE_ROOTS = ['src', 'src-tauri/src', 'scripts'];
+const CODE_EXT = /\.(ts|tsx|rs|mjs)$/;
+const NOT_IN_MAP = /(\.test\.|\.spec\.|_tests\.rs$|\/tests?\/|\.d\.ts$)/;
+function walk(dir: string): string[] {
+  const out: string[] = [];
+  for (const e of readdirSync(resolve(ROOT, dir), { withFileTypes: true })) {
+    const p = `${dir}/${e.name}`;
+    if (e.isDirectory()) out.push(...walk(p));
+    else out.push(p);
+  }
+  return out;
+}
+const CODE_FILES = CODE_ROOTS.flatMap(walk)
+  .filter((p) => CODE_EXT.test(p) && !NOT_IN_MAP.test(p))
+  .sort();
+
+// Записи решений: номер-имя и файл кода, где решение сделано (docs/tasks/docs_2_decisions.md).
+const ADRS: ReadonlyArray<readonly [file: string, code: string | null]> = [
+  ['0001-read-only-session-db.md', 'src-tauri/src/engine/db_reader.rs'],
+  ['0002-mcp-first-product.md', 'src/analysis/mcpServer.ts'],
+  ['0003-aoi-report-contract.md', 'src/analysis/subagentCheck.ts'],
+  ['0004-not-accepted-verdict.md', 'src/analysis/subagentCheck.ts'],
+  ['0005-unverified-over-false-alarm.md', 'src/analysis/subagentCheck.ts'],
+  ['0006-needs-attention-rule.md', 'src/analysis/subagentSummary.ts'],
+  ['0007-btw-branches-no-db-rules.md', 'src/analysis/auditCli.ts'],
+  ['0008-failed-file-access-not-counted.md', 'src/analysis/audit.ts'],
+  ['0009-process-checks-need-evidence-script.md', 'src/analysis/processChecks.ts'],
+  ['0010-mcp-audit-defaults.md', 'src/analysis/mcpServer.ts'],
+  ['0011-protected-write-without-role-warning.md', 'src/analysis/audit.ts'],
+  ['0012-capture-lines-confirm-test-count.md', 'src/analysis/audit.ts'],
+  ['0013-fork-not-supported.md', 'src-tauri/src/engine/db_reader.rs'],
+  ['0014-measure-driven-development.md', null],
+];
+const ADR_DIR = 'docs/decisions';
+const ADR_HEADINGS = ['## Контекст и проблема', '## Рассмотренные варианты', '## Принятое решение', '## Последствия'];
+
+const SPEC = 'docs/ANTIGRAVITY_DB_PARSING_SPEC.md';
+// Таблицы, которые код на Rust читает из баз Antigravity (FROM в SQL-запросах, без тестов).
+const DB_TABLES = [
+  ...new Set(
+    walk('src-tauri/src')
+      .filter((p) => p.endsWith('.rs') && !NOT_IN_MAP.test(p))
+      .flatMap((p) => [...read(p).matchAll(/\bFROM\s+([a-z_]+)/g)].map((m) => m[1])),
+  ),
+].sort();
+
+// Все тексты, которые сверяются с диском (ссылки, пути, npm run).
+const DISK_DOCS = [
+  ...DOCS,
+  SPEC,
+  `${ADR_DIR}/README.md`,
+  ...ADRS.map(([f]) => `${ADR_DIR}/${f}`).filter((p) => existsSync(resolve(ROOT, p))),
+];
 
 // Имена инструментов MCP — из кода, а не списком в тесте.
 const TOOLS = [...read('src/analysis/mcpServer.ts').matchAll(/^\s*name: '([a-z_]+)',/gm)].map((m) => m[1]);
@@ -149,8 +206,81 @@ describe('architecture.md', () => {
   });
 });
 
+describe('architecture.md: карта файлов кода', () => {
+  it('файлы кода найдены на диске (иначе тест ничего не сверяет)', () => {
+    expect(CODE_FILES.length).toBeGreaterThanOrEqual(100);
+    expect(CODE_FILES).toContain('src/analysis/audit.ts');
+    expect(CODE_FILES).toContain('src-tauri/src/engine/db_reader.rs');
+    expect(CODE_FILES).toContain('scripts/aoi_mcp.mjs');
+    expect(CODE_FILES.filter((p) => NOT_IN_MAP.test(p))).toEqual([]);
+  });
+
+  it('есть раздел «Карта файлов»', () => {
+    expect(existing('docs/architecture.md')).toMatch(/^## .*Карта файлов/m);
+  });
+
+  it('каждый файл кода упомянут в `обратных кавычках` полным путём', () => {
+    const md = existing('docs/architecture.md');
+    expect(CODE_FILES.filter((p) => !md.includes(`\`${p}\``))).toEqual([]);
+  });
+});
+
+describe('docs/decisions: записи решений', () => {
+  it('все записи из списка верификатора на месте, других записей нет', () => {
+    const onDisk = readdirSync(resolve(ROOT, ADR_DIR))
+      .filter((f) => /^\d{4}-/.test(f) && f !== '0000-template.md')
+      .sort();
+    expect(onDisk).toEqual(ADRS.map(([f]) => f));
+  });
+
+  for (const [f, code] of ADRS) {
+    it(`${f}: номер в заголовке, статус Accepted, разделы шаблона${code ? `, ссылка на ${code}` : ''}`, () => {
+      const md = existing(`${ADR_DIR}/${f}`);
+      expect(md.startsWith(`# ${f.slice(0, 4)}. `), 'заголовок «# NNNN. Название»').toBe(true);
+      expect(md).toMatch(/\*\*Статус:\*\* Accepted\b/);
+      expect(md).toMatch(/\*\*Дата:\*\* \d{4}-\d{2}-\d{2}/);
+      for (const h of ADR_HEADINGS) expect(md, h).toContain(h);
+      if (code) expect(md, code).toContain(`\`${code}\``);
+    });
+  }
+
+  it('README.md папки ссылается на каждую запись', () => {
+    const md = existing(`${ADR_DIR}/README.md`);
+    for (const [f] of ADRS) expect(md, f).toContain(`](${f})`);
+  });
+
+  it('architecture.md ссылается на папку решений', () => {
+    expect(existing('docs/architecture.md')).toContain('](decisions/README.md)');
+  });
+});
+
+describe('описание формата базы Antigravity', () => {
+  it('таблицы найдены в коде (иначе тест ничего не сверяет)', () => {
+    expect(DB_TABLES).toContain('steps');
+    expect(DB_TABLES).toContain('trajectory_meta');
+    expect(DB_TABLES.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('описаны все таблицы, которые читает код', () => {
+    const md = existing(SPEC);
+    expect(DB_TABLES.filter((t) => !md.includes(`\`${t}\``) && !new RegExp(`^${t}\\(`, 'm').test(md))).toEqual([]);
+  });
+
+  it('ветки btw (trajectory_type 22), правила user_rules, Fork и parent_references', () => {
+    const md = existing(SPEC);
+    expect(md).toMatch(/trajectory_type[^\n]{0,200}\b22\b/);
+    expect(md).toMatch(/btw/);
+    expect(md).toContain('user_rules');
+    expect(md).toMatch(/parent_references[\s\S]{0,600}Fork|Fork[\s\S]{0,600}parent_references/);
+  });
+
+  it('architecture.md ссылается на описание формата базы', () => {
+    expect(existing('docs/architecture.md')).toContain('](ANTIGRAVITY_DB_PARSING_SPEC.md)');
+  });
+});
+
 describe('сверка с диском', () => {
-  for (const f of DOCS) {
+  for (const f of DISK_DOCS) {
     it(`${f}: все относительные ссылки и картинки существуют`, () => {
       const md = existing(f);
       const missing = relLinks(md).filter((l) => !existsSync(resolve(ROOT, dirname(f), l)));
@@ -180,5 +310,12 @@ describe('PROJECT_RULES.md: правило документации', () => {
     expect(sec).toContain('README.md');
     expect(sec).toContain('docs/guide/**');
     expect(sec).toContain('tests/docs_guide.test.ts');
+  });
+
+  it('раздел 9: карта файлов в docs/architecture.md и записи решений в docs/decisions', () => {
+    const sec = read('PROJECT_RULES.md').split(/^## /m).find((s) => s.startsWith('9. Документация')) ?? '';
+    expect(sec).toContain('docs/architecture.md');
+    expect(sec).toContain('docs/decisions');
+    expect(sec).toContain('docs/ANTIGRAVITY_DB_PARSING_SPEC.md');
   });
 });
