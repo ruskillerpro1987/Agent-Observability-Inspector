@@ -269,3 +269,29 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-9839 — CLEANUP-1 verify_task
+- Время: 2026-12-09T21:23:47.132Z · длительность 0.3s
+- HEAD: `f981009` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base b420be1 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9839.log` (sha256 ef2f68dba48a8630)
+
+```text
+Задача b420be1..f981009 · последний коммит с кодом 7663cf2 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-9835 на 7663cf2: 5123 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-9836 на 7663cf2: 469 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-9837 на 7663cf2: 5123 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-9838 на 7663cf2: 469 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 5
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «npm run typecheck» не применима: файлы src/**, tests/**, scripts/aoi_audit.mjs, scripts/repo_reader.mjs, scripts/repo_reader.d.mts, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+~ обязательная команда «npm run build» не применима: файлы src/**, tests/**, scripts/aoi_audit.mjs, scripts/repo_reader.mjs, scripts/repo_reader.d.mts, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
