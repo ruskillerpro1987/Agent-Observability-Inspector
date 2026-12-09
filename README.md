@@ -1,6 +1,8 @@
 <div align="center">
 
 <img src="docs/assets/logo.svg" width="120" alt="AOI">
+&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/ruskillerpro1987/aoi-starter-project-template" title="Шаблон проекта с проверкой через AOI: открыть репозиторий"><img src="docs/assets/starter-logo.svg" width="120" alt="aoi-starter"></a>
 
 # Agent Observability Inspector (AOI)
 
@@ -12,6 +14,8 @@
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white)
 ![Rust · Tauri](https://img.shields.io/badge/Rust_%C2%B7_Tauri-v2-CE422B?logo=rust&logoColor=white)
 ![license](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-blue)
+
+[![Шаблон проекта — открыть репозиторий](https://img.shields.io/badge/%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0_%E2%80%94_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C_%D1%80%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B9-1F6FEB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ruskillerpro1987/aoi-starter-project-template)
 
 </div>
 
@@ -97,6 +101,8 @@ flowchart LR
 
 - **[Установка для человека](docs/guide/install.md)** — пошаговые команды в PowerShell, настройка `~/.gemini/config/mcp_config.json`, проверка подключения и разбор частых ошибок.
 - **[Установка для ИИ-агента](docs/guide/install_agent.md)** — можно поручить установку ИИ-агенту: дайте ему этот файл, и он по шагам склонирует репозиторий, соберёт `aoi_dump`, аккуратно добавит сервер `aoi` в конфиг и проверит работу после перезапуска.
+
+Готовый проект, где оркестратор принимает работу саб-агентов только после проверки AOI, — шаблон **[aoi-starter-project-template](https://github.com/ruskillerpro1987/aoi-starter-project-template)**.
 
 ## Окно AOI и демо-стенд
 
