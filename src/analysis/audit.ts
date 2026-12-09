@@ -474,6 +474,7 @@ const EXIT_PREFIX_NEW = 'Command exited with code ';
 const EXIT_PREFIX_OLD = 'The command exited with code ';
 const CREATED_AT_PREFIX = 'Created At: ';
 const COMPLETED_AT_PREFIX = 'Completed At: ';
+const DURATION_LINE_RE = /^Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|µs|ns|m|s))+$/;
 const I32_MIN = -2147483648;
 const I32_MAX = 2147483647;
 
@@ -517,7 +518,11 @@ export function parseExitCodeFromText(text: string): number | null {
     if (/^[ \t]*$/.test(line)) {
       continue;
     }
-    if (line.startsWith(CREATED_AT_PREFIX) || line.startsWith(COMPLETED_AT_PREFIX)) {
+    if (
+      line.startsWith(CREATED_AT_PREFIX) ||
+      line.startsWith(COMPLETED_AT_PREFIX) ||
+      DURATION_LINE_RE.test(line)
+    ) {
       continue;
     }
     let tail: string | null = null;
@@ -1130,6 +1135,10 @@ function preprocessGitStatusOutput(rawOutput: string): {
 
   cleanOut = cleanOut.replace(
     /^\s*Created At:[^\r\n]*\r?\nCompleted At:[^\r\n]*(?:\r?\n|$)/i,
+    '',
+  );
+  cleanOut = cleanOut.replace(
+    /^\s*Duration: (?:[0-9]+(?:\.[0-9]+)?(?:h|ms|µs|ns|m|s))+\r?\n/,
     '',
   );
   cleanOut = cleanOut.replace(

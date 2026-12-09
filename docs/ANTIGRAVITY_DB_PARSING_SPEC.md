@@ -285,6 +285,7 @@ R: `The following changes were made by the replace_file_content tool to: <path>�
 **`run_command`** — A: `CommandLine`, `Cwd`, `IsDaemon`, `WaitMsBeforeAsync`.
 R, формат A: `\nThe command exited with code N.\nOutput:\n<вывод>`; формат B (при пустом выводе): `\nThe command exited with code N.\nStdout:\n…\nStderr:\n…`. **Поддерживать оба.**
 Код выхода `N != 0` не меняет статус шага (остаётся 3).
+С 09.12.2026 у долгих команд перед строкой кода выхода стоит строка `Duration: <время>` (например `Duration: 51s`, `Duration: 2m9s`), а поле кода выхода в результате пустое. Код выхода берётся из текста: строки `Created At: …`, `Completed At: …`, `Duration: …` и пустые строки перед `Command exited with code N.` / `The command exited with code N.` пропускаются (`parse_run_command_exit` в `src-tauri/src/engine/step_decoder.rs`, `parseExitCodeFromText` в `src/analysis/audit.ts`).
 Фоновая команда (`IsDaemon=true` или превышено `WaitMsBeforeAsync`): в шаге есть `.148` (`task_id` вида `<cascade>/task-N` и путь к логу). После `kill` этот же результат переписывается в `Encountered error in step execution: context canceled` со `status=6`. Время выполнения и итог — из `.148` и из последующих шагов 101.
 
 **`manage_task`** — A: `Action` ∈ {`status`, `send_input`, `kill`}, `TaskId`, `Input?`.

@@ -559,6 +559,37 @@ fn strip_truncation_notice(text: &str) -> Option<&str> {
     Some(rest)
 }
 
+const DURATION_PREFIX: &str = "Duration: ";
+const DURATION_UNITS: [&str; 6] = ["h", "ms", "µs", "ns", "m", "s"];
+
+fn is_duration_line(line: &str) -> bool {
+    let Some(mut rest) = line.strip_prefix(DURATION_PREFIX) else {
+        return false;
+    };
+    if rest.is_empty() {
+        return false;
+    }
+    while !rest.is_empty() {
+        let int_len = rest.bytes().take_while(|b| b.is_ascii_digit()).count();
+        if int_len == 0 {
+            return false;
+        }
+        rest = &rest[int_len..];
+        if let Some(after_dot) = rest.strip_prefix('.') {
+            let frac_len = after_dot.bytes().take_while(|b| b.is_ascii_digit()).count();
+            if frac_len == 0 {
+                return false;
+            }
+            rest = &after_dot[frac_len..];
+        }
+        let Some(unit) = DURATION_UNITS.iter().find(|u| rest.starts_with(**u)) else {
+            return false;
+        };
+        rest = &rest[unit.len()..];
+    }
+    true
+}
+
 pub fn parse_run_command_exit(
     text: &str,
     step_idx: i64,
@@ -573,7 +604,10 @@ pub fn parse_run_command_exit(
         if line.bytes().all(|b| b == b' ' || b == b'\t') {
             continue;
         }
-        if line.starts_with(CREATED_AT_PREFIX) || line.starts_with(COMPLETED_AT_PREFIX) {
+        if line.starts_with(CREATED_AT_PREFIX)
+            || line.starts_with(COMPLETED_AT_PREFIX)
+            || is_duration_line(line)
+        {
             continue;
         }
 
