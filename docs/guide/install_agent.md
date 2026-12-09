@@ -52,6 +52,7 @@ npm ci
 **Проверка результата:**
 
 - Обе команды завершились с кодом `0`.
+- Предупреждения npm про `vulnerabilities` и `install-scripts` при коде выхода `0` — не ошибка; `npm audit fix` не запускай.
 - В `<TARGET_DIR>` существуют файлы `package.json`, `scripts/aoi_mcp.mjs`, `src-tauri/Cargo.toml` и папка `node_modules`.
 - Получи и сохрани абсолютный путь к `scripts/aoi_mcp.mjs`:
 

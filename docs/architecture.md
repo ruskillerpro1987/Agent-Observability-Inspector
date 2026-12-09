@@ -131,6 +131,6 @@ flowchart TD
 
 ## 4. Ключевые принципы
 
-1. **Только чтение исходных данных:** базы `.db` читаются через временный snapshot в режиме `mode=ro` (`src-tauri/src/engine/db_reader.rs`), git при `--repo` открывается с `--no-optional-locks` (`scripts/repo_reader.mjs`), MCP-инструменты имеют `readOnlyHint: true` (`src/analysis/mcpServer.ts`).
+1. **Только чтение исходных данных:** базы `.db` читаются через временный snapshot в режиме только чтения (`SQLITE_OPEN_READ_ONLY`) (`src-tauri/src/engine/db_reader.rs`), git при `--repo` открывается с `--no-optional-locks` (`scripts/repo_reader.mjs`), MCP-инструменты имеют `readOnlyHint: true` (`src/analysis/mcpServer.ts`).
 2. **Явные ошибки без подмен (Fail Loudly):** битый SQLite, некорректный Protobuf, неверный JSON или нарушенные параметры возвращают явную ошибку с диагностикой, а не тихие значения по умолчанию.
 3. **Защита секретов:** в отчётах аудита (по умолчанию) и в ответах MCP-сервера (всегда) ключи и токены маскируются модулем `src/analysis/secretMask.ts`.
