@@ -1,5 +1,0 @@
-
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-
-src/analysis/mcpSubagents.ts(501,13): error TS6133: 'problemClaims' is declared but its value is never read.

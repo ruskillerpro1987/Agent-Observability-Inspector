@@ -1,9 +1,0 @@
-Задача f2b36e8..ef8efac · последний коммит с кодом ef8efac · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-2143 на ef8efac: 1169 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-2143 на ef8efac: 1169 passed, 0 failed
-✔ Мутации [src/analysis/auditCli.ts]: MUT-001 KILLED на ef8efac
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 23
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-~ режим --solo: роли не разделены, независимость не заявляется
-TASK DONE

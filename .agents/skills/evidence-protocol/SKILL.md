@@ -43,7 +43,7 @@ description: Обязательный протокол для любой TASK-с
 2. **Фаза 2 — захват на H.**
    - `node scripts/capture_evidence.mjs` (проверит чистоту отслеживаемого кода, перезапишет канонические файлы `*_RESULTS.md` с валидной шапкой и вызовет `count_tests.mjs`). Ошибка → FAIL захвата, не докладывать.
 3. **Фаза 3 — документы.**
-   - `git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md <свои новые artifacts/test-evidence/runs/RUN-*.log> PROJECT_STATE.md <итоговый отчёт>` →
+   - `git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md PROJECT_STATE.md <итоговый отчёт>` →
      `git commit -m "docs: test evidence & state for <H>"`.
    - Перед финальным ответом проверить `git status` — эти файлы не должны оставаться `modified`.
 

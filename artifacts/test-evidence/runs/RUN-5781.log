@@ -1,5 +1,0 @@
-
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-
-src/analysis/auditCli.ts(6,10): error TS6133: 'autoLoadedRulePaths' is declared but its value is never read.

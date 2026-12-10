@@ -1,6 +1,0 @@
-
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-
-src/analysis/auditCli.ts(7,10): error TS6133: 'parseProcessRules' is declared but its value is never read.
-src/analysis/auditCli.ts(446,13): error TS6133: 'rulesText' is declared but its value is never read.

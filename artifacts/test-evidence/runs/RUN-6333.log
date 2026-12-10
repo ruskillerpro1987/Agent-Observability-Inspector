@@ -1,5 +1,0 @@
-
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-
-src/analysis/auditExport.ts(186,5): error TS6133: 'limit' is declared but its value is never read.

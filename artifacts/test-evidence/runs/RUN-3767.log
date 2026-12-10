@@ -1,5 +1,0 @@
-
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-
-src/types/timetravel.ts(125,3): error TS2322: Type 'unknown' is not assignable to type 'string | null'.

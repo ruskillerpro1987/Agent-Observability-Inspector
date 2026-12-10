@@ -1,5 +1,0 @@
-
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-
-src/analysis/audit.ts(198,7): error TS6133: 'TESTER_ALLOWED_PROTECTED' is declared but its value is never read.

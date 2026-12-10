@@ -59,7 +59,7 @@ description: "Доказательства тестов, Evidence Gate, трёх
 ### Фаза 3 — Коммит свидетельств и аттестации (Attestation Commit):
 1. Фиксируются только файлы свидетельств и реестр состояния:
    ```bash
-   git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md <свои новые artifacts/test-evidence/runs/RUN-*.log> PROJECT_STATE.md <итоговый отчёт>
+   git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md PROJECT_STATE.md <итоговый отчёт>
    git commit -m "docs: test evidence & state for <$commit>"
    ```
 2. **Гарантия независимого аудита:** внешний аудитор делает `git checkout <$commit>`, запускает команду из шапки отчёта и получает бит-в-бит идентичный результат.

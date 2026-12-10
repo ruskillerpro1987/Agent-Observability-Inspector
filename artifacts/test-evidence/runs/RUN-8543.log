@@ -1,5 +1,0 @@
-c6c8496 [orchestrator] docs(step-8.8): add step 8.8 TZ and ipc_commands CONTRACT-STUB (2 файлов)
-500600c [tester      ] test(step-8.8): add and update verifier tests for step 8.8 (15 файлов)
-4f5072e [builder     ] feat(step-8.8): apply UI cleanup phase A and window theme sync (7 файлов)
-efea299 [auditor     ] docs(step-8.8): exempt src-tauri/src/lib.rs from mutations (0 файлов)
-ROLES OK (4 коммитов)

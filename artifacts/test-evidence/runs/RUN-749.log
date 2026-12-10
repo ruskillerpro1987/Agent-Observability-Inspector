@@ -1,9 +1,0 @@
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-error[E0425]: cannot find value `first_path` in this scope
-   --> src\engine\discovery.rs:333:37
-    |
-333 |                         first_path: first_path.display().to_string(),
-    |                                     ^^^^^^^^^^ not found in this scope
-
-For more information about this error, try `rustc --explain E0425`.
-error: could not compile `antigravity-inspector` (lib) due to 1 previous error

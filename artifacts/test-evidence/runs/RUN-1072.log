@@ -1,9 +1,0 @@
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-error[E0425]: cannot find value `mutant_cascade_id` in this scope
-   --> src\interfaces\session_ipc.rs:242:21
-    |
-242 |         cascade_id: mutant_cascade_id.to_string(),
-    |                     ^^^^^^^^^^^^^^^^^ not found in this scope
-
-For more information about this error, try `rustc --explain E0425`.
-error: could not compile `antigravity-inspector` (lib) due to 1 previous error

@@ -1,5 +1,0 @@
-src/App.test.tsx(107,11): error TS2322: Type '{ app_version: string; session_count: number; }' is not assignable to type 'SystemStatus'.
-  Types of property 'session_count' are incompatible.
-    Type 'number' is not assignable to type 'string'.
-src/App.tsx(51,36): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
-src/App.tsx(52,36): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.

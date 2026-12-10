@@ -1,5 +1,0 @@
-e298ec7 [orchestrator] chore(step-9.46): add task spec (1 файлов)
-86be6b7 [tester      ] test(step-9.46): add protected946 tests, real fixture, and verifier test updates (5 файлов)
-91488da [builder     ] fix(step-9.46): downgrade unmentioned protected_write to warning when task has no role (2 файлов)
-e0361bb [builder     ] docs: test evidence & state for 91488da (32 файлов)
-ROLES OK (4 коммитов)

@@ -1,6 +1,0 @@
-tests/domain_contract.test.ts(25,7): error TS2322: Type '{ start_line: number; end_line: number; total_lines: number; }' is not assignable to type 'FileReadRange'.
-  Types of property 'start_line' are incompatible.
-    Type 'number' is not assignable to type 'string'.
-tests/domain_contract.test.ts(26,7): error TS2322: Type '{ start_line: number; end_line: number; total_lines: number; }' is not assignable to type 'FileReadRange'.
-  Types of property 'start_line' are incompatible.
-    Type 'number' is not assignable to type 'string'.

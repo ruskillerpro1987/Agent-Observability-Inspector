@@ -1,5 +1,0 @@
-
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-
-src/analysis/audit.ts(419,9): error TS6133: 'expectedFailures' is declared but its value is never read.

@@ -32,9 +32,8 @@ artifacts/canary/
 *.db-wal
 *.db-shm
 
-# Logs (allow test-evidence runs and fixture logs)
+# Logs (allow fixture logs; test-evidence runs stay on disk only)
 *.log
-!artifacts/test-evidence/runs/*.log
 !tests/fixtures/**/*.log
 
 # Knowledge Graph cache

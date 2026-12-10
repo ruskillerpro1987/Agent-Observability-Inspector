@@ -1,1 +1,0 @@
-tests/domain_contract.test.ts(22,76): error TS2820: Type '"NeverOpened"' is not assignable to type '"FullRead" | "PartialRead" | "NeverOpenedX"'. Did you mean '"NeverOpenedX"'?

@@ -1,5 +1,0 @@
-6f2118e [orchestrator] chore(step-9.25): add task spec and contract stubs (2 файлов)
-baa578f [tester      ] test(step-9.25): add delegate chain tests and update MCP/guide expectations (4 файлов)
-! HEAD: осталась заготовка CONTRACT-STUB: src/analysis/subagentCheck.ts:16:export interface DelegateInput { // CONTRACT-STUB
-! HEAD: осталась заготовка CONTRACT-STUB: src/analysis/subagentCheck.ts:1271:  _delegates: readonly DelegateInput[] = [], // CONTRACT-STUB
-ROLES VIOLATED (2)

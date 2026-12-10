@@ -1,8 +1,0 @@
-4bbb303 [orchestrator] chore(step-9.40): add task spec (1 файлов)
-d076823 [tester      ] test(step-9.40): add process940 tests and real fixture (2 файлов)
-e198637 [builder     ] feat(step-9.40): count capture_evidence runs toward process gates (2 файлов)
-c942b11 [builder     ] docs: test evidence & state for e198637 (48 файлов)
-3be8baf [builder     ] docs: record check_roles RUN-6899 and verify_task RUN-6900 for step 9.40 (3 файлов)
-b0f7e3c [tester      ] test(step-9.40): add verifier extra test for capture prefix position (1 файлов)
-53428f9 [builder     ] docs: test evidence & state for b0f7e3c (11 файлов)
-ROLES OK (7 коммитов)
