@@ -437,7 +437,7 @@ describe('check_roles: продуктовые скрипты, docs и загот
 });
 
 describe('.gitignore: приватные базы сессий и архивы журнала', () => {
-  it('Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет', async () => {
+  it('Q20: artifacts/audit-input, artifacts/canary, архивы RUN_LOG.*.md и сырые логи runs/ игнорируются; журнал — нет', async () => {
     const r = makeRepo();
     const ignored = (f: string) => run(r.dir, 'git', ['check-ignore', '-q', '--no-index', f]).status === 0;
     expect(ignored('artifacts/audit-input/18403341-5098-4f84-afbc-7ab51156862d.db')).toBe(true);
@@ -445,7 +445,8 @@ describe('.gitignore: приватные базы сессий и архивы �
     expect(ignored('artifacts/canary/a.txt')).toBe(true);
     expect(ignored('artifacts/test-evidence/RUN_LOG.2026-10-30T04-14-56-522Z.md')).toBe(true);
     expect(ignored('artifacts/test-evidence/RUN_LOG.md')).toBe(false);
-    expect(ignored('artifacts/test-evidence/runs/RUN-4030.log')).toBe(false);
+    // PIPE-1 (поправка верификатора): сырые логи runs/RUN-*.log не коммитятся, остаются только на диске.
+    expect(ignored('artifacts/test-evidence/runs/RUN-4030.log')).toBe(true);
     expect(ignored('artifacts/test-evidence/UNIT_RESULTS.md')).toBe(false);
     expect(ignored('tests/fixtures/antigravity/x.db')).toBe(false);
   }, T);
