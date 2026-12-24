@@ -2259,3 +2259,33 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-9912 — step 9.74 verify_task
+- Время: 2026-12-24T23:35:40.960Z · длительность 0.4s
+- HEAD: `415c50c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2c03c89`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9912.log` (sha256 38d7a613dd77a2ff)
+
+```text
+Задача 2c03c89..415c50c · последний коммит с кодом 488f3af
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✘ Красный гейт [UNIT]: на 0244e9d нет годного красного прогона: RUN-9854: выполнено 5232 тестов, на зелёном 5235 — тесты не загрузились целиком
+✔ Красный гейт [RUST]: RUN-9855 на 0244e9d: exit 101, 471 passed, 4 failed
+✔ Зелёный гейт [UNIT]: RUN-9861 на 488f3af: 5235 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-9860 на 488f3af: 475 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-9856 на 488f3af: exit 0
+✔ Обязательная команда «npm run build»: RUN-9857 на 488f3af: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-9858 на 488f3af: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-9859 на 488f3af: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-9910 на 488f3af: 5235 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-9911 на 488f3af: 475 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/step_decoder.rs]: MUT-012, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на 488f3af: MUT-012, MUT-014, MUT-015, MUT-016)
+✔ Мутации [src/analysis/audit.ts]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (5/4 разных KILLED на текущей версии, на 488f3af: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 488f3af: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 58
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK NOT DONE (1)
+```
+
