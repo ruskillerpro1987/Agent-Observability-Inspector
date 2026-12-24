@@ -37,3 +37,4 @@
 - [0012-capture-lines-confirm-test-count.md](0012-capture-lines-confirm-test-count.md) — строки `[capture]` из вывода `capture_evidence` и их сумма подтверждают заявленное число тестов.
 - [0013-fork-not-supported.md](0013-fork-not-supported.md) — таблица `parent_references` пока не читается, а Fork-ветка разбирается как обычная сессия.
 - [0014-measure-driven-development.md](0014-measure-driven-development.md) — следующие шаги развития AOI выбираются по замеру пользы на архиве реальных сессий.
+- [0015-build-claim-without-build-command.md](0015-build-claim-without-build-command.md) — «сборка прошла» в проекте, где сборки нет ни в правилах, ни в сессии, — «не проверено», а не «опровергнуто».

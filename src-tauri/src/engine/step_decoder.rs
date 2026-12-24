@@ -709,7 +709,9 @@ fn decode_tool_result_text(
             if let Some(text) = extract_field_31_2(top, step_idx)? {
                 return Ok(text);
             }
-            if step_status != 6 {
+            // 1 and 2: the command is still running, 6: cancelled; there `.140.2.3.10` is a process
+            // record (`.3.1` command, `.3.4` output so far), not the text of a finished result.
+            if !matches!(step_status, 1 | 2 | 6) {
                 if let Some(field_140_2_3) =
                     optional_unique_field(&msg_140_2, step_idx, CTX_140_2, 3)?
                 {

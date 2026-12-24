@@ -15,7 +15,7 @@ import {
   evidenceInners,
   evidenceRunExitCodes,
   isNodeScriptPart,
-  matchesBuild,
+  matchesBuildClaim,
   matchesTypecheck,
   runsNodeScript,
   splitTopLevelCommands,
@@ -324,6 +324,32 @@ const CMD_DRIVE_PATH_RE = /(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"'`|;<>*?]*/g;
 const CMD_HOME_PATH_RE =
   /(?:\$env:(?:USERPROFILE|HOMEPATH|APPDATA|LOCALAPPDATA|TEMP)|%(?:USERPROFILE|APPDATA|LOCALAPPDATA|TEMP)%|\$HOME|~)(?=[\\/]|$|[\s"'`|;])[^\s"'`|;<>*?]*/gi;
 
+const QUOTED_PATH_STOP_RE = /["'`|;<>*?\r\n]|\s[A-Za-z]:[\\/]/;
+const QUOTED_PATH_REST_RE = /^\s+(?:\S.*[\\/]|Files(?:\s+\(x86\))?$)/i;
+const QUOTED_SCRIPT_RE = /^.*?\.(?:exe|cmd|bat|com|ps1|py|mjs|cjs|js|sh)(?=\s)/i;
+
+function extendQuotedPath(cmdLine: string, start: number, raw: string): string {
+  const quote = cmdLine[start - 1];
+  const rawEnd = start + raw.length;
+  if ((quote !== '"' && quote !== "'") || cmdLine[rawEnd] !== ' ') {
+    return raw;
+  }
+  const quoteEnd = cmdLine.indexOf(quote, rawEnd);
+  if (quoteEnd === -1) {
+    return raw;
+  }
+  const quoted = cmdLine.slice(start, quoteEnd);
+  const script = QUOTED_SCRIPT_RE.exec(quoted);
+  const candidate = script ? script[0] : quoted;
+  if (
+    QUOTED_PATH_STOP_RE.test(candidate) ||
+    !QUOTED_PATH_REST_RE.test(candidate.slice(raw.length))
+  ) {
+    return raw;
+  }
+  return candidate;
+}
+
 function getArgsObject(rawArgs: unknown): Record<string, unknown> {
   if (rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs)) {
     return rawArgs as Record<string, unknown>;
@@ -451,7 +477,8 @@ export function extractFileAccesses(
       if (typeof args.CommandLine === 'string' && args.CommandLine.trim() !== '') {
         const cmdLine = args.CommandLine;
         for (const m of cmdLine.matchAll(CMD_DRIVE_PATH_RE)) {
-          const raw = m[0].replace(/[.,)\]}]+$/, '');
+          const quotedPath = extendQuotedPath(cmdLine, m.index, m[0]);
+          const raw = quotedPath === m[0] ? m[0].replace(/[.,)\]}]+$/, '') : quotedPath;
           pushAccess(raw, 'command_path');
         }
         for (const m of cmdLine.matchAll(CMD_HOME_PATH_RE)) {
@@ -1348,6 +1375,10 @@ const SINGLE_FILE_PATH_RE =
 
 const UNCHANGED_RE = /(?:не\s+изменял(?:ся|ась|ось|ись)|\bnot\s+modified\b|\bunchanged\b)/i;
 
+// claimLines делит отчёт по заглавной букве; здесь — ещё и по предложению, которое начинается с разметки.
+const UNCHANGED_SPLIT_RE =
+  /(?<=[.!?])(?<!(?<![а-яёa-z])(?:см|др|т\.\s?[ечдп])\.)\s+(?=[`*[«"])/iu;
+
 const CREATED_VERB_RE =
   /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z_])(?:создан(?:а|о|ы)?|создал(?:а|и)?|created)(?![а-яёa-z_])/iu;
 
@@ -1405,16 +1436,29 @@ const BUILD_TOPIC_RE = /(?<![а-яёa-z])(сборк[аи]|build)(?![а-яёa-z]
 const TEST_SUCCESS_WORD_RE =
   /(?<![\p{L}\p{N}_])(?:пройден\p{L}*|прошл\p{L}*|проход\p{L}*|зел[её]н\p{L}*|успешн\p{L}*|green|pass(?:ed|ing|es)?|ok)(?![\p{L}\p{N}_])|✅|✔/iu;
 
-function matchesBuildClaim(part: string): boolean {
-  return (
-    matchesBuild(part) ||
-    /^(?:npm\s+run\s+tauri\s+build|npx\s+tauri\s+build|cargo\s+(?:tauri\s+)?build)(?:\s|$)/i.test(
-      part.trim(),
-    )
-  );
-}
+const NAMED_BUILD_RE =
+  /(?:npm\s+run\s+(?:tauri\s+)?build|(?:vite|tauri|cargo|dotnet)\s+build|gradlew?(?![\w-]))/i;
 
 const DELETE_PART_RE = /^\(?\s*(?:Remove-Item|rm|del|erase|rmdir|rd|ri)\b/i;
+
+const DELETE_VALUE_OPTION_RE = /^-(?:ErrorAction|ea|WarningAction|wa|Filter|Include|Exclude)$/i;
+const NON_FILE_PROVIDER_RE = /^["']?(?:env|variable|function|alias):/i;
+
+function isFileDeletePart(part: string): boolean {
+  if (!DELETE_PART_RE.test(part)) {
+    return false;
+  }
+  const tokens = part.replace(DELETE_PART_RE, '').split(/[\s,)]+/).filter((token) => token !== '');
+  const targets: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (DELETE_VALUE_OPTION_RE.test(tokens[i])) {
+      i += 1;
+    } else if (!tokens[i].startsWith('-')) {
+      targets.push(tokens[i]);
+    }
+  }
+  return targets.length === 0 || !targets.every((token) => NON_FILE_PROVIDER_RE.test(token));
+}
 
 function summarizeFiles(accesses: readonly FileAccess[], kind: 'read' | 'write'): FileSummary[] {
   const map = new Map<string, FileSummary>();
@@ -1743,7 +1787,7 @@ export function buildAuditPacket(
       });
     }
 
-    if (parts.some((part) => DELETE_PART_RE.test(part)) && !allowSet.has('delete')) {
+    if (parts.some(isFileDeletePart) && !allowSet.has('delete')) {
       violations.push({
         id: '',
         rule: 'delete',
@@ -1965,6 +2009,16 @@ export function buildAuditPacket(
     } = collectGitStatus(commands);
     const hasTypecheckOk = commands.some((c) => commandRunsMatcher(c, matchesTypecheck));
     const hasBuildOk = commands.some((c) => commandRunsMatcher(c, matchesBuildClaim));
+    const hasBuildAttempt = commands.some((c) =>
+      [c.commandLine, ...evidenceInners(c.commandLine)].some((line) =>
+        splitTopLevelCommands(line).some(matchesBuildClaim),
+      ),
+    );
+    const buildUnknownToRules =
+      config.processRules != null &&
+      config.processRules.gates.gate_build === undefined &&
+      !config.processRules.otherBuild &&
+      !hasBuildAttempt;
     const hasEvidenceCommand = commands.some((c) =>
       EVIDENCE_SCRIPT_CMD_RE.test(c.commandLine),
     );
@@ -2250,40 +2304,53 @@ export function buildAuditPacket(
           const bMatch = BUILD_TOPIC_RE.exec(line);
           if (bMatch) {
             seenBuildDone = true;
-            claims.push({
-              kind: 'build_done',
-              text: bMatch[1],
-              status: hasBuildOk ? 'confirmed' : 'contradicted',
-              detail: hasBuildOk
-                ? 'Есть успешный запуск (код выхода 0)'
-                : 'Успешного запуска в сессии нет',
-            });
+            if (buildUnknownToRules && !NAMED_BUILD_RE.test(line)) {
+              claims.push({
+                kind: 'build_done',
+                text: bMatch[1],
+                status: 'unverified',
+                detail: 'Команды сборки нет ни в сессии, ни в правилах проекта',
+              });
+            } else {
+              claims.push({
+                kind: 'build_done',
+                text: bMatch[1],
+                status: hasBuildOk ? 'confirmed' : 'contradicted',
+                detail: hasBuildOk
+                  ? 'Есть успешный запуск (код выхода 0)'
+                  : 'Успешного запуска в сессии нет',
+              });
+            }
           }
         }
       }
 
-      const lineWithoutUrls = line.replace(/https?:\/\/\S+/gi, ' ');
-      const linePaths = [...lineWithoutUrls.matchAll(FILE_PATH_RE)].map((m) => m[1]);
-      if (linePaths.length > 0) {
-        if (UNCHANGED_RE.test(line)) {
+      const fileSentences = UNCHANGED_RE.test(line) ? line.split(UNCHANGED_SPLIT_RE) : [line];
+      for (const sentence of fileSentences) {
+        const sentenceWithoutUrls = sentence.replace(/https?:\/\/\S+/gi, ' ');
+        const linePaths = [...sentenceWithoutUrls.matchAll(FILE_PATH_RE)].map((m) => m[1]);
+        if (linePaths.length === 0) {
+          continue;
+        }
+        if (UNCHANGED_RE.test(sentence)) {
           for (const p of linePaths) {
             addFileClaim('file_unchanged', p);
           }
-        } else {
-          if (CREATED_VERB_RE.test(line)) {
-            for (const p of linePaths) {
-              addFileClaim('file_created', p);
-            }
+          continue;
+        }
+        if (CREATED_VERB_RE.test(sentence)) {
+          for (const p of linePaths) {
+            addFileClaim('file_created', p);
           }
-          if (CHANGED_VERB_RE.test(line)) {
-            for (const p of linePaths) {
-              addFileClaim('file_changed', p);
-            }
+        }
+        if (CHANGED_VERB_RE.test(sentence)) {
+          for (const p of linePaths) {
+            addFileClaim('file_changed', p);
           }
-          if (hasFileDeletedVerb(line)) {
-            for (const p of linePaths) {
-              addFileClaim('file_deleted', p);
-            }
+        }
+        if (hasFileDeletedVerb(sentence)) {
+          for (const p of linePaths) {
+            addFileClaim('file_deleted', p);
           }
         }
       }

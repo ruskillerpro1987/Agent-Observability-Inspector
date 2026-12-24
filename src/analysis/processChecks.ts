@@ -70,6 +70,8 @@ export interface ProcessRules {
   mutationExclude: string[];
   gates: Partial<Record<GateId, string[] | null>>;
   suites?: { file: string; command: string }[];
+  /** В правилах есть сборка, которую пункт gate_build не проверяет (Gradle, dotnet, tauri, cargo). */
+  otherBuild?: true;
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -211,6 +213,15 @@ export function parseProcessRules(text: string): ProcessRules | null {
   const result: ProcessRules = { mutationPaths, mutationExclude, gates };
   if (suites.length > 0) {
     result.suites = suites;
+  }
+  const hasOtherBuild = entries.some(
+    (entry) =>
+      isPlainObject(entry) &&
+      typeof entry.command === 'string' &&
+      splitTopLevelCommands(entry.command).some(matchesBuildClaim),
+  );
+  if (gates.gate_build === undefined && hasOtherBuild) {
+    result.otherBuild = true;
   }
   return result;
 }
@@ -450,6 +461,18 @@ function isCodePath(rel: string): boolean {
   return /\.(?:ts|tsx|css|rs|mjs|cjs|js)$/i.test(rel);
 }
 
+const OTHER_CODE_RE =
+  /\.(?:cs|py|kts?|java|c|cc|cpp|h|hpp|go|rb|php|swift|luau?|dart|scala|sh|ps1|sql|vue|svelte|gradle)$/i;
+
+function noCodeDetail(rels: readonly string[], fallback: string): string {
+  const other = rels.filter((rel) => !rel.startsWith('artifacts/') && OTHER_CODE_RE.test(rel));
+  if (other.length === 0) {
+    return fallback;
+  }
+  const more = other.length > 1 ? ` и ещё ${other.length - 1}` : '';
+  return `Этот пункт такой код не проверяет: ${other[0]}${more}`;
+}
+
 function isRustPath(rel: string): boolean {
   return isCodePath(rel) && rel.startsWith('src-tauri/') && rel.endsWith('.rs');
 }
@@ -473,6 +496,40 @@ export function matchesTypecheck(inner: string): boolean {
 export function matchesBuild(inner: string): boolean {
   return /^(?:npm\s+run\s+build|(?:npx\s+)?vite\s+build)(?:\s+--[a-z0-9_-]+(?:=\S+)?)*$/i.test(
     inner.trim(),
+  );
+}
+
+const GRADLE_VALUE_OPTION_RE =
+  /^(?:-[pxbcIg]|--(?:project-dir|exclude-task|build-file|settings-file|init-script|gradle-user-home))$/;
+const GRADLE_BUILD_TASK_RE = /^(?:[\w.-]*:)*(?:assemble\w*|bundle\w*|build)$/;
+
+function matchesGradleBuild(part: string): boolean {
+  const tokens = part
+    .trim()
+    .replace(/^&\s*/, '')
+    .split(/\s+/)
+    .map((token) => token.replace(/^["']|["']$/g, ''));
+  if (!/^(?:.*[\\/])?gradlew?(?:\.bat)?$/i.test(tokens[0])) {
+    return false;
+  }
+  for (let i = 1; i < tokens.length; i++) {
+    if (GRADLE_VALUE_OPTION_RE.test(tokens[i])) {
+      i += 1;
+    } else if (GRADLE_BUILD_TASK_RE.test(tokens[i])) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function matchesBuildClaim(part: string): boolean {
+  return (
+    matchesBuild(part) ||
+    matchesGradleBuild(part) ||
+    /^dotnet\s+(?:build|publish|msbuild)(?:\s|$)/i.test(part.trim()) ||
+    /^(?:npm\s+run\s+tauri\s+build|npx\s+tauri\s+build|cargo\s+(?:tauri\s+)?build)(?:\s|$)/i.test(
+      part.trim(),
+    )
   );
 }
 
@@ -861,6 +918,7 @@ function collectVerifyTaskMutations(
 
 function checkMutations(
   logicFiles: readonly string[],
+  noLogicDetail: string,
   commands: readonly CommandRecord[],
   workspaceRoot: string,
   processRules: ProcessRules | null | undefined,
@@ -874,7 +932,7 @@ function checkMutations(
       status: 'na',
       severity: 'error',
       stepIdx: null,
-      detail: 'Файлы с логикой не менялись',
+      detail: noLogicDetail,
     };
   }
 
@@ -1005,6 +1063,7 @@ function checkMutations(
 
 function checkCaptureEvidence(
   codeChanged: boolean,
+  noCode: string,
   commands: readonly CommandRecord[],
 ): ProcessCheck {
   const label = 'Захват свидетельств (capture_evidence)';
@@ -1015,7 +1074,7 @@ function checkCaptureEvidence(
       status: 'na',
       severity: 'error',
       stepIdx: null,
-      detail: 'Код не менялся',
+      detail: noCode,
     };
   }
 
@@ -1046,6 +1105,7 @@ function checkCaptureEvidence(
 
 function checkVerifyTask(
   codeChanged: boolean,
+  noCode: string,
   commands: readonly CommandRecord[],
 ): ProcessCheck {
   const label = 'Приёмка verify_task (TASK DONE)';
@@ -1056,7 +1116,7 @@ function checkVerifyTask(
       status: 'na',
       severity: 'error',
       stepIdx: null,
-      detail: 'Код не менялся',
+      detail: noCode,
     };
   }
 
@@ -1285,6 +1345,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
 
   const allRels = commitRels.length > 0 ? [...writtenRels, ...commitRels] : writtenRels;
   const codeChanged = allRels.some(isCodePath);
+  const noCode = noCodeDetail(allRels, 'Код не менялся');
   const rustChanged = allRels.some(isRustPath);
   const toolLogicFiles = writtenRels.filter(isLogicPath);
   const logicFiles =
@@ -1294,21 +1355,21 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
   const typecheckGate = resolveGateApplicability(
     'gate_typecheck',
     codeChanged,
-    'Код не менялся',
+    noCode,
     allRels,
     input.processRules,
   );
   const buildGate = resolveGateApplicability(
     'gate_build',
     codeChanged,
-    'Код не менялся',
+    noCode,
     allRels,
     input.processRules,
   );
   const testsGate = resolveGateApplicability(
     'gate_tests',
     codeChanged,
-    'Код не менялся',
+    noCode,
     allRels,
     input.processRules,
   );
@@ -1394,13 +1455,14 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
     ),
     checkMutations(
       logicFiles,
+      noCodeDetail(allRels, 'Файлы с логикой не менялись'),
       sortedCommands,
       input.workspaceRoot,
       input.processRules,
       lastWriteSteps,
     ),
-    checkCaptureEvidence(codeChanged, sortedCommands),
-    checkVerifyTask(codeChanged, sortedCommands),
+    checkCaptureEvidence(codeChanged, noCode, sortedCommands),
+    checkVerifyTask(codeChanged, noCode, sortedCommands),
     checkUiMeasure(uiChanged, sortedCommands),
     checkReportSections(input.finalResponse),
   ];
