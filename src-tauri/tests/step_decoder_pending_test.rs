@@ -242,12 +242,13 @@ fn pending_statuses_1_and_2_handle_missing_and_present_text_sources() {
             "y"
         );
 
+        // Шаг 9.74: у работающей команды `.140.2.3.10` — запись о процессе, а не текст результата.
         let from_140_2_3_10 = enc_len(140, &enc_len(2, &enc_len(3, &enc_len(10, b"s"))));
         assert_eq!(
             decode_one(2, "c_140_2_3_10", "t", status, &[from_140_2_3_10])
                 .unwrap()
                 .text,
-            "s"
+            ""
         );
     }
 }

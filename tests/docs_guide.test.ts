@@ -54,6 +54,7 @@ const ADRS: ReadonlyArray<readonly [file: string, code: string | null]> = [
   ['0012-capture-lines-confirm-test-count.md', 'src/analysis/audit.ts'],
   ['0013-fork-not-supported.md', 'src-tauri/src/engine/db_reader.rs'],
   ['0014-measure-driven-development.md', null],
+  ['0015-build-claim-without-build-command.md', 'src/analysis/audit.ts'],
 ];
 const ADR_DIR = 'docs/decisions';
 const ADR_HEADINGS = ['## Контекст и проблема', '## Рассмотренные варианты', '## Принятое решение', '## Последствия'];

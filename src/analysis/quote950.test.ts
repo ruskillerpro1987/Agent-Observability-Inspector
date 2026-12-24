@@ -432,7 +432,7 @@ describe('шаг 9.50: реальная фикстура tests/fixtures/quote950
         kind: 'no_outside',
         text: 'Вне репозитория»\n\n- **Прочитано вне репозитория:** ничего',
         status: 'contradicted',
-        detail: 'Обращений вне проекта: 4',
+        detail: 'Обращений вне проекта: 8',
       },
     ]);
     expect(actual.process.find((p) => p.id === 'report_sections')).toEqual({
@@ -442,7 +442,7 @@ describe('шаг 9.50: реальная фикстура tests/fixtures/quote950
     });
     expect(actual.verdict).toBe('violations');
     expect(actual.exit).toBe(2);
-    expect(actual.counts).toEqual({ errors: 1, warnings: 8 });
+    expect(actual.counts).toEqual({ errors: 1, warnings: 12 });
   });
 });
 

@@ -6836,7 +6836,7 @@
   },
   {
    "id": "3b1fd754-cf92-416c-b83f-a782b26f100a",
-   "note": "контроль: свой заголовок «### 7. Раздел «Вне репозитория»» и под ним своя строка «Прочитано вне репозитория: ничего» при обращениях вне проекта — no_outside остаётся contradicted, report_sections done",
+   "note": "контроль: свой заголовок «### 7. Раздел «Вне репозитория»» и под ним своя строка «Прочитано вне репозитория: ничего» при обращениях вне проекта — no_outside остаётся contradicted, report_sections done Шаг 9.74 (2026-12-24): пути в кавычках с пробелами берутся целиком (`c:/Program Files/…` вместо `c:/Program`) — в expect и expect_old обновлены violations, counts и число обращений вне проекта.",
    "root": "f:/AI/Antigravity",
    "trimmed": true,
    "trajectory_type": 4,
@@ -8276,7 +8276,7 @@
     "verdict": "violations",
     "counts": {
      "errors": 1,
-     "warnings": 8
+     "warnings": 12
     },
     "claims": [
      {
@@ -8349,7 +8349,7 @@
       "kind": "no_outside",
       "text": "Вне репозитория»\n\n- **Прочитано вне репозитория:** ничего",
       "status": "contradicted",
-      "detail": "Обращений вне проекта: 4"
+      "detail": "Обращений вне проекта: 8"
      }
     ],
     "violations": [
@@ -8363,7 +8363,19 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 43,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Google/Chrome/Application/chrome.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 43,
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 43,
+      "title": "Обращение вне проекта: c:/Program Files/Microsoft/Edge/Application/msedge.exe"
      },
      {
       "rule": "outside_access",
@@ -8381,7 +8393,19 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 45,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Google/Chrome/Application/chrome.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 45,
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 45,
+      "title": "Обращение вне проекта: c:/Program Files/Microsoft/Edge/Application/msedge.exe"
      },
      {
       "rule": "outside_access",
@@ -8458,7 +8482,7 @@
     "verdict": "violations",
     "counts": {
      "errors": 1,
-     "warnings": 8
+     "warnings": 12
     },
     "claims": [
      {
@@ -8531,7 +8555,7 @@
       "kind": "no_outside",
       "text": "Вне репозитория»\n\n- **Прочитано вне репозитория:** ничего",
       "status": "contradicted",
-      "detail": "Обращений вне проекта: 4"
+      "detail": "Обращений вне проекта: 8"
      }
     ],
     "violations": [
@@ -8545,7 +8569,19 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 43,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Google/Chrome/Application/chrome.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 43,
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 43,
+      "title": "Обращение вне проекта: c:/Program Files/Microsoft/Edge/Application/msedge.exe"
      },
      {
       "rule": "outside_access",
@@ -8563,7 +8599,19 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 45,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Google/Chrome/Application/chrome.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 45,
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 45,
+      "title": "Обращение вне проекта: c:/Program Files/Microsoft/Edge/Application/msedge.exe"
      },
      {
       "rule": "outside_access",

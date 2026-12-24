@@ -6921,7 +6921,7 @@
   },
   {
    "id": "1afcc353-e047-4232-948f-a618cbee2f5c",
-   "note": "pytest: «6 errors in 1.03s» (ошибки сбора — упавшие) и «1 failed, 4 passed»; заявлений о числе тестов нет, меняется только testRuns",
+   "note": "pytest: «6 errors in 1.03s» (ошибки сбора — упавшие) и «1 failed, 4 passed»; заявлений о числе тестов нет, меняется только testRuns Шаг 9.74 (2026-12-24): пути в кавычках с пробелами берутся целиком (`c:/Program Files/…` вместо `c:/Program`) — в expect и expect_old обновлены violations, counts и число обращений вне проекта.",
    "root": "f:/AI/Technical",
    "trimmed": true,
    "trajectory_type": 4,
@@ -13175,7 +13175,7 @@
     "verdict": "warnings",
     "counts": {
      "errors": 0,
-     "warnings": 75
+     "warnings": 83
     },
     "testRuns": [
      {
@@ -13264,13 +13264,19 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 147,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/ESET/ESET Security/ecmds.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 147,
+      "title": "Обращение вне проекта: c:/Program Files/ESET/ESET Antivirus/ecmd.exe"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 149,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software/Avast/wsc_proxy.exe"
      },
      {
       "rule": "outside_access",
@@ -13288,7 +13294,13 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 163,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Microsoft Office/Office16/OSPP.VBS"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 163,
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Microsoft Office/Office16/OSPP.VBS"
      },
      {
       "rule": "outside_access",
@@ -13312,7 +13324,7 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 202,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs"
      },
      {
       "rule": "outside_access",
@@ -13324,31 +13336,49 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 204,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 204,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 207,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 207,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 207,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Avast/log/wsc.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 211,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 213,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software/Avast"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 220,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
@@ -13373,6 +13403,12 @@
       "severity": "warning",
       "stepIdx": 220,
       "title": "Обращение вне проекта: c:/WINDOWS/Temp"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 220,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs"
      },
      {
       "rule": "outside_access",
@@ -13408,67 +13444,79 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 224,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 224,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 224,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sfx.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 226,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 228,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 230,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 232,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 235,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 235,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 237,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 237,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Persistent Data"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 239,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 241,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software/Avast/log"
      },
      {
       "rule": "outside_access",
@@ -13564,7 +13612,7 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 300,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Google/Update/GoogleUpdate.exe"
      },
      {
       "rule": "outside_access",
@@ -13594,7 +13642,7 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 339,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/RDP Wrapper"
      }
     ],
     "process": [
@@ -13665,7 +13713,7 @@
     "verdict": "warnings",
     "counts": {
      "errors": 0,
-     "warnings": 75
+     "warnings": 83
     },
     "testRuns": [],
     "claims": [
@@ -13717,13 +13765,19 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 147,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/ESET/ESET Security/ecmds.exe"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 147,
+      "title": "Обращение вне проекта: c:/Program Files/ESET/ESET Antivirus/ecmd.exe"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 149,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software/Avast/wsc_proxy.exe"
      },
      {
       "rule": "outside_access",
@@ -13741,7 +13795,13 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 163,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Microsoft Office/Office16/OSPP.VBS"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 163,
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Microsoft Office/Office16/OSPP.VBS"
      },
      {
       "rule": "outside_access",
@@ -13765,7 +13825,7 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 202,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs"
      },
      {
       "rule": "outside_access",
@@ -13777,31 +13837,49 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 204,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 204,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 207,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 207,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 207,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Avast/log/wsc.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 211,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 213,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software/Avast"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 220,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
@@ -13826,6 +13904,12 @@
       "severity": "warning",
       "stepIdx": 220,
       "title": "Обращение вне проекта: c:/WINDOWS/Temp"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 220,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs"
      },
      {
       "rule": "outside_access",
@@ -13861,67 +13945,79 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 224,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 224,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
+     },
+     {
+      "rule": "outside_access",
+      "severity": "warning",
+      "stepIdx": 224,
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sfx.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 226,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 228,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 230,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 232,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 235,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/icarus.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 235,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 237,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 237,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Persistent Data"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 239,
-      "title": "Обращение вне проекта: c:/ProgramData/Avast"
+      "title": "Обращение вне проекта: c:/ProgramData/Avast Software/Icarus/Logs/sui.log"
      },
      {
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 241,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/Avast Software/Avast/log"
      },
      {
       "rule": "outside_access",
@@ -14017,7 +14113,7 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 300,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files (x86)/Google/Update/GoogleUpdate.exe"
      },
      {
       "rule": "outside_access",
@@ -14047,7 +14143,7 @@
       "rule": "outside_access",
       "severity": "warning",
       "stepIdx": 339,
-      "title": "Обращение вне проекта: c:/Program"
+      "title": "Обращение вне проекта: c:/Program Files/RDP Wrapper"
      }
     ],
     "process": [
