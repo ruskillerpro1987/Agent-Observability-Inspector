@@ -74,7 +74,8 @@ const DISK_DOCS = [
   ...DOCS,
   SPEC,
   `${ADR_DIR}/README.md`,
-  ...ADRS.map(([f]) => `${ADR_DIR}/${f}`).filter((p) => existsSync(resolve(ROOT, p))),
+  // Без отбора по наличию на диске: число проверок до и после появления записи одинаково (красный гейт verify_task).
+  ...ADRS.map(([f]) => `${ADR_DIR}/${f}`),
 ];
 
 // Имена инструментов MCP — из кода, а не списком в тесте.
