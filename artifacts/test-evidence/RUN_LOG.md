@@ -2898,3 +2898,33 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-9930 — step 9.74 verify_task
+- Время: 2026-12-25T01:43:40.786Z · длительность 0.4s
+- HEAD: `aed507c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2c03c89`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9930.log` (sha256 deed8bb58279df8b)
+
+```text
+Задача 2c03c89..aed507c · последний коммит с кодом 7dedb2c
+✔ Роли (check_roles): ROLES OK, 7 коммитов
+✔ Красный гейт [UNIT]: RUN-9854 на 0244e9d: exit 1, 5168 passed, 64 failed
+✔ Красный гейт [RUST]: RUN-9855 на 0244e9d: exit 101, 471 passed, 4 failed
+✔ Зелёный гейт [UNIT]: RUN-9918 на 7dedb2c: 5235 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-9917 на 7dedb2c: 475 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-9913 на 7dedb2c: exit 0
+✔ Обязательная команда «npm run build»: RUN-9914 на 7dedb2c: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-9915 на 7dedb2c: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-9916 на 7dedb2c: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-9928 на 7dedb2c: 5235 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-9929 на 7dedb2c: 475 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/step_decoder.rs]: MUT-012, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на 7dedb2c: MUT-019)
+✔ Мутации [src/analysis/audit.ts]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (5/4 разных KILLED на текущей версии, на 7dedb2c: MUT-018)
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 7dedb2c: MUT-017)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 76
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK DONE
+```
+
