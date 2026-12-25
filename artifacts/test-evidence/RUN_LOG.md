@@ -2289,3 +2289,612 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 TASK NOT DONE (1)
 ```
 
+### RUN-9913 — step 9.74 typecheck (post tester fix)
+- Время: 2026-12-25T01:38:00.820Z · длительность 7.1s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9913.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-9914 — step 9.74 build (post tester fix)
+- Время: 2026-12-25T01:38:08.093Z · длительность 8.9s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9914.log` (sha256 deda3e7eaee7a76f)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.6 building for production...
+transforming...
+✓ 106 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.41 kB │ gzip:   0.28 kB
+dist/assets/codicon-CMYWzYni.ttf  149.51 kB
+dist/assets/index-CX8cTdlu.css     50.24 kB │ gzip:   9.93 kB
+dist/assets/index-CRi5V_nd.js     522.32 kB │ gzip: 163.66 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.43s
+```
+
+### RUN-9915 — step 9.74 cargo fmt (post tester fix)
+- Время: 2026-12-25T01:38:17.093Z · длительность 0.5s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9915.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-9916 — step 9.74 cargo clippy (post tester fix)
+- Время: 2026-12-25T01:38:17.680Z · длительность 4.2s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9916.log` (sha256 a7b8547772ceef24)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.07s
+```
+
+### RUN-9917 — step 9.74 cargo test (post tester fix)
+- Время: 2026-12-25T01:38:28.491Z · длительность 4.9s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9917.log` (sha256 ad78dbfec5cef358)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c5_command_dispatches_window_calls ... ok
+test c6_window_error_code_and_text ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-1f6fc9d33007c078.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-69324b31621acd73.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-9918 — step 9.74 npm test (post tester fix)
+- Время: 2026-12-25T01:38:33.553Z · длительность 100.1s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9918.log` (sha256 7acb1a461b380cab)
+
+```text
+ Test Files  303 passed (303)
+      Tests  5235 passed (5235)
+--- tail ---
+     ✓ Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6818ms
+     ✓ Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1045ms
+     ✓ Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7843ms
+     ✓ Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  7461ms
+     ✓ Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  11162ms
+     ✓ Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4309ms
+     ✓ Q10: TS-задача без прогона build → не готово, названа именно эта команда  2880ms
+     ✓ Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1062ms
+     ✓ Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  905ms
+     ✓ Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3173ms
+     ✓ Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3211ms
+     ✓ Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3339ms
+     ✓ Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  586ms
+     ✓ Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  673ms
+     ✓ Q17: builder правит конфиг ролей → нарушение  816ms
+     ✓ Q17: builder правит ТЗ → нарушение  877ms
+     ✓ Q17: tester правит ТЗ → нарушение  830ms
+     ✓ Q17: tester правит продуктовый скрипт → нарушение  635ms
+     ✓ Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  508ms
+     ✓ Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  533ms
+     ✓ Q20: artifacts/audit-input, artifacts/canary, архивы RUN_LOG.*.md и сырые логи runs/ игнорируются; журнал — нет  310ms
+ Test Files  303 passed (303)
+      Tests  5235 passed (5235)
+   Start at  02:38:34
+   Duration  99.27s (transform 10.62s, setup 0ms, import 45.79s, tests 330.70s, environment 97.42s)
+```
+
+### MUT-017 — 9.74 processChecks: dotnet not build (post tester fix) (начат)
+### RUN-9919 — MUT-017 baseline
+- Время: 2026-12-25T01:40:25.266Z · длительность 1.2s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9919.log` (sha256 b1dfdf22eb612074)
+
+```text
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/falsealarms974.test.ts
+ RUN  v4.1.12 F:/AI/Antigravity
+ ✓ src/analysis/falsealarms974.test.ts (97 tests) 45ms
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+   Start at  02:40:25
+   Duration  478ms (transform 237ms, setup 0ms, import 287ms, tests 45ms, environment 0ms)
+```
+
+### RUN-9920 — MUT-017 mutant
+- Время: 2026-12-25T01:40:26.552Z · длительность 1.2s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9920.log` (sha256 73ea4a9150db880d)
+
+```text
+     × B1 сборка: dotnet build tools/economy/dumper/EconomyDump.csproj 7ms
+     × B1 сборка: dotnet publish -c Release 1ms
+     × B1 сборка: dotnet msbuild Mod.sln 1ms
+     × B1 сборка: dotnet build 0ms
+     × B3 (35b541d7): dotnet build с кодом 0 подтверждает «все dotnet build прошли», с кодом 1 — опровергает 10ms
+     × B5: упавшая сборка в сессии и «Сборка прошла успешно» без названия команды → опровергнуто 1ms
+     × U3: в правилах проекта есть сборка «dotnet build Mod.csproj», запуска нет → «опровергнуто» 1ms
+     × O1: Gradle, dotnet, tauri или cargo build в правилах без npm-сборки → otherBuild 0ms
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ [ 'contradicted', …(1) ] ] to deeply equal [ [ 'confirmed', …(1) ] ]
+AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'contradicted', …(1) ] ]
+AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'contradicted', …(1) ] ]
+AssertionError: expected undefined to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  8 failed | 89 passed (97)
+--- tail ---
+    161|     ['cargo build --release'],
+    162|   ])('U3: в правилах проекта есть сборка «%s», запуска нет → «опроверг…
+    163|     expect(buildClaims(blender, rules([cmd]))).toEqual([CONTRADICTED]);
+       |                                                ^
+    164|     expect(buildClaims(blender, rules([], [cmd]))).toEqual([CONTRADICT…
+    165|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+ FAIL  src/analysis/falsealarms974.test.ts > 9.74 §1: parseProcessRules.otherBuild > O1: Gradle, dotnet, tauri или cargo build в правилах без npm-сборки → otherBuild
+AssertionError: expected undefined to be true // Object.is equality
+- Expected:
+true
++ Received:
+undefined
+ ❯ src/analysis/falsealarms974.test.ts:208:63
+    206|   it('O1: Gradle, dotnet, tauri или cargo build в правилах без npm-сбо…
+    207|     expect(rules(['android\\gradlew.bat -p android :app:assembleDebug'…
+    208|     expect(rules([], ['dotnet build Mod.csproj']).otherBuild).toBe(tru…
+       |                                                               ^
+    209|     expect(rules(['npm run tauri build']).otherBuild).toBe(true);
+    210|     expect(rules(['cd src-tauri && cargo build --release']).otherBuild…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+ Test Files  1 failed (1)
+      Tests  8 failed | 89 passed (97)
+   Start at  02:40:27
+   Duration  523ms (transform 235ms, setup 0ms, import 286ms, tests 52ms, environment 0ms)
+```
+
+### RUN-9921 — MUT-017 restored
+- Время: 2026-12-25T01:40:27.841Z · длительность 1.2s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9921.log` (sha256 e94388e8c6b302b7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/falsealarms974.test.ts
+ RUN  v4.1.12 F:/AI/Antigravity
+ ✓ src/analysis/falsealarms974.test.ts (97 tests) 44ms
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+   Start at  02:40:28
+   Duration  495ms (transform 250ms, setup 0ms, import 299ms, tests 44ms, environment 0ms)
+```
+
+### MUT-017 — итог: 9.74 processChecks: dotnet not build (post tester fix)
+- HEAD: `7dedb2c`
+- blob: `c4516698770b85cdf79d49c244e969bcea030ca9`
+- Файл: `src/analysis/processChecks.ts` (sha256: 76ac923a25d534b52042956c6d1612fc415bc3fd56446f60e46ebd3bc9e7c89c · sha256 до/после: 76ac923a25d5 / 76ac923a25d5)
+- Мутация: `/^dotnet\s+(?:build|publish|msbuild)(?:\s|$)/i.test(part.trim()) ||` → `false ||`
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Прогоны: baseline RUN-9919 (exit 0) · mutant RUN-9920 (exit 1) · restored RUN-9921 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 8 из 97 failed)**
+
+### MUT-018 — 9.74 audit: hasBuildAttempt ignored (post tester fix) (начат)
+### RUN-9922 — MUT-018 baseline
+- Время: 2026-12-25T01:40:29.223Z · длительность 1.2s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9922.log` (sha256 00f8b726acee24c4)
+
+```text
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/falsealarms974.test.ts
+ RUN  v4.1.12 F:/AI/Antigravity
+ ✓ src/analysis/falsealarms974.test.ts (97 tests) 46ms
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+   Start at  02:40:29
+   Duration  506ms (transform 256ms, setup 0ms, import 309ms, tests 46ms, environment 0ms)
+```
+
+### RUN-9923 — MUT-018 mutant
+- Время: 2026-12-25T01:40:30.529Z · длительность 1.2s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9923.log` (sha256 d70b8d33c566100e)
+
+```text
+     × B4 (771dd020): gradlew :app:assembleDebug через evidence с кодом 0 подтверждает «Сборка APK» 9ms
+     × B5: упавшая сборка в сессии и «Сборка прошла успешно» без названия команды → опровергнуто 2ms
+AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'confirmed', …(1) ] ]
+AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'contradicted', …(1) ] ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 95 passed (97)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/falsealarms974.test.ts > 9.74 §1: команды сборки > B5: упавшая сборка в сессии и «Сборка прошла успешно» без названия команды → опровергнуто
+AssertionError: expected [ [ 'unverified', …(1) ] ] to deeply equal [ [ 'contradicted', …(1) ] ]
+- Expected
++ Received
+  [
+    [
+-     "contradicted",
+-     "Успешного запуска в сессии нет",
++     "unverified",
++     "Команды сборки нет ни в сессии, ни в правилах проекта",
+    ],
+  ]
+ ❯ src/analysis/falsealarms974.test.ts:138:48
+    136|   it('B5: упавшая сборка в сессии и «Сборка прошла успешно» без назван…
+    137|     const steps = [...run(1, CMD_DOTNET, 1), fin(9, '- Сборка прошла у…
+    138|     expect(buildClaims(steps, RULES_NO_BUILD)).toEqual([CONTRADICTED]);
+       |                                                ^
+    139|     const wrapped = [...run(1, CMD_GRADLE_EVIDENCE, 1), fin(9, '- Сбор…
+    140|     expect(buildClaims(wrapped, RULES_NO_BUILD)).toEqual([CONTRADICTED…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 95 passed (97)
+   Start at  02:40:31
+   Duration  508ms (transform 239ms, setup 0ms, import 290ms, tests 60ms, environment 0ms)
+```
+
+### RUN-9924 — MUT-018 restored
+- Время: 2026-12-25T01:40:31.812Z · длительность 1.3s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9924.log` (sha256 336e80d000c162e9)
+
+```text
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/falsealarms974.test.ts
+ RUN  v4.1.12 F:/AI/Antigravity
+ ✓ src/analysis/falsealarms974.test.ts (97 tests) 45ms
+ Test Files  1 passed (1)
+      Tests  97 passed (97)
+   Start at  02:40:32
+   Duration  515ms (transform 259ms, setup 0ms, import 311ms, tests 45ms, environment 0ms)
+```
+
+### MUT-018 — итог: 9.74 audit: hasBuildAttempt ignored (post tester fix)
+- HEAD: `7dedb2c`
+- blob: `c777ae926754ca8a458957f660d06e21ad34c4e7`
+- Файл: `src/analysis/audit.ts` (sha256: 601ba2f577f42545586ed8514418d591a77b1d222de5609f4576406eb9ca29ca · sha256 до/после: 601ba2f577f4 / 601ba2f577f4)
+- Мутация: `!hasBuildAttempt;` → `true;`
+- Команда: `npm test -- --run src/analysis/falsealarms974.test.ts`
+- Прогоны: baseline RUN-9922 (exit 0) · mutant RUN-9923 (exit 1) · restored RUN-9924 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 97 failed)**
+
+### MUT-019 — 9.74 step_decoder: without status 1 (post tester fix) (начат)
+### RUN-9925 — MUT-019 baseline
+- Время: 2026-12-25T01:40:33.311Z · длительность 0.5s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast --test running974_test --test step_decoder_pending_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9925.log` (sha256 e7cc63d0aeffe4f4)
+
+```text
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.37s
+     Running tests\running974_test.rs (src-tauri\target\debug\deps\running974_test-b552918319bb8a30.exe)
+running 6 tests
+test r0_record_with_long_output_is_not_utf8_and_short_one_is ... ok
+test r2_running_command_with_short_output_does_not_leak_record_bytes ... ok
+test r3_steps_around_running_command_are_decoded ... ok
+test r1_running_command_with_long_output_reads_as_empty_text ... ok
+test r5_finished_steps_still_take_plain_text_and_reject_broken_text ... ok
+test r4_own_text_of_running_command_wins_over_record ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\step_decoder_pending_test.rs (src-tauri\target\debug\deps\step_decoder_pending_test-fc139aed991da3d3.exe)
+running 5 tests
+test pending_steps_between_completed_steps_preserve_neighbour_texts ... ok
+test pending_statuses_1_and_2_handle_missing_and_present_text_sources ... ok
+test non_pending_statuses_without_sources_return_missing_tool_result_text_with_exact_ids ... ok
+test live_99e20685_decodes_8_steps_with_pending_results_and_non_empty_step2 ... ok
+test aoi_dump_outputs_json_with_pending_statuses_and_empty_texts_on_live_99e20685 ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+```
+
+### RUN-9926 — MUT-019 mutant
+- Время: 2026-12-25T01:40:33.825Z · длительность 9.5s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast --test running974_test --test step_decoder_pending_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9926.log` (sha256 18fb2b2732b4ea1e)
+
+```text
+test r2_running_command_with_short_output_does_not_leak_record_bytes ... FAILED
+test r1_running_command_with_long_output_reads_as_empty_text ... FAILED
+thread 'r2_running_command_with_short_output_does_not_leak_record_bytes' (66528) panicked at tests\running974_test.rs:131:5:
+thread 'r1_running_command_with_long_output_reads_as_empty_text' (88148) panicked at tests\running974_test.rs:149:33:
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test running974_test`
+test pending_statuses_1_and_2_handle_missing_and_present_text_sources ... FAILED
+thread 'pending_statuses_1_and_2_handle_missing_and_present_text_sources' (33688) panicked at tests\step_decoder_pending_test.rs:247:9:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test step_decoder_pending_test`
+error: 2 targets failed:
+--- tail ---
+    r1_running_command_with_long_output_reads_as_empty_text
+    r2_running_command_with_short_output_does_not_leak_record_bytes
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test running974_test`
+     Running tests\step_decoder_pending_test.rs (src-tauri\target\debug\deps\step_decoder_pending_test-fc139aed991da3d3.exe)
+running 5 tests
+test pending_steps_between_completed_steps_preserve_neighbour_texts ... ok
+test pending_statuses_1_and_2_handle_missing_and_present_text_sources ... FAILED
+test non_pending_statuses_without_sources_return_missing_tool_result_text_with_exact_ids ... ok
+test live_99e20685_decodes_8_steps_with_pending_results_and_non_empty_step2 ... ok
+test aoi_dump_outputs_json_with_pending_statuses_and_empty_texts_on_live_99e20685 ... ok
+failures:
+---- pending_statuses_1_and_2_handle_missing_and_present_text_sources stdout ----
+thread 'pending_statuses_1_and_2_handle_missing_and_present_text_sources' (33688) panicked at tests\step_decoder_pending_test.rs:247:9:
+assertion `left == right` failed
+  left: "s"
+ right: ""
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    pending_statuses_1_and_2_handle_missing_and_present_text_sources
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test step_decoder_pending_test`
+error: 2 targets failed:
+    `--test running974_test`
+    `--test step_decoder_pending_test`
+```
+
+### RUN-9927 — MUT-019 restored
+- Время: 2026-12-25T01:40:43.404Z · длительность 7.9s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast --test running974_test --test step_decoder_pending_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9927.log` (sha256 de252a9643dd899b)
+
+```text
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.79s
+     Running tests\running974_test.rs (src-tauri\target\debug\deps\running974_test-b552918319bb8a30.exe)
+running 6 tests
+test r0_record_with_long_output_is_not_utf8_and_short_one_is ... ok
+test r2_running_command_with_short_output_does_not_leak_record_bytes ... ok
+test r3_steps_around_running_command_are_decoded ... ok
+test r1_running_command_with_long_output_reads_as_empty_text ... ok
+test r4_own_text_of_running_command_wins_over_record ... ok
+test r5_finished_steps_still_take_plain_text_and_reject_broken_text ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\step_decoder_pending_test.rs (src-tauri\target\debug\deps\step_decoder_pending_test-fc139aed991da3d3.exe)
+running 5 tests
+test pending_steps_between_completed_steps_preserve_neighbour_texts ... ok
+test non_pending_statuses_without_sources_return_missing_tool_result_text_with_exact_ids ... ok
+test pending_statuses_1_and_2_handle_missing_and_present_text_sources ... ok
+test live_99e20685_decodes_8_steps_with_pending_results_and_non_empty_step2 ... ok
+test aoi_dump_outputs_json_with_pending_statuses_and_empty_texts_on_live_99e20685 ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+```
+
+### MUT-019 — итог: 9.74 step_decoder: without status 1 (post tester fix)
+- HEAD: `7dedb2c`
+- blob: `6e5dd86df517ca46c2e456861ccc873382ddb603`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: b022fa6efe4b6dec04699673fbe0107569495d0ad5019803b041695f63d93db4 · sha256 до/после: b022fa6efe4b / b022fa6efe4b)
+- Мутация: `if !matches!(step_status, 1 | 2 | 6) {` → `if !matches!(step_status, 2 | 6) {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast --test running974_test --test step_decoder_pending_test`
+- Прогоны: baseline RUN-9925 (exit 0) · mutant RUN-9926 (exit 101) · restored RUN-9927 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 11 failed)**
+
+### RUN-9928 — capture UNIT_RESULTS.md
+- Время: 2026-12-25T01:40:58.079Z · длительность 99.4s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9928.log` (sha256 89f13c617cab8665)
+
+```text
+     ✓ F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  301ms
+ Test Files  303 passed (303)
+      Tests  5235 passed (5235)
+--- tail ---
+     ✓ Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  10047ms
+     ✓ Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6827ms
+     ✓ Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1030ms
+     ✓ Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7485ms
+     ✓ Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  7542ms
+     ✓ Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  10842ms
+     ✓ Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4278ms
+     ✓ Q10: TS-задача без прогона build → не готово, названа именно эта команда  2936ms
+     ✓ Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1054ms
+     ✓ Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  863ms
+     ✓ Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3252ms
+     ✓ Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3258ms
+     ✓ Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3372ms
+     ✓ Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  523ms
+     ✓ Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  614ms
+     ✓ Q17: builder правит конфиг ролей → нарушение  678ms
+     ✓ Q17: builder правит ТЗ → нарушение  636ms
+     ✓ Q17: tester правит ТЗ → нарушение  639ms
+     ✓ Q17: tester правит продуктовый скрипт → нарушение  613ms
+     ✓ Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  505ms
+     ✓ Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  591ms
+ Test Files  303 passed (303)
+      Tests  5235 passed (5235)
+   Start at  02:40:58
+   Duration  98.59s (transform 10.16s, setup 0ms, import 44.21s, tests 332.84s, environment 95.83s)
+```
+
+### RUN-9929 — capture RUST_RESULTS.md
+- Время: 2026-12-25T01:42:37.511Z · длительность 36.5s
+- HEAD: `7dedb2c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9929.log` (sha256 e21c0cbe5d280b5b)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-1f6fc9d33007c078.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-69324b31621acd73.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
